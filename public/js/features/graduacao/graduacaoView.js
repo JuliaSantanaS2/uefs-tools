@@ -282,5 +282,14 @@ function templateBase(curriculo) {
     </div>
 
     <div class="grad-conteudo" id="grad-conteudo"></div>
+
+    <footer class="grad-rodape">
+      <span>
+        Árvore de dependências baseada no projeto de
+        <a href="https://github.com/julipinto/ECOMP_dependecy_tree" target="_blank" rel="noopener noreferrer">
+          Juliana Pinto (julipinto/ECOMP_dependecy_tree) ${icone('externo')}
+        </a>
+      </span>
+    </footer>
   `;
 }

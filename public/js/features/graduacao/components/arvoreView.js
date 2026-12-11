@@ -242,9 +242,16 @@ export function gerarMarkupArvore(componentes, grafo, { interativo = true } = {}
       <div class="arvore-grupo-titulo arvore-grupo-titulo--col" style="left:148px;top:171px;width:118px">Opt. Humanística<span>45 horas</span></div>
       <div class="arvore-grupo-titulo arvore-grupo-titulo--col" style="left:276px;top:171px;width:118px">UCE · Extensão<span>90 horas</span></div>
 
-      <div class="arvore-cabecalho" style="left:450px;top:16px;width:455px">
+      <div class="arvore-cabecalho" style="left:450px;top:14px;width:455px">
         <h2 class="arvore-cabecalho__titulo">Árvore de dependências</h2>
         <p class="arvore-cabecalho__sub">Curso de Engenharia de Computação UEFS · Resolução 073/2023</p>
+        <p class="arvore-cabecalho__credito">
+          Créditos da árvore: ${
+            interativo
+              ? `<a href="https://github.com/julipinto/ECOMP_dependecy_tree" target="_blank" rel="noopener noreferrer">Juliana Pinto (julipinto/ECOMP_dependecy_tree)</a>`
+              : `Juliana Pinto (github.com/julipinto/ECOMP_dependecy_tree)`
+          }
+        </p>
       </div>
 
       <!-- Notas de requisito de percentual de carga horária -->

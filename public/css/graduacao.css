@@ -143,6 +143,31 @@ html[data-theme='dark'] .grad {
   padding: 1rem 1.25rem 1.5rem;
 }
 
+.grad-rodape {
+  padding: 0.75rem 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.grad-rodape a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.grad-rodape a:hover {
+  opacity: 0.85;
+}
+.grad-rodape svg {
+  width: 12px;
+  height: 12px;
+}
+
 /* ==========================================================================
    Visualização 1: Árvore de Dependências
    ========================================================================== */
@@ -203,6 +228,20 @@ html[data-theme='dark'] .grad {
   margin-top: 2px;
   font-size: 13px;
   color: var(--text-soft);
+}
+.arvore-cabecalho__credito {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.arvore-cabecalho__credito a {
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.arvore-cabecalho__credito a:hover {
+  opacity: 0.85;
 }
 
 .arvore-nota {

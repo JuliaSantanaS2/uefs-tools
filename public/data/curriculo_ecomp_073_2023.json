@@ -2,6 +2,12 @@
   "curso": "Engenharia de Computação",
   "instituicao": "UEFS",
   "resolucao": "Resolução CONSEPE 073/2023",
+  "creditos_arvore": {
+    "autor": "Juliana Pinto",
+    "usuario": "julipinto",
+    "repositorio": "julipinto/ECOMP_dependecy_tree",
+    "url": "https://github.com/julipinto/ECOMP_dependecy_tree"
+  },
   "total_semestres_padrao": 10,
   "componentes": [
     {
