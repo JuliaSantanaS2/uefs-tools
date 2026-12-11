@@ -8,7 +8,7 @@ export const APLICACOES = [
     id: 'grade-semestral',
     titulo: 'Organizador de Grade Semestral',
     descricao:
-      'Monte sua grade de Engenharia de Computação (UEFS 2026.2), visualize a semana, detecte choques de horário e encontre turmas para os horários vagos.',
+      'Monte sua grade de Engenharia de Computação (UEFS 2026.2), visualize a semana, detecte choques de horário, encontre turmas para horários vagos e exporte em PDF ou Google Agenda.',
     rota: '/grade',
     status: 'ativo',
     capa: 'assets/capa-grade-semestral.svg',
@@ -17,14 +17,15 @@ export const APLICACOES = [
     destaque: 'var(--brand)',
   },
   {
-    id: 'aplicacao-2',
-    titulo: 'Aplicação 2',
-    descricao: 'Uma nova ferramenta acadêmica para estudantes da ECOMP está em desenvolvimento.',
-    rota: '/app-2',
-    status: 'em-breve',
-    capa: 'assets/capa-em-breve.svg',
-    capaEscura: 'assets/capa-em-breve-escuro.svg',
-    tags: ['Em breve'],
+    id: 'graduacao',
+    titulo: 'Organizador da Graduação',
+    descricao:
+      'Visualize a árvore de dependências da Engenharia de Computação (Resolução 073/2023), planeje seus semestres arrastando disciplinas com validação de pré-requisitos e exporte em PDF.',
+    rota: '/graduacao',
+    status: 'ativo',
+    capa: 'assets/capa-graduacao.svg',
+    capaEscura: 'assets/capa-graduacao-escuro.svg',
+    tags: ['Fluxograma', 'Pré-requisitos', 'UEFS'],
     destaque: 'var(--brand)',
   },
 ];

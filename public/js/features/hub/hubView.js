@@ -3,9 +3,13 @@ import { esc } from '../../shared/dom.js';
 import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { contarSelecoesSalvas } from '../grade/data/storage.js';
+import { contarDisciplinasConcluidasSalvas } from '../graduacao/data/storage.js';
 
 export function montarHub(raiz) {
-  const qtdGrade = contarSelecoesSalvas();
+  const contadores = {
+    'grade-semestral': { qtd: contarSelecoesSalvas(), sing: 'disciplina na grade', plur: 'disciplinas na grade' },
+    graduacao: { qtd: contarDisciplinasConcluidasSalvas(), sing: 'disciplina concluída', plur: 'disciplinas concluídas' },
+  };
 
   const view = document.createElement('div');
   view.className = 'hub';
@@ -29,7 +33,7 @@ export function montarHub(raiz) {
         <span class="hub-secao__contador">${APLICACOES.length} aplicações</span>
       </div>
       <div class="hub-grid">
-        ${APLICACOES.map((app) => cardAplicacao(app, app.id === 'grade-semestral' ? qtdGrade : 0)).join('')}
+        ${APLICACOES.map((app) => cardAplicacao(app, contadores[app.id])).join('')}
       </div>
     </section>
 
@@ -42,15 +46,15 @@ export function montarHub(raiz) {
   raiz.appendChild(view);
 }
 
-function cardAplicacao(app, qtdSalvas) {
+function cardAplicacao(app, infoProgresso) {
   const ativo = app.status === 'ativo';
   const statusBadge = ativo
     ? `<span class="badge badge--success">${icone('check')} Disponível</span>`
     : `<span class="badge badge--gold">${icone('cadeado')} Em breve</span>`;
 
   const progresso =
-    ativo && qtdSalvas > 0
-      ? `<span class="app-card__info">${icone('livro')} ${qtdSalvas} ${qtdSalvas === 1 ? 'disciplina salva' : 'disciplinas salvas'}</span>`
+    ativo && infoProgresso && infoProgresso.qtd > 0
+      ? `<span class="app-card__info">${icone('livro')} ${infoProgresso.qtd} ${infoProgresso.qtd === 1 ? infoProgresso.sing : infoProgresso.plur}</span>`
       : '';
 
   const capaHtml = app.capaEscura

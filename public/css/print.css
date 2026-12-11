@@ -2,7 +2,8 @@
    Impressão / Exportação em PDF — Grade Semestral (A4 paisagem)
    ========================================================================== */
 
-.print-sheet {
+.print-sheet,
+.print-grad-sheet {
   display: none;
 }
 
@@ -220,5 +221,124 @@
   }
   .print-tabela tr {
     page-break-inside: avoid;
+  }
+
+  /* ========================================================================
+     Impressão / PDF — Organizador da Graduação (Árvore + Colunas)
+     ======================================================================== */
+  .print-grad-sheet {
+    display: block !important;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #0f172a;
+    --card-concluida-bg: #e2e8f0;
+    --card-concluida-border: #64748b;
+    --card-cursando-bg: #fef08a;
+    --card-cursando-border: #ca8a04;
+    --card-disponivel-bg: #dcfce7;
+    --card-disponivel-border: #16a34a;
+    --card-bloqueada-bg: #fecdd3;
+    --card-bloqueada-border: #dc2626;
+    --card-pendente-bg: #ffffff;
+    --card-pendente-border: #475569;
+    --nota-bg: #fce4e6;
+    --nota-border: #d97782;
+    --nota-text: #7f1d1d;
+    --seta-cor: #1e293b;
+    --total-bg: #0f172a;
+    --total-text: #ffffff;
+    --bg-elev: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --text-muted: #64748b;
+  }
+
+  .print-grad-pagina {
+    page-break-after: always;
+  }
+  .print-grad-pagina:last-child {
+    page-break-after: auto;
+  }
+
+  /* Ajusta a árvore 1520x950 perfeitamente para A4 paisagem (~1040px úteis) */
+  .print-arvore-box {
+    position: relative;
+    width: 100%;
+    height: 625px;
+    overflow: hidden;
+  }
+  .print-arvore-box .arvore-canvas {
+    transform: scale(0.655);
+    transform-origin: top left;
+  }
+
+  /* Colunas compactadas para caber em 1 folha paisagem */
+  .print-colunas-box .colunas-board-wrap {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .print-colunas-box .colunas-board {
+    min-width: 0;
+    gap: 5px;
+    grid-template-columns: repeat(var(--num-cols, 10), minmax(0, 1fr));
+  }
+  .print-colunas-box .sem-col__topo {
+    padding: 4px;
+    justify-content: center;
+  }
+  .print-colunas-box .sem-col__titulo {
+    font-size: 7.5pt;
+  }
+  .print-colunas-box .sem-col__corpo {
+    padding: 4px 3px;
+    gap: 4px;
+    min-height: 0;
+  }
+  .print-colunas-box .col-card {
+    padding: 4px 3px;
+    border-radius: 6px;
+  }
+  .print-colunas-box .col-card__sem-badge {
+    min-width: 13px;
+    height: 13px;
+    font-size: 5.5pt;
+    top: 3px;
+    left: 3px;
+  }
+  .print-colunas-box .col-card__ch {
+    font-size: 5.5pt;
+  }
+  .print-colunas-box .col-card__codigo {
+    font-size: 6.5pt;
+  }
+  .print-colunas-box .col-card__nome {
+    font-size: 5.5pt;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .print-colunas-box .sem-col__total {
+    margin: 0 3px 4px;
+    padding: 3px;
+    font-size: 7.5pt;
+  }
+  .print-colunas-box .colunas-rodape-info {
+    margin-top: 8px;
+    grid-template-columns: 1fr 240px;
+    gap: 8px;
+  }
+  .print-colunas-box .pendentes-box {
+    padding: 6px 8px;
+  }
+  .print-colunas-box .pendentes-box__lista {
+    min-height: 30px;
+  }
+  .print-colunas-box .pendentes-box__lista .col-card {
+    width: 96px;
+  }
+  .print-colunas-box .colunas-legenda {
+    padding: 6px 8px;
+    gap: 5px;
   }
 }

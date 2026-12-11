@@ -1,0 +1,42 @@
+{
+  "curso": "Engenharia de Computação",
+  "instituicao": "UEFS",
+  "curriculo": "Resolução CONSEPE 073/2023",
+  "optativas": [
+    { "codigo": "EXA085", "nome": "Inteligência Artificial Generativa na Educação", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA545", "nome": "Teoria da Computação", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA619", "nome": "Informática na Educação", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA620", "nome": "Jogos Digitais", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA623", "nome": "Finanças Computacionais", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA802", "nome": "Lógica para Computação", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "EXA871", "nome": "Arquitetura e Design de Software", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC220", "nome": "Sistemas Robóticos Autônomos", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC433", "nome": "Formação e Visualização de Imagens Digitais", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC434", "nome": "Computação Visual", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC451", "nome": "Segurança de Computadores e Criptografia", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC507", "nome": "Sistemas Distribuídos Avançados", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+    { "codigo": "TEC508", "nome": "Computação de Alto Desempenho", "cargaHoraria": 60, "grupo": "OPT_PROF" },
+
+    { "codigo": "BIO606", "nome": "Educação Ambiental", "cargaHoraria": 45, "grupo": "OPT_COMP" },
+    { "codigo": "CIS186", "nome": "Planejamento e Orçamento Público", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS199", "nome": "Projetos Econômicos e Financeiros", "cargaHoraria": 30, "grupo": "OPT_COMP" },
+    { "codigo": "CIS248", "nome": "Mercado de Capitais - A", "cargaHoraria": 30, "grupo": "OPT_COMP" },
+    { "codigo": "CIS301", "nome": "Introdução à Administração", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS381", "nome": "Contabilidade Geral I", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS382", "nome": "Introdução à Macroeconomia", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS385", "nome": "Introdução à Microeconomia", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS425", "nome": "Princípios de Contabilidade Geral", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "CIS457", "nome": "Princípios de Administração", "cargaHoraria": 60, "grupo": "OPT_COMP" },
+    { "codigo": "TEC167", "nome": "Ciências do Ambiente - E", "cargaHoraria": 45, "grupo": "OPT_COMP" },
+
+    { "codigo": "CHF400", "nome": "Ciência Política", "cargaHoraria": 60, "grupo": "OPT_HUM" },
+    { "codigo": "CHF510", "nome": "História e Filosofia da Ciência", "cargaHoraria": 45, "grupo": "OPT_HUM" },
+    { "codigo": "CIS107", "nome": "Fundamentos de Direito Público e Privado", "cargaHoraria": 60, "grupo": "OPT_HUM" },
+    { "codigo": "CIS392", "nome": "Direito Trabalhista e Previdenciário", "cargaHoraria": 60, "grupo": "OPT_HUM" },
+    { "codigo": "EDU113", "nome": "Educação Especial e Políticas Educacionais Inclusivas", "cargaHoraria": 60, "grupo": "OPT_HUM" },
+    { "codigo": "EDU311", "nome": "Relações Étnico-Raciais na Escola", "cargaHoraria": 60, "grupo": "OPT_HUM" },
+    { "codigo": "LET808", "nome": "Libras: Noções Básicas", "cargaHoraria": 45, "grupo": "OPT_HUM" },
+
+    { "codigo": "UCE008", "nome": "Ensino de Programação em Python para Estudantes do Ensino Médio de Escolas Públicas", "cargaHoraria": 90, "grupo": "EXT" }
+  ]
+}
