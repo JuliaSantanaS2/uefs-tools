@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Prévia do Organizador de Grade Semestral">
+  <!-- Fundo suave azul claro UEFS -->
+  <rect width="640" height="400" fill="#EBF3FC"/>
+
+  <!-- Cartão limpo simulando a agenda semanal -->
+  <g transform="translate(52, 34)">
+    <rect x="0" y="6" width="536" height="332" rx="14" fill="#0F172A" opacity="0.06"/>
+    <rect width="536" height="332" rx="14" fill="#FFFFFF" stroke="#D5E3F3" stroke-width="1.5"/>
+
+    <!-- Topo do app -->
+    <path d="M 0 14 Q 0 0 14 0 H 522 Q 536 0 536 14 V 48 H 0 Z" fill="#F8FAFC"/>
+    <line x1="0" y1="48" x2="536" y2="48" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="20" y="16" width="16" height="16" rx="4" fill="#004A8F"/>
+    <text x="44" y="29" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Grade Semestral · 2026.2</text>
+    <rect x="448" y="13" width="68" height="22" rx="11" fill="#E8F1FB"/>
+    <text x="482" y="27.5" text-anchor="middle" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600">ECOMP</text>
+
+    <!-- Cabeçalho dias -->
+    <g fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+      <text x="104" y="72">Seg</text>
+      <text x="198" y="72">Ter</text>
+      <text x="292" y="72" fill="#004A8F">Qua</text>
+      <text x="386" y="72">Qui</text>
+      <text x="480" y="72">Sex</text>
+    </g>
+    <line x1="0" y1="84" x2="536" y2="84" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Linhas da grade -->
+    <g stroke="#F1F5F9" stroke-width="1">
+      <line x1="58" y1="84" x2="58" y2="332"/>
+      <line x1="150" y1="84" x2="150" y2="332"/>
+      <line x1="244" y1="84" x2="244" y2="332"/>
+      <line x1="338" y1="84" x2="338" y2="332"/>
+      <line x1="432" y1="84" x2="432" y2="332"/>
+      <line x1="58" y1="146" x2="536" y2="146"/>
+      <line x1="58" y1="208" x2="536" y2="208"/>
+      <line x1="58" y1="270" x2="536" y2="270"/>
+    </g>
+
+    <!-- Coluna do dia em destaque sutil -->
+    <rect x="245" y="85" width="92" height="246" fill="#004A8F" opacity="0.03"/>
+
+    <!-- Horários -->
+    <g fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="end">
+      <text x="48" y="102">08:00</text>
+      <text x="48" y="150">10:00</text>
+      <text x="48" y="212">14:00</text>
+      <text x="48" y="274">16:00</text>
+    </g>
+
+    <!-- Blocos limpos de aulas -->
+    <!-- SEG / QUA manhã -->
+    <g transform="translate(64, 92)">
+      <rect width="80" height="68" rx="8" fill="#E8F1FB" stroke="#BDD6F2" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="68" rx="2" fill="#004A8F"/>
+      <text x="11" y="20" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">TEC401</text>
+      <rect x="11" y="29" width="52" height="6" rx="3" fill="#94B8DE"/>
+      <rect x="11" y="41" width="38" height="5" rx="2.5" fill="#BED5EC"/>
+    </g>
+    <g transform="translate(250, 92)">
+      <rect width="80" height="68" rx="8" fill="#E8F1FB" stroke="#BDD6F2" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="68" rx="2" fill="#004A8F"/>
+      <text x="11" y="20" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">TEC401</text>
+      <rect x="11" y="29" width="52" height="6" rx="3" fill="#94B8DE"/>
+      <rect x="11" y="41" width="38" height="5" rx="2.5" fill="#BED5EC"/>
+    </g>
+
+    <!-- TER / QUI manhã-tarde -->
+    <g transform="translate(156, 118)">
+      <rect width="80" height="76" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="76" rx="2" fill="#059669"/>
+      <text x="11" y="20" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">EXA613</text>
+      <rect x="11" y="29" width="56" height="6" rx="3" fill="#6EE7B7"/>
+      <rect x="11" y="41" width="42" height="5" rx="2.5" fill="#A7F3D0"/>
+    </g>
+    <g transform="translate(344, 118)">
+      <rect width="80" height="76" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="76" rx="2" fill="#059669"/>
+      <text x="11" y="20" fill="#047857" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">EXA613</text>
+      <rect x="11" y="29" width="56" height="6" rx="3" fill="#6EE7B7"/>
+      <rect x="11" y="41" width="42" height="5" rx="2.5" fill="#A7F3D0"/>
+    </g>
+
+    <!-- SEG / QUA tarde -->
+    <g transform="translate(64, 214)">
+      <rect width="80" height="64" rx="8" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="64" rx="2" fill="#D97706"/>
+      <text x="11" y="20" fill="#B45309" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">TEC408</text>
+      <rect x="11" y="29" width="50" height="6" rx="3" fill="#FCD34D"/>
+      <rect x="11" y="41" width="34" height="5" rx="2.5" fill="#FDE68A"/>
+    </g>
+    <g transform="translate(250, 214)">
+      <rect width="80" height="64" rx="8" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="64" rx="2" fill="#D97706"/>
+      <text x="11" y="20" fill="#B45309" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">TEC408</text>
+      <rect x="11" y="29" width="50" height="6" rx="3" fill="#FCD34D"/>
+      <rect x="11" y="41" width="34" height="5" rx="2.5" fill="#FDE68A"/>
+    </g>
+
+    <!-- SEX manhã -->
+    <g transform="translate(438, 102)">
+      <rect width="80" height="72" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="72" rx="2" fill="#4F46E5"/>
+      <text x="11" y="20" fill="#3730A3" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">TEC402</text>
+      <rect x="11" y="29" width="54" height="6" rx="3" fill="#A5B4FC"/>
+      <rect x="11" y="41" width="36" height="5" rx="2.5" fill="#C7D2FE"/>
+    </g>
+
+    <!-- QUI tarde -->
+    <g transform="translate(344, 232)">
+      <rect width="80" height="60" rx="8" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1"/>
+      <rect x="0" y="0" width="4" height="60" rx="2" fill="#0284C7"/>
+      <text x="11" y="20" fill="#0369A1" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">EXA544</text>
+      <rect x="11" y="29" width="48" height="6" rx="3" fill="#7DD3FC"/>
+      <rect x="11" y="40" width="32" height="5" rx="2.5" fill="#BAE6FD"/>
+    </g>
+  </g>
+</svg>

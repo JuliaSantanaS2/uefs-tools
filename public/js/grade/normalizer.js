@@ -123,11 +123,16 @@ function normalizarTurma(turmaBruta, disciplina, indice, idsUsados) {
   };
 }
 
-/** Matiz HSL estável por código da disciplina (cor consistente na agenda). */
+/**
+ * Matiz HSL estável por código da disciplina, mapeado sobre uma paleta
+ * acadêmica legível em fundo claro (sem tons neon ou amarelo lavado).
+ */
+const MATIZES_ACADEMICOS = [210, 195, 162, 228, 26, 350, 178, 250, 38, 142, 14, 202];
+
 function corDaDisciplina(codigo) {
   let hash = 0;
   for (const c of codigo) hash = (hash * 31 + c.charCodeAt(0)) >>> 0;
-  return (hash * 137.508) % 360;
+  return MATIZES_ACADEMICOS[hash % MATIZES_ACADEMICOS.length];
 }
 
 export function normalizarDisciplina(bruta) {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Nova ferramenta em desenvolvimento">
+  <rect width="640" height="400" fill="#F1F5F9"/>
+
+  <g transform="translate(110, 64)">
+    <rect x="0" y="6" width="420" height="272" rx="14" fill="#0F172A" opacity="0.05"/>
+    <rect width="420" height="272" rx="14" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.5"/>
+
+    <!-- Barra simples -->
+    <circle cx="24" cy="24" r="5" fill="#CBD5E1"/>
+    <circle cx="42" cy="24" r="5" fill="#CBD5E1"/>
+    <circle cx="60" cy="24" r="5" fill="#CBD5E1"/>
+    <line x1="0" y1="46" x2="420" y2="46" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Skeleton limpo de nova ferramenta -->
+    <rect x="28" y="70" width="120" height="14" rx="7" fill="#CBD5E1"/>
+    <rect x="28" y="94" width="210" height="10" rx="5" fill="#E2E8F0"/>
+
+    <rect x="28" y="128" width="172" height="114" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="220" y="128" width="172" height="114" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+    <!-- Ícone discreto de + no centro -->
+    <circle cx="114" cy="185" r="18" fill="#E8F1FB"/>
+    <path d="M 114 177 V 193 M 106 185 H 122" stroke="#004A8F" stroke-width="2.2" stroke-linecap="round"/>
+
+    <rect x="242" y="156" width="88" height="10" rx="5" fill="#DCE4EE"/>
+    <rect x="242" y="176" width="128" height="8" rx="4" fill="#E9EEF5"/>
+    <rect x="242" y="192" width="104" height="8" rx="4" fill="#E9EEF5"/>
+  </g>
+</svg>

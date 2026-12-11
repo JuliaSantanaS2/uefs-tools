@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Nova ferramenta em desenvolvimento no tema escuro">
+  <rect width="640" height="400" fill="#111C2E"/>
+
+  <g transform="translate(110, 64)">
+    <rect x="0" y="6" width="420" height="272" rx="14" fill="#020617" opacity="0.45"/>
+    <rect width="420" height="272" rx="14" fill="#162234" stroke="#28384F" stroke-width="1.5"/>
+
+    <circle cx="24" cy="24" r="5" fill="#334155"/>
+    <circle cx="42" cy="24" r="5" fill="#334155"/>
+    <circle cx="60" cy="24" r="5" fill="#334155"/>
+    <line x1="0" y1="46" x2="420" y2="46" stroke="#25344B" stroke-width="1"/>
+
+    <rect x="28" y="70" width="120" height="14" rx="7" fill="#334864"/>
+    <rect x="28" y="94" width="210" height="10" rx="5" fill="#24354D"/>
+
+    <rect x="28" y="128" width="172" height="114" rx="10" fill="#121D2E" stroke="#2D405B" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <rect x="220" y="128" width="172" height="114" rx="10" fill="#121D2E" stroke="#2D405B" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+    <circle cx="114" cy="185" r="18" fill="#1B3558"/>
+    <path d="M 114 177 V 193 M 106 185 H 122" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
+
+    <rect x="242" y="156" width="88" height="10" rx="5" fill="#2D405B"/>
+    <rect x="242" y="176" width="128" height="8" rx="4" fill="#213148"/>
+    <rect x="242" y="192" width="104" height="8" rx="4" fill="#213148"/>
+  </g>
+</svg>

@@ -28,7 +28,7 @@ export function abrirModalSugestoes({ dados, store, obterFiltros, aoAdicionar })
     dialog.innerHTML = `
       <div class="modal__header">
         <div>
-          <h2 class="modal__title" id="sugestoes-titulo">${icone('brilho', 'icone-titulo')} Sugestões para horários vagos</h2>
+          <h2 class="modal__title" id="sugestoes-titulo">${icone('horarios', 'icone-titulo')} Sugestões para horários vagos</h2>
           <p class="modal__subtitle">
             Turmas que cabem na sua grade <strong>sem nenhum conflito</strong>.
             ${
