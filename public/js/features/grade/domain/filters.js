@@ -23,15 +23,43 @@ export function turmaPassa(turma, f) {
   return turma.turnos.some((t) => f.turnos.includes(t));
 }
 
-/** Retorna [{ disciplina, turmas }] contendo apenas turmas que passam nos filtros. */
-export function aplicarFiltros(disciplinas, f) {
+/**
+ * Retorna [{ disciplina, turmas, gradInfo }] contendo apenas turmas que passam nos filtros.
+ * Quando `syncGraduacao` está ativo e a busca está vazia, oculta disciplinas já concluídas,
+ * cursando ou de categorias optativas completas (exceto se já estiverem na grade atual).
+ * Quando há termo de busca, permite encontrá-las com a tag correspondente.
+ */
+export function aplicarFiltros(disciplinas, f, { syncGraduacao = null, codigosSelecionados = null } = {}) {
+  const temBusca = Boolean(f.busca.trim());
   const resultado = [];
+
   for (const disciplina of disciplinas) {
     if (!disciplinaPassa(disciplina, f)) continue;
+
+    const gradInfo = syncGraduacao ? syncGraduacao.avaliarDisciplina(disciplina) : null;
+    if (
+      gradInfo?.ocultaPorPadrao &&
+      !temBusca &&
+      !codigosSelecionados?.has(disciplina.codigo)
+    ) {
+      continue;
+    }
+
     const turmas = disciplina.turmas.filter((t) => turmaPassa(t, f));
-    if (turmas.length) resultado.push({ disciplina, turmas });
+    if (turmas.length) resultado.push({ disciplina, turmas, gradInfo });
   }
   return resultado;
+}
+
+/** Conta quantas disciplinas são ocultadas por padrão pela sincronização com a Graduação. */
+export function contarOcultasPelaGraduacao(disciplinas, syncGraduacao, codigosSelecionados = null) {
+  if (!syncGraduacao?.temDados) return 0;
+  let qtd = 0;
+  for (const d of disciplinas) {
+    if (codigosSelecionados?.has(d.codigo)) continue;
+    if (syncGraduacao.avaliarDisciplina(d).ocultaPorPadrao) qtd++;
+  }
+  return qtd;
 }
 
 /** Opções de semestre/categoria presentes nos dados, já ordenadas (1º…9º, depois optativas). */

@@ -3,25 +3,31 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
+import { carregarPlanoSalvo } from '../graduacao/data/storage.js';
 import { carregarDados } from './data/dataService.js';
 import { criarStore } from './data/store.js';
 import { TIPOS, NOME_TIPO } from './data/normalizer.js';
 import { TURNOS, NOME_DIA } from './domain/time.js';
 import {
   aplicarFiltros,
+  contarOcultasPelaGraduacao,
   contarPorTipo,
   criarFiltrosPadrao,
   haFiltrosAtivos,
   opcoesDeSemestre,
 } from './domain/filters.js';
+import { analisarProgressoGraduacao } from './domain/graduacaoSync.js';
 import { detectarConflitos, mapearConflitos } from './domain/conflicts.js';
 import { renderListaDisciplinas } from './components/listaDisciplinas.js';
 import { renderAgenda } from './components/agenda.js';
 import { renderPainelSelecionadas } from './components/painelSelecionadas.js';
 import { abrirModalSugestoes } from './components/modalSugestoes.js';
+import { abrirModalDetalheEvento } from './components/modalDetalheEvento.js';
 import { abrirModalExportar } from './export/modalExportar.js';
 
 const CHAVE_PAINEL = 'hub-apps:grade-semestral:painel-aberto';
+const CHAVE_LATERAL = 'ecomp-tools:grade:lateral-recolhida';
+const CHAVE_SYNC = 'ecomp-tools:grade:sync-graduacao';
 
 export async function montarGrade(raiz) {
   const view = document.createElement('div');
@@ -54,20 +60,26 @@ export async function montarGrade(raiz) {
   }
 
   const store = criarStore(dados);
+  let syncGraduacao = analisarProgressoGraduacao(dados.curriculo, carregarPlanoSalvo());
+
   const estado = {
     filtros: criarFiltrosPadrao(),
     expandidas: new Set(),
     painelAberto: localStorage.getItem(CHAVE_PAINEL) !== '0',
-    abaMobile: 'disciplinas',
+    lateralRecolhida: localStorage.getItem(CHAVE_LATERAL) === '1',
+    syncAtivo: localStorage.getItem(CHAVE_SYNC) !== '0',
+    abaMobile: 'agenda',
   };
   let fecharModal = null;
 
   view.innerHTML = templateBase(dados);
   view.dataset.aba = estado.abaMobile;
+  view.classList.toggle('is-lateral-recolhida', estado.lateralRecolhida);
 
   const el = {
     lista: view.querySelector('#lista-disciplinas'),
     contador: view.querySelector('#contador-resultados'),
+    barraSync: view.querySelector('#barra-sync-grad'),
     agenda: view.querySelector('#agenda'),
     conflitos: view.querySelector('#alerta-conflitos'),
     resumo: view.querySelector('#resumo-grade'),
@@ -77,14 +89,68 @@ export async function montarGrade(raiz) {
     turno: view.querySelector('#filtro-turno'),
     tipo: view.querySelector('#filtro-tipo'),
     limparFiltros: view.querySelector('#btn-limpar-filtros'),
-    contadorAba: view.querySelector('#contador-aba-agenda'),
+    contadorMobile: view.querySelector('#contador-aba-selecionadas'),
     btnExportar: view.querySelector('#btn-exportar'),
   };
 
+  function obterSyncEfetivo() {
+    return syncGraduacao.temDados && estado.syncAtivo ? syncGraduacao : null;
+  }
+
+  function atualizarSyncGraduacao() {
+    syncGraduacao = analisarProgressoGraduacao(dados.curriculo, carregarPlanoSalvo());
+  }
+
   /* ------------------------------ Renderização ------------------------------ */
 
+  function renderBarraSync(codigosSelecionados) {
+    if (!dados.curriculo) {
+      el.barraSync.innerHTML = '';
+      return;
+    }
+
+    if (!syncGraduacao.temDados) {
+      el.barraSync.innerHTML = `
+        <div class="sync-bar sync-bar--convite">
+          <span>Quer ocultar matérias já feitas e ver pré-requisitos?</span>
+          <a href="#/graduacao" class="sync-link">Abrir Graduação ${icone('seta')}</a>
+        </div>`;
+      return;
+    }
+
+    const ocultas = contarOcultasPelaGraduacao(dados.disciplinas, syncGraduacao, codigosSelecionados);
+    const ativo = estado.syncAtivo;
+    const detalhe = ativo
+      ? `${pluralizar(ocultas, 'oculta', 'ocultas')} · pesquisa mostra todas`
+      : 'Desativado · exibindo todas as disciplinas';
+
+    el.barraSync.innerHTML = `
+      <div class="sync-bar ${ativo ? 'is-ativo' : ''}">
+        <button type="button" class="sync-toggle" data-acao="toggle-sync" aria-pressed="${ativo}"
+                title="Quando ligado, oculta disciplinas concluídas ou em curso na Graduação e destaca falta de pré-requisito">
+          <span class="sync-toggle__switch" aria-hidden="true"></span>
+          <span class="sync-toggle__texto">
+            <strong>Sincronizar com a Graduação</strong>
+            <small>${esc(detalhe)}</small>
+          </span>
+        </button>
+        <a href="#/graduacao" class="btn btn--icon btn--sm btn--ghost" title="Editar disciplinas na Graduação" aria-label="Abrir Organizador da Graduação">
+          ${icone('arvore')}
+        </a>
+      </div>`;
+  }
+
   function renderLista() {
-    const itens = aplicarFiltros(dados.disciplinas, estado.filtros);
+    const selecionadas = store.obterSelecionadas();
+    const codigosSelecionados = new Set(selecionadas.map((t) => t.disciplina.codigo));
+    const syncEfetivo = obterSyncEfetivo();
+
+    renderBarraSync(codigosSelecionados);
+
+    const itens = aplicarFiltros(dados.disciplinas, estado.filtros, {
+      syncGraduacao: syncEfetivo,
+      codigosSelecionados,
+    });
     renderListaDisciplinas(el.lista, itens, { store, expandidas: estado.expandidas });
     el.contador.textContent = `${pluralizar(itens.length, 'disciplina')} de ${dados.disciplinas.length}`;
     el.limparFiltros.hidden = !haFiltrosAtivos(estado.filtros);
@@ -97,14 +163,17 @@ export async function montarGrade(raiz) {
 
     renderAgenda(el.agenda, selecionadas, mapa);
     renderAlertaConflitos(el.conflitos, conflitos);
-    renderPainelSelecionadas(el.painel, selecionadas, mapa, { aberto: estado.painelAberto });
+    renderPainelSelecionadas(el.painel, selecionadas, mapa, {
+      aberto: estado.abaMobile === 'selecionadas' ? true : estado.painelAberto,
+    });
 
     const semHorario = selecionadas.filter((t) => t.semHorario).length;
     el.resumo.innerHTML = `
       ${pluralizar(selecionadas.length, 'disciplina')} na grade
       ${semHorario ? ` · <span class="texto-aviso">${semHorario} sem horário definido</span>` : ''}`;
-    el.contadorAba.textContent = selecionadas.length;
-    el.contadorAba.hidden = selecionadas.length === 0;
+
+    el.contadorMobile.textContent = selecionadas.length;
+    el.contadorMobile.hidden = selecionadas.length === 0;
 
     el.btnExportar.disabled = selecionadas.length === 0;
     el.btnExportar.title = selecionadas.length
@@ -163,15 +232,24 @@ export async function montarGrade(raiz) {
     const disciplina = dados.disciplinasPorCodigo.get(codigo);
     if (!disciplina) return;
 
-    const visivel = aplicarFiltros([disciplina], estado.filtros).length > 0;
+    if (estado.lateralRecolhida) {
+      estado.lateralRecolhida = false;
+      localStorage.setItem(CHAVE_LATERAL, '0');
+      view.classList.remove('is-lateral-recolhida');
+    }
+
+    const codigosSel = new Set(store.obterSelecionadas().map((t) => t.disciplina.codigo));
+    const visivel =
+      aplicarFiltros([disciplina], estado.filtros, {
+        syncGraduacao: obterSyncEfetivo(),
+        codigosSelecionados: codigosSel,
+      }).length > 0;
     if (!visivel) {
       estado.filtros = criarFiltrosPadrao();
       sincronizarControlesDeFiltro();
     }
     estado.expandidas.add(codigo);
-    estado.abaMobile = 'disciplinas';
-    view.dataset.aba = 'disciplinas';
-    atualizarAbas();
+    trocarAbaMobile('disciplinas');
     renderLista();
 
     const card = el.lista.querySelector(`#disc-${CSS.escape(codigo)}`);
@@ -190,12 +268,34 @@ export async function montarGrade(raiz) {
     el.tipo.value = estado.filtros.tipo;
   }
 
-  function atualizarAbas() {
+  function trocarAbaMobile(aba) {
+    estado.abaMobile = aba;
+    view.dataset.aba = aba;
     view.querySelectorAll('[data-aba-alvo]').forEach((b) => {
-      const ativa = b.dataset.abaAlvo === estado.abaMobile;
+      if (!b.closest('.nav-mobile')) return;
+      const ativa = b.dataset.abaAlvo === aba;
       b.classList.toggle('is-ativa', ativa);
-      b.setAttribute('aria-selected', ativa);
+      b.setAttribute('aria-selected', String(ativa));
     });
+    if (aba === 'selecionadas') renderGrade();
+  }
+
+  function lidarCliqueEvento(codigo, turmaId) {
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      const turma = dados.turmasPorId.get(turmaId);
+      if (!turma) return;
+      const conflitos = detectarConflitos(store.obterSelecionadas());
+      const mapa = mapearConflitos(conflitos);
+      if (fecharModal) fecharModal();
+      fecharModal = abrirModalDetalheEvento({
+        turma,
+        choques: mapa.get(turma.id),
+        aoFocar: focarDisciplina,
+        aoRemover: removerDisciplina,
+      });
+    } else {
+      focarDisciplina(codigo);
+    }
   }
 
   /* -------------------------------- Eventos -------------------------------- */
@@ -214,9 +314,7 @@ export async function montarGrade(raiz) {
     }
 
     if (alvo.dataset.abaAlvo) {
-      estado.abaMobile = alvo.dataset.abaAlvo;
-      view.dataset.aba = estado.abaMobile;
-      atualizarAbas();
+      trocarAbaMobile(alvo.dataset.abaAlvo);
       return;
     }
 
@@ -236,6 +334,9 @@ export async function montarGrade(raiz) {
       case 'focar':
         focarDisciplina(codigo);
         break;
+      case 'evento':
+        lidarCliqueEvento(codigo, turma);
+        break;
       case 'limpar':
         limparTudo();
         break;
@@ -243,6 +344,22 @@ export async function montarGrade(raiz) {
         estado.painelAberto = !estado.painelAberto;
         localStorage.setItem(CHAVE_PAINEL, estado.painelAberto ? '1' : '0');
         renderGrade();
+        break;
+      case 'toggle-lateral':
+        estado.lateralRecolhida = !estado.lateralRecolhida;
+        localStorage.setItem(CHAVE_LATERAL, estado.lateralRecolhida ? '1' : '0');
+        view.classList.toggle('is-lateral-recolhida', estado.lateralRecolhida);
+        break;
+      case 'toggle-sync':
+        estado.syncAtivo = !estado.syncAtivo;
+        localStorage.setItem(CHAVE_SYNC, estado.syncAtivo ? '1' : '0');
+        renderLista();
+        toast(
+          estado.syncAtivo
+            ? 'Sincronização com a Graduação ativada'
+            : 'Sincronização desativada — mostrando todas as disciplinas',
+          'info'
+        );
         break;
       case 'limpar-filtros':
         estado.filtros = criarFiltrosPadrao();
@@ -254,6 +371,7 @@ export async function montarGrade(raiz) {
         fecharModal = abrirModalSugestoes({
           dados,
           store,
+          syncGraduacao: obterSyncEfetivo(),
           aoAdicionar: adicionarTurma,
         });
         break;
@@ -297,11 +415,15 @@ export async function montarGrade(raiz) {
   const aoMudarStorage = (e) => {
     if (e.key && e.key.startsWith('hub-apps:grade-semestral:v')) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
+    } else if (e.key === 'ecomp-tools:graduacao:v1') {
+      atualizarSyncGraduacao();
+      renderLista();
     }
   };
   window.addEventListener('storage', aoMudarStorage);
 
   const cancelarAssinatura = store.assinar(renderTudo);
+  trocarAbaMobile(estado.abaMobile);
   renderTudo();
 
   function desmontar() {
@@ -334,19 +456,25 @@ function templateBase(dados) {
           ${icone('exportar')} <span>Exportar</span>
         </button>
         <button type="button" class="btn btn--primary" id="btn-sugerir" data-acao="sugerir">
-          ${icone('horarios')} <span>Sugerir para horários vagos</span>
+          ${icone('horarios')}
+          <span class="sugerir-label-desk">Sugerir para horários vagos</span>
+          <span class="sugerir-label-mob">Sugerir</span>
         </button>
       </div>
     </header>
 
-    <nav class="abas-mobile" role="tablist" aria-label="Seções">
-      <button type="button" role="tab" class="aba is-ativa" data-aba-alvo="disciplinas" aria-selected="true">${icone('livro')} Disciplinas</button>
-      <button type="button" role="tab" class="aba" data-aba-alvo="agenda" aria-selected="false">${icone('calendario')} Agenda <span class="aba__contador" id="contador-aba-agenda" hidden>0</span></button>
-    </nav>
-
     <div class="grade-layout">
       <aside class="grade-lateral glass" aria-label="Disciplinas disponíveis">
+        <div class="grade-lateral__topo">
+          <span class="grade-lateral__titulo">${icone('livro')} Disciplinas</span>
+          <button type="button" class="btn btn--sm btn--ghost" data-acao="toggle-lateral" title="Recolher barra lateral">
+            ${icone('painelEsq')} <span>Recolher</span>
+          </button>
+        </div>
+
         <div class="filtros">
+          <div id="barra-sync-grad"></div>
+
           <label class="busca">
             ${icone('busca')}
             <span class="sr-only">Buscar por nome, código ou professor</span>
@@ -389,9 +517,14 @@ function templateBase(dados) {
 
       <section class="grade-principal" aria-labelledby="titulo-agenda">
         <div class="grade-principal__topo">
-          <div>
-            <h2 id="titulo-agenda" class="grade-principal__titulo">${icone('calendario')} Agenda semanal</h2>
-            <p class="grade-principal__resumo" id="resumo-grade"></p>
+          <div class="grade-principal__esq">
+            <button type="button" class="btn btn--sm btn-expandir-lateral" data-acao="toggle-lateral" title="Mostrar lista de disciplinas">
+              ${icone('painelEsq')} <span>Disciplinas</span>
+            </button>
+            <div>
+              <h2 id="titulo-agenda" class="grade-principal__titulo">${icone('calendario')} Agenda semanal</h2>
+              <p class="grade-principal__resumo" id="resumo-grade"></p>
+            </div>
           </div>
           <div class="legenda">
             ${TURNOS.map((t) => `<span class="legenda__item legenda__item--${t.id}">${t.nome}</span>`).join('')}
@@ -403,6 +536,24 @@ function templateBase(dados) {
         <section class="painel glass" id="painel-selecionadas" aria-label="Disciplinas selecionadas"></section>
       </section>
     </div>
+
+    <nav class="nav-mobile" role="tablist" aria-label="Navegação da grade">
+      <button type="button" role="tab" class="nav-mobile__btn is-ativa" data-aba-alvo="agenda" aria-selected="true">
+        <span class="nav-mobile__icone">${icone('calendario')}</span>
+        <span class="nav-mobile__rotulo">Horário</span>
+      </button>
+      <button type="button" role="tab" class="nav-mobile__btn" data-aba-alvo="disciplinas" aria-selected="false">
+        <span class="nav-mobile__icone">${icone('livro')}</span>
+        <span class="nav-mobile__rotulo">Disciplinas</span>
+      </button>
+      <button type="button" role="tab" class="nav-mobile__btn" data-aba-alvo="selecionadas" aria-selected="false">
+        <span class="nav-mobile__icone">
+          ${icone('check')}
+          <span class="nav-mobile__badge" id="contador-aba-selecionadas" hidden>0</span>
+        </span>
+        <span class="nav-mobile__rotulo">Selecionadas</span>
+      </button>
+    </nav>
   `;
 }
 

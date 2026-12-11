@@ -89,23 +89,29 @@ function criarJanela(inicio, fim) {
 /**
  * Sugere turmas que cabem inteiramente nos horários vagos (zero conflito).
  * Considera sempre todas as disciplinas disponíveis (independente dos filtros da lista lateral),
- * ignorando apenas disciplinas já selecionadas e turmas sem horário definido.
+ * ignorando disciplinas já selecionadas na grade, turmas sem horário definido e — quando a
+ * sincronização com a Graduação está ativa — disciplinas já concluídas, em curso ou de
+ * categorias optativas já completas.
  */
-export function sugerirDisciplinas(disciplinas, selecionadas) {
+export function sugerirDisciplinas(disciplinas, selecionadas, { syncGraduacao = null } = {}) {
   const codigosNaGrade = new Set(selecionadas.map((t) => t.disciplina.codigo));
   const sugestoes = [];
 
   for (const disciplina of disciplinas) {
     if (codigosNaGrade.has(disciplina.codigo)) continue;
 
+    const gradInfo = syncGraduacao ? syncGraduacao.avaliarDisciplina(disciplina) : null;
+    if (gradInfo?.ocultaPorPadrao) continue;
+
     const turmas = disciplina.turmas.filter(
       (t) => !t.semHorario && conflitosDaCandidata(t, selecionadas).length === 0
     );
-    if (turmas.length) sugestoes.push({ disciplina, turmas });
+    if (turmas.length) sugestoes.push({ disciplina, turmas, gradInfo });
   }
 
   return sugestoes.sort(
     (a, b) =>
+      (a.gradInfo?.faltaPrerequisito ? 1 : 0) - (b.gradInfo?.faltaPrerequisito ? 1 : 0) ||
       a.disciplina.categoriaOrdem - b.disciplina.categoriaOrdem ||
       a.disciplina.nome.localeCompare(b.disciplina.nome, 'pt-BR')
   );

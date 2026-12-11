@@ -13,7 +13,7 @@ import {
 
 /**
  * Lista de disciplinas agrupadas, com as turmas de cada uma.
- * itens: [{ disciplina, turmas }] (já filtrados)
+ * itens: [{ disciplina, turmas, gradInfo }] (já filtrados)
  */
 export function renderListaDisciplinas(container, itens, { store, expandidas }) {
   if (!itens.length) {
@@ -21,7 +21,7 @@ export function renderListaDisciplinas(container, itens, { store, expandidas }) 
       <div class="estado-vazio">
         ${icone('busca')}
         <strong>Nenhuma disciplina encontrada</strong>
-        <span>Ajuste a busca ou os filtros.</span>
+        <span>Ajuste a busca, os filtros ou a sincronização com a Graduação.</span>
       </div>`;
     return;
   }
@@ -32,13 +32,19 @@ export function renderListaDisciplinas(container, itens, { store, expandidas }) 
     .join('');
 }
 
-function cardDisciplina({ disciplina, turmas }, { store, selecionadas, aberta }) {
+function cardDisciplina({ disciplina, turmas, gradInfo }, { store, selecionadas, aberta }) {
   const escolhida = store.turmaSelecionadaDe(disciplina.codigo);
   const ocultas = disciplina.turmas.length - turmas.length;
   const turnos = disciplina.turnos.map((t) => NOME_TURNO[t]).join(' · ') || 'Horário a definir';
+  const faltaPrereq = Boolean(gradInfo?.faltaPrerequisito);
+  const badgeGrad = gradInfo?.faltaPrerequisito
+    ? `<span class="badge badge--danger" title="${esc(gradInfo.motivoPrerequisito)}">${icone('cadeado')} Falta pré-requisito</span>`
+    : gradInfo?.ocultaPorPadrao
+      ? `<span class="badge badge--grad-info">${esc(gradInfo.motivoOcultacao)}</span>`
+      : '';
 
   return `
-    <article class="disc ${escolhida ? 'is-selecionada' : ''} ${aberta ? 'is-aberta' : ''}"
+    <article class="disc ${escolhida ? 'is-selecionada' : ''} ${aberta ? 'is-aberta' : ''} ${faltaPrereq ? 'disc--falta-prereq' : ''}"
              style="--h:${disciplina.matiz}" data-codigo="${esc(disciplina.codigo)}" id="disc-${esc(disciplina.codigo)}">
       <button type="button" class="disc__cabecalho" data-acao="expandir" data-codigo="${esc(disciplina.codigo)}"
               aria-expanded="${aberta}" aria-controls="turmas-${esc(disciplina.codigo)}">
@@ -49,9 +55,11 @@ function cardDisciplina({ disciplina, turmas }, { store, selecionadas, aberta })
             <span class="badge badge--violet">${esc(disciplina.categoria)}</span>
             ${htmlCargaHorariaDisciplina(disciplina)}
             ${escolhida ? `<span class="badge badge--success">${icone('check')} ${esc(escolhida.numero)}</span>` : ''}
+            ${badgeGrad}
           </span>
           <span class="disc__nome">${esc(disciplina.nome)}</span>
           <span class="disc__meta">${esc(NOME_TIPO[disciplina.tipo])} · ${pluralizar(disciplina.turmas.length, 'turma')} · ${esc(turnos)}</span>
+          ${faltaPrereq && gradInfo.motivoPrerequisito ? `<span class="disc__prereq-aviso">${esc(gradInfo.motivoPrerequisito)}</span>` : ''}
         </span>
         ${icone('chevron', 'disc__chevron')}
       </button>

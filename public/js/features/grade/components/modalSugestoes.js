@@ -21,10 +21,10 @@ const JANELA_MINIMA = 60; // só exibe janelas livres de pelo menos 1h
 
 /**
  * Modal de sugestões para horários vagos.
- * Permite escolher o tipo de disciplina (obrigatórias, optativas, profissionalizante, etc.)
- * diretamente no modal e recalcula automaticamente quando a grade muda.
+ * Respeita a sincronização opcional com a Graduação (ocultando concluídas, cursando e
+ * categorias optativas completas; destacando em vermelho as que ainda têm pré-requisito pendente).
  */
-export function abrirModalSugestoes({ dados, store, aoAdicionar }) {
+export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdicionar }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'modal modal--sugestoes';
   dialog.setAttribute('aria-labelledby', 'sugestoes-titulo');
@@ -34,7 +34,7 @@ export function abrirModalSugestoes({ dados, store, aoAdicionar }) {
 
   function render() {
     const selecionadas = store.obterSelecionadas();
-    const todasSugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas);
+    const todasSugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas, { syncGraduacao });
     const contagens = contarSugestoesPorFiltro(todasSugestoes);
     const sugestoes = filtrarSugestoesPorTipo(todasSugestoes, tipoSelecionado);
     const livres = calcularHorariosLivres(selecionadas).filter((d) => d.dia !== 'DOM');
@@ -45,7 +45,8 @@ export function abrirModalSugestoes({ dados, store, aoAdicionar }) {
         <div>
           <h2 class="modal__title" id="sugestoes-titulo">${icone('horarios', 'icone-titulo')} Sugestões para horários vagos</h2>
           <p class="modal__subtitle">
-            Turmas de todas as disciplinas que cabem na sua grade <strong>sem nenhum conflito</strong>.
+            Turmas que cabem na sua grade <strong>sem nenhum conflito</strong>.
+            ${syncGraduacao ? '<span class="badge badge--uefs">Sincronizado com a Graduação</span>' : ''}
           </p>
         </div>
         <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
@@ -126,16 +127,23 @@ export function abrirModalSugestoes({ dados, store, aoAdicionar }) {
   return () => dialog.open && dialog.close();
 }
 
-function cardSugestao({ disciplina, turmas }) {
+function cardSugestao({ disciplina, turmas, gradInfo }) {
+  const faltaPrereq = Boolean(gradInfo?.faltaPrerequisito);
   return `
-    <article class="sug" style="--h:${disciplina.matiz}">
+    <article class="sug ${faltaPrereq ? 'sug--falta-prereq' : ''}" style="--h:${disciplina.matiz}">
       <header class="sug__cabecalho">
         <span class="disc__codigo">${esc(disciplina.codigo)}</span>
         <span class="badge badge--violet">${esc(disciplina.categoria)}</span>
         ${htmlCargaHorariaDisciplina(disciplina)}
         <span class="badge">${esc(NOME_TIPO[disciplina.tipo])}</span>
+        ${
+          faltaPrereq
+            ? `<span class="badge badge--danger" title="${esc(gradInfo.motivoPrerequisito)}">${icone('cadeado')} Falta pré-requisito</span>`
+            : ''
+        }
       </header>
       <h4 class="sug__nome">${esc(disciplina.nome)}</h4>
+      ${faltaPrereq && gradInfo.motivoPrerequisito ? `<p class="disc__prereq-aviso">${esc(gradInfo.motivoPrerequisito)}</p>` : ''}
       <div class="sug__turmas">
         ${turmas
           .map(

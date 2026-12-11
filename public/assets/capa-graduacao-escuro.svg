@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Prévia do Organizador da Graduação no tema escuro">
+  <rect width="640" height="400" fill="#0F1B2D"/>
+
+  <g transform="translate(46, 34)">
+    <rect x="0" y="6" width="548" height="332" rx="14" fill="#020617" opacity="0.45"/>
+    <rect width="548" height="332" rx="14" fill="#162234" stroke="#28384F" stroke-width="1.5"/>
+
+    <path d="M 0 14 Q 0 0 14 0 H 534 Q 548 0 548 14 V 48 H 0 Z" fill="#1C2A40"/>
+    <line x1="0" y1="48" x2="548" y2="48" stroke="#28384F" stroke-width="1"/>
+    <rect x="20" y="16" width="16" height="16" rx="4" fill="#2563EB"/>
+    <text x="44" y="29" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Organizador da Graduação</text>
+    <rect x="446" y="13" width="84" height="22" rx="11" fill="#1E3A5F"/>
+    <text x="488" y="27.5" text-anchor="middle" fill="#93C5FD" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">Res. 073/2023</text>
+
+    <g transform="translate(22, 66)">
+      <!-- 1º SEM -->
+      <rect x="0" y="0" width="90" height="22" rx="5" fill="#EF4444"/>
+      <text x="45" y="14.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">1º SEM</text>
+      <line x1="45" y1="22" x2="45" y2="210" stroke="#EF4444" stroke-width="1.5" opacity="0.3"/>
+      <rect x="4" y="34" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+      <text x="45" y="51" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA543</text>
+      <rect x="18" y="58" width="54" height="5" rx="2.5" fill="#7F3440"/>
+      <rect x="4" y="86" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+      <text x="45" y="103" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA801</text>
+      <rect x="18" y="110" width="54" height="5" rx="2.5" fill="#7F3440"/>
+      <rect x="4" y="138" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+      <text x="45" y="155" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC497</text>
+      <rect x="18" y="162" width="54" height="5" rx="2.5" fill="#7F3440"/>
+      <rect x="8" y="218" width="74" height="22" rx="6" fill="#24344B"/>
+      <text x="45" y="233" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">300h</text>
+
+      <!-- 2º SEM -->
+      <g transform="translate(104, 0)">
+        <rect x="0" y="0" width="90" height="22" rx="5" fill="#F97316"/>
+        <text x="45" y="14.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">2º SEM</text>
+        <line x1="45" y1="22" x2="45" y2="210" stroke="#F97316" stroke-width="1.5" opacity="0.3"/>
+        <rect x="4" y="34" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+        <text x="45" y="51" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA704</text>
+        <rect x="18" y="58" width="54" height="5" rx="2.5" fill="#7F3440"/>
+        <rect x="4" y="86" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+        <text x="45" y="103" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA806</text>
+        <rect x="18" y="110" width="54" height="5" rx="2.5" fill="#7F3440"/>
+        <rect x="4" y="138" width="82" height="40" rx="7" fill="#3B1820" stroke="#F87171" stroke-width="1.2"/>
+        <text x="45" y="155" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC498</text>
+        <rect x="18" y="162" width="54" height="5" rx="2.5" fill="#7F3440"/>
+        <rect x="8" y="218" width="74" height="22" rx="6" fill="#24344B"/>
+        <text x="45" y="233" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">315h</text>
+      </g>
+
+      <!-- 3º SEM (Cursando) -->
+      <g transform="translate(208, 0)">
+        <rect x="0" y="0" width="90" height="22" rx="5" fill="#EAB308"/>
+        <text x="45" y="14.5" text-anchor="middle" fill="#1E293B" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">3º SEM</text>
+        <line x1="45" y1="22" x2="45" y2="210" stroke="#EAB308" stroke-width="1.5" opacity="0.3"/>
+        <rect x="4" y="34" width="82" height="40" rx="7" fill="#382E12" stroke="#FACC15" stroke-width="1.2"/>
+        <text x="45" y="51" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA705</text>
+        <rect x="18" y="58" width="54" height="5" rx="2.5" fill="#7C6726"/>
+        <rect x="4" y="86" width="82" height="40" rx="7" fill="#382E12" stroke="#FACC15" stroke-width="1.2"/>
+        <text x="45" y="103" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA805</text>
+        <rect x="18" y="110" width="54" height="5" rx="2.5" fill="#7C6726"/>
+        <rect x="4" y="138" width="82" height="40" rx="7" fill="#382E12" stroke="#FACC15" stroke-width="1.2"/>
+        <text x="45" y="155" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA863</text>
+        <rect x="18" y="162" width="54" height="5" rx="2.5" fill="#7C6726"/>
+        <rect x="8" y="218" width="74" height="22" rx="6" fill="#24344B"/>
+        <text x="45" y="233" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">315h</text>
+      </g>
+
+      <!-- 4º SEM -->
+      <g transform="translate(312, 0)">
+        <rect x="0" y="0" width="90" height="22" rx="5" fill="#84CC16"/>
+        <text x="45" y="14.5" text-anchor="middle" fill="#1E293B" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">4º SEM</text>
+        <line x1="45" y1="22" x2="45" y2="210" stroke="#84CC16" stroke-width="1.5" opacity="0.3"/>
+        <rect x="4" y="34" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="51" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">EXA706</text>
+        <rect x="18" y="58" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="4" y="86" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="103" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC402</text>
+        <rect x="18" y="110" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="4" y="138" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="155" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC408</text>
+        <rect x="18" y="162" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="8" y="218" width="74" height="22" rx="6" fill="#24344B"/>
+        <text x="45" y="233" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">330h</text>
+      </g>
+
+      <!-- 5º SEM -->
+      <g transform="translate(416, 0)">
+        <rect x="0" y="0" width="90" height="22" rx="5" fill="#06B6D4"/>
+        <text x="45" y="14.5" text-anchor="middle" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">5º SEM</text>
+        <line x1="45" y1="22" x2="45" y2="210" stroke="#06B6D4" stroke-width="1.5" opacity="0.3"/>
+        <rect x="4" y="34" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="51" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC409</text>
+        <rect x="18" y="58" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="4" y="86" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="103" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">FIS310</text>
+        <rect x="18" y="110" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="4" y="138" width="82" height="40" rx="7" fill="#162032" stroke="#475569" stroke-width="1.2"/>
+        <text x="45" y="155" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700">TEC502</text>
+        <rect x="18" y="162" width="54" height="5" rx="2.5" fill="#334155"/>
+        <rect x="8" y="218" width="74" height="22" rx="6" fill="#24344B"/>
+        <text x="45" y="233" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">330h</text>
+      </g>
+
+      <path d="M 86 54 H 108" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <path d="M 190 54 H 212" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <path d="M 294 54 H 316" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3 2"/>
+    </g>
+  </g>
+</svg>
