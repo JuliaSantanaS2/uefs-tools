@@ -1,5 +1,5 @@
 /**
- * Registro central das aplicações do Hub.
+ * Registro central das aplicações do portal ECOMP · UEFS.
  * Para adicionar uma nova aplicação: inclua um item aqui e registre a rota em main.js.
  */
 export const APLICACOES = [
@@ -7,21 +7,23 @@ export const APLICACOES = [
     id: 'grade-semestral',
     titulo: 'Organizador de Grade Semestral',
     descricao:
-      'Monte sua grade de Engenharia de Computação (UEFS 2026.2), visualize a semana, detecte choques de horário e receba sugestões para os horários vagos.',
+      'Monte sua grade de Engenharia de Computação (UEFS 2026.2), visualize a semana, detecte choques de horário e encontre turmas para os horários vagos.',
     rota: '/grade',
     status: 'ativo',
-    capa: 'assets/capa-grade-semestral.jpg',
-    tags: ['Acadêmico', 'Agenda', 'UEFS'],
-    destaque: 'hsl(258, 90%, 66%)',
+    capa: 'assets/capa-grade-semestral.svg',
+    capaEscura: 'assets/capa-grade-semestral-escuro.svg',
+    tags: ['Acadêmico', 'Grade', 'UEFS 2026.2'],
+    destaque: 'var(--brand)',
   },
   {
     id: 'aplicacao-2',
     titulo: 'Aplicação 2',
-    descricao: 'Uma nova ferramenta está sendo preparada para o Hub. Fique de olho!',
+    descricao: 'Uma nova ferramenta acadêmica para estudantes da ECOMP está em desenvolvimento.',
     rota: '/app-2',
     status: 'em-breve',
-    capa: 'assets/capa-em-breve.jpg',
+    capa: 'assets/capa-em-breve.svg',
+    capaEscura: 'assets/capa-em-breve-escuro.svg',
     tags: ['Em breve'],
-    destaque: 'hsl(188, 86%, 53%)',
+    destaque: 'var(--brand)',
   },
 ];

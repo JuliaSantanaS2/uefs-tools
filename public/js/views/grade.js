@@ -1,5 +1,6 @@
 import { esc, debounce, pluralizar } from '../utils/dom.js';
 import { icone } from '../utils/icons.js';
+import { botaoTemaHtml } from '../utils/theme.js';
 import { toast } from '../utils/toast.js';
 import { confirmar } from '../utils/confirm.js';
 import { carregarDados } from '../grade/dataService.js';
@@ -302,15 +303,21 @@ function templateBase(dados) {
   return `
     <header class="grade-topo">
       <div class="grade-topo__esq">
-        <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao Hub" title="Voltar ao Hub">${icone('voltar')}</a>
+        <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
         <div>
-          <h1 class="grade-topo__titulo">Organizador de <span class="text-gradient">Grade Semestral</span></h1>
+          <h1 class="grade-topo__titulo">
+            <span>Organizador de Grade Semestral</span>
+            <span class="grade-topo__sigla">ECOMP · UEFS</span>
+          </h1>
           <p class="grade-topo__sub">${esc(meta.curso)} · ${esc(meta.instituicao)} · ${esc(meta.periodo)}</p>
         </div>
       </div>
-      <button type="button" class="btn btn--primary" id="btn-sugerir" data-acao="sugerir">
-        ${icone('brilho')} <span>Sugerir para horários vagos</span>
-      </button>
+      <div class="grade-topo__dir">
+        ${botaoTemaHtml({ compacto: true })}
+        <button type="button" class="btn btn--primary" id="btn-sugerir" data-acao="sugerir">
+          ${icone('horarios')} <span>Sugerir para horários vagos</span>
+        </button>
+      </div>
     </header>
 
     <nav class="abas-mobile" role="tablist" aria-label="Seções">

@@ -1,32 +1,31 @@
 import { APLICACOES } from '../apps.js';
 import { esc } from '../utils/dom.js';
 import { icone } from '../utils/icons.js';
+import { botaoTemaHtml } from '../utils/theme.js';
 import { contarSelecoesSalvas } from '../grade/storage.js';
 
 export function montarHub(raiz) {
   const qtdGrade = contarSelecoesSalvas();
-  const ativos = APLICACOES.filter((a) => a.status === 'ativo').length;
 
   const view = document.createElement('div');
   view.className = 'hub';
   view.innerHTML = `
     <header class="hub-topo container">
-      <a href="#/" class="marca" aria-label="Hub de Aplicações — início">
+      <a href="#/" class="marca" aria-label="Ecomp Tools — início">
         <span class="marca__logo">${icone('grade')}</span>
-        <span class="marca__nome">Hub<span class="text-gradient">.apps</span></span>
+        <span class="marca__nome">Ecomp <span class="text-accent">Tools</span></span>
       </a>
-      <span class="badge badge--success"><span class="ponto-vivo"></span>${ativos} ${ativos === 1 ? 'app ativo' : 'apps ativos'}</span>
+      ${botaoTemaHtml()}
     </header>
 
     <section class="hub-hero container">
-      <p class="hub-hero__eyebrow">${icone('foguete')} Sua central de ferramentas acadêmicas</p>
-      <h1 class="hub-hero__titulo">Tudo o que você precisa para o <span class="text-gradient">semestre</span>, em um só lugar.</h1>
+      <h1 class="hub-hero__titulo">Tudo o que você precisa para o <span class="text-accent">semestre</span>, em um só lugar.</h1>
       <p class="hub-hero__texto">Escolha uma aplicação abaixo. Seus dados ficam salvos apenas no seu navegador — sem cadastro, sem servidor.</p>
     </section>
 
-    <section class="container" aria-labelledby="titulo-biblioteca">
+    <section class="hub-secao container" aria-labelledby="titulo-biblioteca">
       <div class="hub-secao__cabecalho">
-        <h2 id="titulo-biblioteca" class="hub-secao__titulo">Biblioteca</h2>
+        <h2 id="titulo-biblioteca" class="hub-secao__titulo">Aplicações</h2>
         <span class="hub-secao__contador">${APLICACOES.length} aplicações</span>
       </div>
       <div class="hub-grid">
@@ -35,30 +34,10 @@ export function montarHub(raiz) {
     </section>
 
     <footer class="hub-rodape container">
-      <p>Feito para estudantes · Dados salvos localmente via <code>localStorage</code></p>
+      <p><strong>Ecomp Tools</strong> · UEFS</p>
+      <p>Dados salvos localmente no navegador</p>
     </footer>
   `;
-
-  // Efeito de inclinação 3D nos cards ativos
-  const aoMover = (e) => {
-    const card = e.target.closest('.app-card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
-    card.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`);
-  };
-  const aoSair = (e) => {
-    const card = e.target.closest('.app-card');
-    if (!card || card.contains(e.relatedTarget)) return;
-    card.style.removeProperty('--rx');
-    card.style.removeProperty('--ry');
-  };
-  view.addEventListener('pointermove', aoMover);
-  view.addEventListener('pointerout', aoSair);
 
   raiz.appendChild(view);
 }
@@ -67,12 +46,17 @@ function cardAplicacao(app, qtdSalvas) {
   const ativo = app.status === 'ativo';
   const statusBadge = ativo
     ? `<span class="badge badge--success">${icone('check')} Disponível</span>`
-    : `<span class="badge badge--warning">${icone('cadeado')} Em breve</span>`;
+    : `<span class="badge badge--gold">${icone('cadeado')} Em breve</span>`;
 
   const progresso =
     ativo && qtdSalvas > 0
       ? `<span class="app-card__info">${icone('livro')} ${qtdSalvas} ${qtdSalvas === 1 ? 'disciplina salva' : 'disciplinas salvas'}</span>`
       : '';
+
+  const capaHtml = app.capaEscura
+    ? `<img src="${esc(app.capa)}" alt="" class="img-tema-claro" loading="lazy" />
+       <img src="${esc(app.capaEscura)}" alt="" class="img-tema-escuro" loading="lazy" />`
+    : `<img src="${esc(app.capa)}" alt="" loading="lazy" />`;
 
   return `
     <a href="#${esc(app.rota)}" id="card-${esc(app.id)}"
@@ -80,8 +64,7 @@ function cardAplicacao(app, qtdSalvas) {
        style="--destaque:${esc(app.destaque)}"
        aria-label="${esc(app.titulo)}${ativo ? '' : ' (em breve)'}">
       <div class="app-card__capa">
-        <img src="${esc(app.capa)}" alt="" loading="lazy" />
-        <div class="app-card__brilho"></div>
+        ${capaHtml}
         <div class="app-card__status">${statusBadge}</div>
       </div>
       <div class="app-card__corpo">
@@ -90,7 +73,7 @@ function cardAplicacao(app, qtdSalvas) {
         <p class="app-card__descricao">${esc(app.descricao)}</p>
         <div class="app-card__rodape">
           ${progresso}
-          <span class="app-card__acao">${ativo ? `${icone('play')} Abrir` : 'Ver detalhes'} ${icone('seta')}</span>
+          <span class="app-card__acao">${ativo ? 'Abrir' : 'Ver detalhes'} ${icone('seta')}</span>
         </div>
       </div>
     </a>`;
