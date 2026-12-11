@@ -1,27 +1,42 @@
-import { esc, pluralizar } from '../../utils/dom.js';
-import { icone } from '../../utils/icons.js';
-import { NOME_TIPO } from '../normalizer.js';
-import { formatarDuracao } from '../time.js';
-import { calcularHorariosLivres, sugerirDisciplinas } from '../suggestions.js';
-import { haFiltrosAtivos } from '../filters.js';
-import { htmlHorarios, htmlProfessores, htmlTurnos } from './partials.js';
+import { esc, pluralizar } from '../../../shared/dom.js';
+import { icone } from '../../../shared/icons.js';
+import { NOME_TIPO } from '../data/normalizer.js';
+import { formatarDuracao } from '../domain/time.js';
+import {
+  FILTROS_SUGESTAO,
+  calcularHorariosLivres,
+  contarSugestoesPorFiltro,
+  filtrarSugestoesPorTipo,
+  sugerirDisciplinas,
+} from '../domain/suggestions.js';
+import {
+  htmlCargaHorariaDisciplina,
+  htmlCargaHorariaTurma,
+  htmlHorarios,
+  htmlProfessores,
+  htmlTurnos,
+} from './partials.js';
 
 const JANELA_MINIMA = 60; // só exibe janelas livres de pelo menos 1h
 
 /**
  * Modal de sugestões para horários vagos.
- * Recalcula automaticamente quando a grade muda (ex.: ao adicionar uma sugestão).
+ * Permite escolher o tipo de disciplina (obrigatórias, optativas, profissionalizante, etc.)
+ * diretamente no modal e recalcula automaticamente quando a grade muda.
  */
-export function abrirModalSugestoes({ dados, store, obterFiltros, aoAdicionar }) {
+export function abrirModalSugestoes({ dados, store, aoAdicionar }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'modal modal--sugestoes';
   dialog.setAttribute('aria-labelledby', 'sugestoes-titulo');
   document.body.appendChild(dialog);
 
+  let tipoSelecionado = 'todos';
+
   function render() {
     const selecionadas = store.obterSelecionadas();
-    const filtros = obterFiltros();
-    const sugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas, filtros);
+    const todasSugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas);
+    const contagens = contarSugestoesPorFiltro(todasSugestoes);
+    const sugestoes = filtrarSugestoesPorTipo(todasSugestoes, tipoSelecionado);
     const livres = calcularHorariosLivres(selecionadas).filter((d) => d.dia !== 'DOM');
     const rolagem = dialog.querySelector('.modal__body')?.scrollTop ?? 0;
 
@@ -30,12 +45,7 @@ export function abrirModalSugestoes({ dados, store, obterFiltros, aoAdicionar })
         <div>
           <h2 class="modal__title" id="sugestoes-titulo">${icone('horarios', 'icone-titulo')} Sugestões para horários vagos</h2>
           <p class="modal__subtitle">
-            Turmas que cabem na sua grade <strong>sem nenhum conflito</strong>.
-            ${
-              haFiltrosAtivos(filtros)
-                ? `<span class="badge badge--cyan">${icone('filtro')} Filtros ativos aplicados</span>`
-                : '<span class="badge">Considerando todas as disciplinas</span>'
-            }
+            Turmas de todas as disciplinas que cabem na sua grade <strong>sem nenhum conflito</strong>.
           </p>
         </div>
         <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
@@ -60,11 +70,26 @@ export function abrirModalSugestoes({ dados, store, obterFiltros, aoAdicionar })
             .join('')}
         </div>
 
+        <h3 class="sug__secao">Filtrar sugestões por tipo</h3>
+        <div class="sug-filtros" role="group" aria-label="Filtrar sugestões por tipo de disciplina">
+          ${FILTROS_SUGESTAO.map((f) => {
+            const qtd = contagens[f.id] ?? 0;
+            const ativo = f.id === tipoSelecionado;
+            return `<button type="button" class="sug-chip ${ativo ? 'is-ativo' : ''}"
+                            data-filtro-sugestao="${esc(f.id)}"
+                            aria-pressed="${ativo}"
+                            ${qtd === 0 && !ativo ? 'disabled' : ''}>
+                      <span>${esc(f.nome)}</span>
+                      <span class="sug-chip__qtd">${qtd}</span>
+                    </button>`;
+          }).join('')}
+        </div>
+
         <h3 class="sug__secao">${pluralizar(sugestoes.length, 'disciplina se encaixa', 'disciplinas se encaixam')}</h3>
         ${
           sugestoes.length
             ? `<div class="sug__lista">${sugestoes.map(cardSugestao).join('')}</div>`
-            : `<div class="estado-vazio">${icone('calendario')}<strong>Nenhuma turma cabe nos horários vagos</strong><span>Tente remover filtros ou liberar horários na grade.</span></div>`
+            : `<div class="estado-vazio">${icone('calendario')}<strong>Nenhuma turma cabe neste filtro</strong><span>Tente escolher outro tipo de disciplina ou liberar horários na grade.</span></div>`
         }
       </div>`;
 
@@ -79,6 +104,14 @@ export function abrirModalSugestoes({ dados, store, obterFiltros, aoAdicionar })
       dialog.close();
       return;
     }
+
+    const chip = e.target.closest('[data-filtro-sugestao]');
+    if (chip) {
+      tipoSelecionado = chip.dataset.filtroSugestao;
+      render();
+      return;
+    }
+
     const botao = e.target.closest('[data-acao="adicionar"]');
     if (botao) aoAdicionar(botao.dataset.turma);
   });
@@ -99,6 +132,7 @@ function cardSugestao({ disciplina, turmas }) {
       <header class="sug__cabecalho">
         <span class="disc__codigo">${esc(disciplina.codigo)}</span>
         <span class="badge badge--violet">${esc(disciplina.categoria)}</span>
+        ${htmlCargaHorariaDisciplina(disciplina)}
         <span class="badge">${esc(NOME_TIPO[disciplina.tipo])}</span>
       </header>
       <h4 class="sug__nome">${esc(disciplina.nome)}</h4>
@@ -109,7 +143,7 @@ function cardSugestao({ disciplina, turmas }) {
           <div class="sug__turma">
             <div class="turma__topo">
               <span class="turma__numero">${esc(t.numero)}</span>
-              <span class="turma__turnos">${htmlTurnos(t.turnos)}</span>
+              <span class="turma__turnos">${htmlTurnos(t.turnos)}${htmlCargaHorariaTurma(t)}</span>
               <button type="button" class="btn btn--sm btn--primary" data-acao="adicionar" data-turma="${esc(t.id)}">${icone('mais')} Adicionar</button>
             </div>
             ${htmlHorarios(t, { compacto: true })}

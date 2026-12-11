@@ -2,10 +2,12 @@
   "curso": "Engenharia de Computação",
   "instituicao": "UEFS",
   "periodo": "2026.2",
+  "data_inicio": "2026-08-05",
+  "data_fim": "2026-12-10",
   "curriculo": "Resolução CONSEPE 073/2023 (ingressantes a partir de 2024.1)",
   "fontes": [
-    "SAGRES — Horários finais 2026.2, emissão 22/07/2026",
-    "Resolução CONSEPE 073/2023"
+    "SAGRES — Vagas Oferecidas/Preenchidas 2026.2, emissão 22/07/2026",
+    "Fluxograma Curricular — Engenharia de Computação UEFS (Resolução CONSEPE 073/2023)"
   ],
   "disciplinas": [
     {
@@ -13,6 +15,7 @@
       "nome": "Educação Ambiental",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 45,
       "turmas": [
         {
           "numero": "TP01",
@@ -37,6 +40,7 @@
       "nome": "Ciência Política",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -67,6 +71,7 @@
       "nome": "História E Filosofia Da Ciência",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 45,
       "turmas": [
         {
           "numero": "T01",
@@ -91,6 +96,7 @@
       "nome": "Fundamentos Direito Publico E Privado",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T02",
@@ -121,6 +127,7 @@
       "nome": "Planejamento E Orçamento Público",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP02",
@@ -151,6 +158,7 @@
       "nome": "Projetos Econômicos E Financeiros",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "TP02",
@@ -175,6 +183,7 @@
       "nome": "Mercado De Capitais - A",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T02",
@@ -200,6 +209,7 @@
       "nome": "Introdução À Administração",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T02",
@@ -250,6 +260,7 @@
       "nome": "Contabilidade Geral I",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "02",
@@ -280,6 +291,7 @@
       "nome": "Introdução À Macroeconomia",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -310,6 +322,7 @@
       "nome": "Introdução À Microeconomia",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -340,6 +353,7 @@
       "nome": "Direito Trabalhista E Previdenciário",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -368,6 +382,7 @@
       "nome": "Princípio De Contab. Geral",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -398,6 +413,7 @@
       "nome": "Princípios De Administração",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -428,6 +444,7 @@
       "nome": "Educação Especial E Políticas Educacionais Inclusivas",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP05",
@@ -452,6 +469,7 @@
       "nome": "Relações Étnico-Raciais Na Escola",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP03",
@@ -479,9 +497,10 @@
     },
     {
       "codigo": "EXA085",
-      "nome": "Inteligência Artificial Generativa Na Educação",
-      "tipo": null,
+      "nome": "Inteligência Artificial Generativa na Educação",
+      "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -504,33 +523,33 @@
           ]
         }
       ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
     },
     {
       "codigo": "EXA417",
-      "nome": "Química Geral E De Materiais",
+      "nome": "Química Geral e de Materiais",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 45,
       "turmas": [
         {
           "numero": "T0P01",
           "professores": [
-            "Humberto Talma Da Cunha",
             "Humberto Talma Da Cunha"
           ],
           "horarios": [
             {
               "dia": "QUA",
-              "inicio": "11:30",
-              "fim": "12:30",
-              "local": null
-            },
-            {
-              "dia": "QUA",
               "inicio": "09:30",
               "fim": "11:30",
               "local": "PAT59 / UEFS"
+            },
+            {
+              "dia": "QUA",
+              "inicio": "11:30",
+              "fim": "12:30",
+              "local": null
             }
           ]
         }
@@ -540,9 +559,10 @@
     },
     {
       "codigo": "EXA543",
-      "nome": "Introdução Ao Cálculo",
+      "nome": "Introdução ao Cálculo",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -570,9 +590,10 @@
     },
     {
       "codigo": "EXA544",
-      "nome": "Linguagens Formais E Compiladores",
+      "nome": "Linguagens Formais e Compiladores",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -603,6 +624,7 @@
       "nome": "Teoria Da Computação",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -631,8 +653,9 @@
     {
       "codigo": "EXA612",
       "nome": "Estágio",
-      "tipo": "estagio",
-      "semestre_obrigatorio": 9,
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 255,
       "turmas": [
         {
           "numero": "E01",
@@ -650,13 +673,14 @@
         }
       ],
       "situacao_curricular": "consta_na_resolucao",
-      "categoria_exibicao": "Obrigatória do 9º semestre"
+      "categoria_exibicao": "Obrigatória do 10º semestre"
     },
     {
       "codigo": "EXA613",
-      "nome": "Mi Engenharia De Software",
+      "nome": "MI - Engenharia de Software",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -681,8 +705,7 @@
         {
           "numero": "TP02",
           "professores": [
-            "Bianca Leite Santana",
-            "0 0"
+            "Bianca Leite Santana"
           ],
           "horarios": [
             {
@@ -745,9 +768,10 @@
     },
     {
       "codigo": "EXA614",
-      "nome": "Tópicos De Formação Humanística",
+      "nome": "Tópicos de Formação Humanística",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -775,14 +799,14 @@
     },
     {
       "codigo": "EXA615",
-      "nome": "Ética Em Computação",
+      "nome": "Ética em Computação",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 8,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
           "professores": [
-            "Gabriela Ribeiro Peixoto Rezende Pinto",
             "Gabriela Ribeiro Peixoto Rezende Pinto"
           ],
           "horarios": [
@@ -813,8 +837,9 @@
     {
       "codigo": "EXA616",
       "nome": "Empreendedorismo I",
-      "tipo": "projeto_empreendedor",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -845,6 +870,7 @@
       "nome": "Informática Na Educação",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -875,6 +901,7 @@
       "nome": "Jogos Digitais",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -902,9 +929,10 @@
     },
     {
       "codigo": "EXA622",
-      "nome": "Extensão Em Computação I",
+      "nome": "Extensão em Computação I",
       "tipo": "extensao",
       "semestre_obrigatorio": 9,
+      "carga_horaria": 90,
       "turmas": [
         {
           "numero": "TP01",
@@ -936,6 +964,7 @@
       "nome": "Finanças Computacionais",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -963,9 +992,10 @@
     },
     {
       "codigo": "EXA702",
-      "nome": "Álgebra Vetorial E Geometria Analítica",
+      "nome": "Álgebra Vetorial e Geometria Analítica",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1016,6 +1046,7 @@
       "nome": "Álgebra Linear I E",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1043,9 +1074,10 @@
     },
     {
       "codigo": "EXA704",
-      "nome": "Cálculo Diferencial E Integral I E",
+      "nome": "Cálculo Diferencial e Integral I E",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1093,9 +1125,10 @@
     },
     {
       "codigo": "EXA705",
-      "nome": "Cálculo Diferencial E Integral Ii E",
-      "tipo": "modulo_obrigatorio",
+      "nome": "Cálculo Diferencial e Integral II E",
+      "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1144,8 +1177,9 @@
     {
       "codigo": "EXA706",
       "nome": "Equações Diferenciais I-E",
-      "tipo": "modulo_obrigatorio",
+      "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1173,9 +1207,10 @@
     },
     {
       "codigo": "EXA709",
-      "nome": "Probabilidade E Estatística I E",
+      "nome": "Probabilidade e Estatística I E",
       "tipo": "disciplina_obrigatoria",
       "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T03",
@@ -1223,9 +1258,10 @@
     },
     {
       "codigo": "EXA801",
-      "nome": "Algoritmos E Programação I",
-      "tipo": "modulo_integrador",
+      "nome": "Algoritmos e Programação I",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -1276,6 +1312,7 @@
       "nome": "Lógica Para Computação",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -1303,9 +1340,10 @@
     },
     {
       "codigo": "EXA805",
-      "nome": "Algoritmos E Programação Ii",
-      "tipo": "modulo_integrador",
+      "nome": "Algoritmos e Programação II",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -1353,9 +1391,10 @@
     },
     {
       "codigo": "EXA806",
-      "nome": "Estruturas De Dados",
-      "tipo": "modulo_integrador",
+      "nome": "Estruturas de Dados",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -1404,8 +1443,9 @@
     {
       "codigo": "EXA807",
       "nome": "Estruturas Discretas",
-      "tipo": "modulo_integrador",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -1433,9 +1473,10 @@
     },
     {
       "codigo": "EXA809",
-      "nome": "Engenharia De Software",
-      "tipo": "modulo_integrador",
+      "nome": "Engenharia de Software",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -1483,9 +1524,10 @@
     },
     {
       "codigo": "EXA810",
-      "nome": "Bancos De Dados",
-      "tipo": "modulo_integrador",
+      "nome": "Bancos de Dados",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -1507,9 +1549,10 @@
     },
     {
       "codigo": "EXA813",
-      "nome": "Análise E Projeto De Algoritmos",
+      "nome": "Análise e Projeto de Algoritmos",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -1536,34 +1579,11 @@
       "categoria_exibicao": "Obrigatória do 9º semestre"
     },
     {
-      "codigo": "EXA828",
-      "nome": "Estágio",
-      "tipo": null,
-      "semestre_obrigatorio": null,
-      "turmas": [
-        {
-          "numero": "E01",
-          "professores": [
-            "Larissa Rocha Soares Bastos"
-          ],
-          "horarios": [
-            {
-              "dia": "SAB",
-              "inicio": "15:30",
-              "fim": "17:30",
-              "local": null
-            }
-          ]
-        }
-      ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
-    },
-    {
       "codigo": "EXA854",
-      "nome": "Mi - Algoritmos",
+      "nome": "MI - Algoritmos",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "TP01",
@@ -1641,9 +1661,10 @@
     },
     {
       "codigo": "EXA861",
-      "nome": "Introdução À Engenharia De Computação",
+      "nome": "Introdução à Engenharia de Computação",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -1665,9 +1686,10 @@
     },
     {
       "codigo": "EXA863",
-      "nome": "Mi - Programação",
+      "nome": "MI - Programação",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 3,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "TP01",
@@ -1748,6 +1770,7 @@
       "nome": "Arquitetura E Design De Software",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -1776,8 +1799,9 @@
     {
       "codigo": "FIS155",
       "nome": "Física I",
-      "tipo": null,
-      "semestre_obrigatorio": null,
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T04",
@@ -1800,14 +1824,15 @@
           ]
         }
       ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
     },
     {
       "codigo": "FIS156",
       "nome": "Física Experimental I",
-      "tipo": null,
-      "semestre_obrigatorio": null,
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "P04",
@@ -1852,14 +1877,15 @@
           ]
         }
       ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
     },
     {
       "codigo": "FIS160",
-      "nome": "Física Iii",
-      "tipo": null,
-      "semestre_obrigatorio": null,
+      "nome": "Física III",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T02",
@@ -1882,14 +1908,54 @@
           ]
         }
       ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "FIS161",
+      "nome": "Física Experimental III",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "P0301",
+          "professores": [
+            "Ernando Silva Ferreira"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": "MP42 / UEFS"
+            }
+          ]
+        },
+        {
+          "numero": "P0302",
+          "professores": [
+            "Carlos Eduardo Magalhães Batista"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": "MP42 / UEFS"
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
     },
     {
       "codigo": "LET808",
       "nome": "Libras: Noções Básicas",
       "tipo": "optativa_humanistica",
       "semestre_obrigatorio": null,
+      "carga_horaria": 45,
       "turmas": [
         {
           "numero": "T09",
@@ -1914,6 +1980,7 @@
       "nome": "Ciências Do Ambiente - E",
       "tipo": "optativa_complementar",
       "semestre_obrigatorio": null,
+      "carga_horaria": 45,
       "turmas": [
         {
           "numero": "TP01",
@@ -1938,6 +2005,7 @@
       "nome": "Métodos Computacionais",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -1988,12 +2056,12 @@
       "nome": "Circuitos Elétricos",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
           "professores": [
-            "Delmar Broglio Carvalho",
-            "0 0"
+            "Delmar Broglio Carvalho"
           ],
           "horarios": [
             {
@@ -2080,6 +2148,7 @@
       "nome": "Eletrônica Geral",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 7,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -2104,6 +2173,7 @@
       "nome": "Sistemas Robóticos Autônomos",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2131,9 +2201,10 @@
     },
     {
       "codigo": "TEC221",
-      "nome": "Tópicos De Formação Complementar",
+      "nome": "Tópicos de Formação Complementar",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2161,9 +2232,10 @@
     },
     {
       "codigo": "TEC222",
-      "nome": "Trabalho De Conclusão De Curso Ii",
+      "nome": "Trabalho de Conclusão de Curso II",
       "tipo": "tcc",
-      "semestre_obrigatorio": 9,
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2181,13 +2253,14 @@
         }
       ],
       "situacao_curricular": "consta_na_resolucao",
-      "categoria_exibicao": "Obrigatória do 9º semestre"
+      "categoria_exibicao": "Obrigatória do 10º semestre"
     },
     {
       "codigo": "TEC224",
-      "nome": "Extensão Em Computação Ii",
+      "nome": "Extensão em Computação II",
       "tipo": "extensao",
-      "semestre_obrigatorio": 9,
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 90,
       "turmas": [
         {
           "numero": "TP01",
@@ -2211,13 +2284,14 @@
         }
       ],
       "situacao_curricular": "consta_na_resolucao",
-      "categoria_exibicao": "Obrigatória do 9º semestre"
+      "categoria_exibicao": "Obrigatória do 10º semestre"
     },
     {
       "codigo": "TEC401",
       "nome": "Circuitos Digitais",
-      "tipo": "modulo_integrador",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 2,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -2239,9 +2313,10 @@
     },
     {
       "codigo": "TEC402",
-      "nome": "Arquitetura De Computadores",
-      "tipo": "modulo_integrador",
+      "nome": "Arquitetura de Computadores",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -2272,6 +2347,7 @@
       "nome": "Sistemas Operacionais",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -2319,9 +2395,10 @@
     },
     {
       "codigo": "TEC409",
-      "nome": "Redes De Computadores",
+      "nome": "Redes de Computadores",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -2369,9 +2446,10 @@
     },
     {
       "codigo": "TEC412",
-      "nome": "Sinais E Sistemas",
+      "nome": "Sinais e Sistemas",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 7,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "T01",
@@ -2399,9 +2477,10 @@
     },
     {
       "codigo": "TEC430",
-      "nome": "Processamento Digital De Sinais",
+      "nome": "Processamento Digital de Sinais",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -2426,6 +2505,7 @@
       "nome": "Computação Visual",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2456,6 +2536,7 @@
       "nome": "Segurança De Computadores E Criptografia",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2483,9 +2564,10 @@
     },
     {
       "codigo": "TEC497",
-      "nome": "Introdução A Eletrônica",
-      "tipo": "modulo_integrador",
+      "nome": "Introdução à Eletrônica",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "P01",
@@ -2550,15 +2632,15 @@
     },
     {
       "codigo": "TEC498",
-      "nome": "Mi - Projeto De Circuitos Digitais",
+      "nome": "MI - Projeto de Circuitos Digitais",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
       "turmas": [
         {
-          "numero": "TP01",
+          "numero": "TP01 (Manhã)",
           "professores": [
-            "Thiago Cerqueira De Jesus",
-            "Wild Freitas Da Silva Santos"
+            "Thiago Cerqueira De Jesus"
           ],
           "horarios": [
             {
@@ -2572,7 +2654,15 @@
               "inicio": "09:30",
               "fim": "11:30",
               "local": "MT38A / UEFS"
-            },
+            }
+          ]
+        },
+        {
+          "numero": "TP01 (Tarde)",
+          "professores": [
+            "Wild Freitas Da Silva Santos"
+          ],
+          "horarios": [
             {
               "dia": "QUA",
               "inicio": "13:30",
@@ -2633,9 +2723,10 @@
     },
     {
       "codigo": "TEC499",
-      "nome": "Mi - Sistemas Digitais",
+      "nome": "MI - Sistemas Digitais",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2703,9 +2794,10 @@
     },
     {
       "codigo": "TEC501",
-      "nome": "Eletrônica Para Processamento Digital De Sinais",
+      "nome": "Eletrônica para Processamento Digital de Sinais",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -2727,9 +2819,10 @@
     },
     {
       "codigo": "TEC502",
-      "nome": "Mi - Concorrência E Conectividade",
+      "nome": "MI - Concorrência e Conectividade",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2774,8 +2867,7 @@
         {
           "numero": "TP03",
           "professores": [
-            "Elisângela Oliveira Carneiro",
-            "0 0"
+            "Elisângela Oliveira Carneiro"
           ],
           "horarios": [
             {
@@ -2818,9 +2910,10 @@
     },
     {
       "codigo": "TEC503",
-      "nome": "Produção De Textos Técnicos E Acadêmicos",
-      "tipo": "modulo_integrador",
+      "nome": "Produção de Textos Técnicos e Acadêmicos",
+      "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "TP01",
@@ -2856,9 +2949,10 @@
     },
     {
       "codigo": "TEC506",
-      "nome": "Mi - Projetos De Circuitos Eletrônicos",
+      "nome": "MI - Projetos de Circuitos Eletrônicos",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 7,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "TP01",
@@ -2897,6 +2991,7 @@
       "nome": "Sistemas Distribuídos Avançados",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2927,6 +3022,7 @@
       "nome": "Computação De Alto Desempenho",
       "tipo": "optativa_profissionalizante",
       "semestre_obrigatorio": null,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -2954,9 +3050,10 @@
     },
     {
       "codigo": "TEC513",
-      "nome": "Mi - Processamento Digital De Sinais",
+      "nome": "MI - Processamento Digital de Sinais",
       "tipo": "modulo_integrador",
       "semestre_obrigatorio": 8,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -3004,9 +3101,10 @@
     },
     {
       "codigo": "TEC517",
-      "nome": "Metodologia Da Pesquisa E Desenvolvimento Em Engenharia De Computação",
+      "nome": "Metodologia da P&D em Engenharia de Computação",
       "tipo": "modulo_obrigatorio",
       "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
       "turmas": [
         {
           "numero": "T01",
@@ -3028,9 +3126,10 @@
     },
     {
       "codigo": "TEC518",
-      "nome": "Trabalho De Conclusão De Curso I",
+      "nome": "Trabalho de Conclusão de Curso I",
       "tipo": "tcc",
       "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
       "turmas": [
         {
           "numero": "TP01",
@@ -3051,48 +3150,22 @@
       "categoria_exibicao": "Obrigatória do 9º semestre"
     },
     {
-      "codigo": "TEC519",
-      "nome": "Trabalho De Conclusão De Curso Ii",
-      "tipo": null,
-      "semestre_obrigatorio": null,
-      "turmas": [
-        {
-          "numero": "TP01",
-          "professores": [
-            "Márcia Lissandra Machado Prado"
-          ],
-          "horarios": [
-            {
-              "dia": "SAB",
-              "inicio": "09:30",
-              "fim": "11:30",
-              "local": "PAT39 / UEFS"
-            }
-          ]
-        }
-      ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
-    },
-    {
       "codigo": "UCE008",
-      "nome": "Ensino De Programação Em Python Para Estudantes Do Ensino Médio De Escolas Públicas",
-      "tipo": null,
-      "semestre_obrigatorio": null,
+      "nome": "Ensino de Programação em Python para Estudantes do Ensino Médio de Escolas Públicas",
+      "tipo": "extensao",
+      "semestre_obrigatorio": 7,
+      "carga_horaria": 90,
       "turmas": [
         {
           "numero": "TP01",
           "professores": [
-            "Pâmela Michele Cândida Cortez",
-            "Ofertadas: Ocupadas: Ocupadas Curso: Inicial",
-            "¹",
-            "² ³"
+            "Pâmela Michele Cândida Cortez"
           ],
           "horarios": []
         }
       ],
-      "situacao_curricular": "nao_identificada_na_resolucao",
-      "categoria_exibicao": "Não classificada na resolução"
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 7º semestre"
     }
   ]
 }

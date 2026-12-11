@@ -11,7 +11,7 @@ function lerBruto() {
     if (!texto) return null;
     return JSON.parse(texto);
   } catch {
-    return null; // JSON corrompido ou localStorage indisponível
+    return null;
   }
 }
 

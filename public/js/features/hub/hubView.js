@@ -1,8 +1,8 @@
-import { APLICACOES } from '../apps.js';
-import { esc } from '../utils/dom.js';
-import { icone } from '../utils/icons.js';
-import { botaoTemaHtml } from '../utils/theme.js';
-import { contarSelecoesSalvas } from '../grade/storage.js';
+import { APLICACOES } from '../../core/apps.js';
+import { esc } from '../../shared/dom.js';
+import { icone } from '../../shared/icons.js';
+import { botaoTemaHtml } from '../../shared/theme.js';
+import { contarSelecoesSalvas } from '../grade/data/storage.js';
 
 export function montarHub(raiz) {
   const qtdGrade = contarSelecoesSalvas();

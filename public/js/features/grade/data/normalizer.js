@@ -1,7 +1,7 @@
-import { normalizarTexto } from '../utils/dom.js';
-import { ORDEM_DIA, calcularTurno, horaValida, paraMinutos } from './time.js';
+import { normalizarTexto } from '../../../shared/dom.js';
+import { ORDEM_DIA, calcularTurno, horaValida, paraMinutos } from '../domain/time.js';
 
-/** Rótulos dos tipos de disciplina (inclui tipos extras encontrados no JSON). */
+/** Rótulos dos tipos de disciplina exibidos nos filtros e badges. */
 export const TIPOS = [
   { id: 'modulo_obrigatorio', nome: 'Módulo obrigatório' },
   { id: 'modulo_integrador', nome: 'Módulo integrador (MI)' },
@@ -9,10 +9,8 @@ export const TIPOS = [
   { id: 'optativa_profissionalizante', nome: 'Optativa profissionalizante' },
   { id: 'optativa_humanistica', nome: 'Optativa humanística' },
   { id: 'optativa_complementar', nome: 'Optativa complementar' },
-  { id: 'estagio', nome: 'Estágio' },
   { id: 'tcc', nome: 'TCC' },
   { id: 'extensao', nome: 'Extensão' },
-  { id: 'projeto_empreendedor', nome: 'Projeto empreendedor' },
   { id: 'nao_classificada', nome: 'Não classificada' },
 ];
 export const NOME_TIPO = Object.fromEntries(TIPOS.map((t) => [t.id, t.nome]));
@@ -25,11 +23,6 @@ const CATEGORIAS_OPTATIVAS = {
   'optativa complementar': { curta: 'Opt. Complementar', ordem: 102 },
 };
 
-/**
- * "Obrigatória do 6º semestre" → "6º semestre"
- * "Optativa humanística"       → "Opt. Humanística"
- * "Não classificada na resolução" → "Não classificada"
- */
 export function encurtarCategoria(texto) {
   const original = String(texto ?? '').trim();
   const chave = normalizarTexto(original);
@@ -46,6 +39,24 @@ export function encurtarCategoria(texto) {
   }
   if (!chave || chave.startsWith('nao classificada')) return { curta: 'Não classificada', ordem: 200 };
   return { curta: original, ordem: 150 };
+}
+
+/**
+ * Normaliza o campo `carga_horaria` do JSON (aceita número como 60 ou texto como "60h").
+ * Retorna número inteiro em horas ou null quando ainda não informado.
+ */
+export function normalizarCargaHoraria(valor) {
+  if (typeof valor === 'number' && Number.isFinite(valor) && valor > 0) {
+    return Math.round(valor);
+  }
+  if (typeof valor === 'string') {
+    const match = valor.trim().match(/^(\d+(?:[.,]\d+)?)/);
+    if (match) {
+      const num = Number(match[1].replace(',', '.'));
+      if (Number.isFinite(num) && num > 0) return Math.round(num);
+    }
+  }
+  return null;
 }
 
 /**
@@ -118,14 +129,15 @@ function normalizarTurma(turmaBruta, disciplina, indice, idsUsados) {
     horarios,
     semHorario: horarios.length === 0,
     turnos: [...new Set(horarios.map((h) => h.turno))],
+    cargaHoraria: normalizarCargaHoraria(turmaBruta?.carga_horaria) ?? disciplina.cargaHoraria,
     cargaSemanalMin: horarios.reduce((soma, h) => soma + (h.fimMin - h.inicioMin), 0),
-    disciplina, // referência de volta para facilitar a renderização
+    disciplina,
   };
 }
 
 /**
  * Matiz HSL estável por código da disciplina, mapeado sobre uma paleta
- * acadêmica legível em fundo claro (sem tons neon ou amarelo lavado).
+ * equilibrada nos temas claro e escuro.
  */
 const MATIZES_ACADEMICOS = [210, 195, 162, 228, 26, 350, 178, 250, 38, 142, 14, 202];
 
@@ -135,7 +147,7 @@ function corDaDisciplina(codigo) {
   return MATIZES_ACADEMICOS[hash % MATIZES_ACADEMICOS.length];
 }
 
-export function normalizarDisciplina(bruta) {
+export function normalizarDisciplina(bruta, cargasHorarias = {}) {
   const codigo = String(bruta?.codigo ?? '').trim();
   if (!codigo) return null;
 
@@ -145,10 +157,11 @@ export function normalizarDisciplina(bruta) {
     nome: String(bruta.nome ?? codigo).trim(),
     tipo: bruta.tipo && NOME_TIPO[bruta.tipo] ? bruta.tipo : 'nao_classificada',
     semestre: Number.isInteger(bruta.semestre_obrigatorio) ? bruta.semestre_obrigatorio : null,
+    cargaHoraria: normalizarCargaHoraria(bruta.carga_horaria) ?? normalizarCargaHoraria(cargasHorarias[codigo]),
     categoria: categoria.curta,
     categoriaOrdem: categoria.ordem,
     situacao: bruta.situacao_curricular ?? null,
-    matiz: Math.round(corDaDisciplina(codigo)),
+    matiz: corDaDisciplina(codigo),
     turmas: [],
   };
 
@@ -163,12 +176,12 @@ export function normalizarDisciplina(bruta) {
   return disciplina;
 }
 
-export function normalizarDados(json) {
+export function normalizarDados(json, cargasHorarias = {}) {
   const lista = Array.isArray(json?.disciplinas) ? json.disciplinas : [];
   const vistos = new Set();
 
   const disciplinas = lista
-    .map(normalizarDisciplina)
+    .map((item) => normalizarDisciplina(item, cargasHorarias))
     .filter((d) => d && d.turmas.length > 0 && !vistos.has(d.codigo) && vistos.add(d.codigo))
     .sort((a, b) => a.categoriaOrdem - b.categoriaOrdem || a.nome.localeCompare(b.nome, 'pt-BR'));
 
@@ -177,6 +190,8 @@ export function normalizarDados(json) {
       curso: json?.curso ?? 'Curso',
       instituicao: json?.instituicao ?? '',
       periodo: json?.periodo ?? '',
+      dataInicio: json?.data_inicio ?? null,
+      dataFim: json?.data_fim ?? null,
     },
     disciplinas,
   };

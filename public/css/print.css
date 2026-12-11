@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Impressão / Exportação em PDF — Grade Semestral (A4 paisagem)
+   ========================================================================== */
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #app,
+  #toasts,
+  dialog {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #0f172a;
+  }
+
+  .print-topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #004a8f;
+  }
+  .print-topo__titulo {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #004a8f;
+    line-height: 1.15;
+  }
+  .print-topo__sub {
+    margin: 2px 0 0;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  .print-topo__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+  .print-topo__meta span {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+  }
+
+  .print-aviso {
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+
+  /* Grade semanal otimizada para caber limpa em A4 paisagem */
+  .print-agenda {
+    --slot-h: 16px;
+    --off: 6px;
+    --col-hora: 44px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--col-hora) repeat(var(--dias, 6), 1fr);
+    grid-template-rows: auto calc(var(--slots) * var(--slot-h) + var(--off) * 2);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .print-agenda__canto,
+  .print-agenda__dia {
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .print-agenda__canto {
+    border-right: 1px solid #cbd5e1;
+  }
+  .print-agenda__dia {
+    border-left: 1px solid #e2e8f0;
+  }
+  .print-agenda__horas {
+    position: relative;
+    background: #f8fafc;
+    border-right: 1px solid #cbd5e1;
+  }
+  .print-agenda__hora {
+    position: absolute;
+    right: 6px;
+    top: calc(var(--off) + var(--i) * var(--slot-h));
+    transform: translateY(-50%);
+    font-size: 7pt;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #475569;
+  }
+  .print-agenda__coluna {
+    position: relative;
+    border-left: 1px solid #e2e8f0;
+    background-image: repeating-linear-gradient(
+      180deg,
+      #e2e8f0 0 1px,
+      transparent 1px calc(var(--slot-h) * 2)
+    );
+    background-position: 0 var(--off);
+    background-size: 100% calc(100% - var(--off) * 2);
+    background-repeat: no-repeat;
+  }
+
+  .print-evento {
+    position: absolute;
+    top: calc(var(--off) + var(--inicio) * var(--slot-h) + 1px);
+    height: calc(var(--dur) * var(--slot-h) - 2px);
+    left: calc(2px + var(--col) * (100% - 4px) / var(--cols));
+    width: calc((100% - 4px) / var(--cols) - 2px);
+    padding: 2px 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: hsl(var(--h), 55%, 94%);
+    border: 1px solid hsl(var(--h), 42%, 76%);
+    border-left: 3px solid hsl(var(--h), 60%, 40%);
+    line-height: 1.18;
+  }
+  .print-evento--conflito {
+    background: #fef2f2;
+    border-color: #dc2626;
+    border-left-color: #b91c1c;
+  }
+  .print-evento__codigo {
+    font-size: 7pt;
+    font-weight: 700;
+    color: hsl(var(--h), 64%, 26%);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .print-evento--conflito .print-evento__codigo {
+    color: #b91c1c;
+  }
+  .print-evento__nome {
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .print-evento__detalhe {
+    font-size: 6.5pt;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Tabela resumo das turmas */
+  .print-resumo {
+    margin-top: 12px;
+  }
+  .print-resumo__titulo {
+    margin: 0 0 6px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #004a8f;
+  }
+  .print-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+  .print-tabela th,
+  .print-tabela td {
+    text-align: left;
+    padding: 4px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  .print-tabela th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .print-tabela tr {
+    page-break-inside: avoid;
+  }
+}

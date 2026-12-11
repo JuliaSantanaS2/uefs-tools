@@ -1,5 +1,5 @@
-import { icone } from '../utils/icons.js';
-import { botaoTemaHtml } from '../utils/theme.js';
+import { icone } from '../../shared/icons.js';
+import { botaoTemaHtml } from '../../shared/theme.js';
 
 export function montarNaoEncontrada(raiz) {
   const view = document.createElement('section');

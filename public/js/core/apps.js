@@ -1,6 +1,7 @@
 /**
- * Registro central das aplicações do portal ECOMP · UEFS.
- * Para adicionar uma nova aplicação: inclua um item aqui e registre a rota em main.js.
+ * Registro central das aplicações do Ecomp Tools.
+ * Para adicionar uma nova aplicação: crie a pasta em js/features/<app>,
+ * inclua um item aqui e registre a rota em js/main.js.
  */
 export const APLICACOES = [
   {

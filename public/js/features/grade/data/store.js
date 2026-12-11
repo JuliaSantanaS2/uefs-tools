@@ -5,10 +5,9 @@ import { carregarSelecoes, salvarSelecoes } from './storage.js';
  * Toda alteração é persistida no localStorage e notifica os assinantes.
  */
 export function criarStore(dados) {
-  const selecao = new Map(); // codigo da disciplina -> turma
+  const selecao = new Map();
   const assinantes = new Set();
 
-  // Restaura a grade salva, ignorando turmas que não existem mais no JSON
   for (const { codigo, numero } of carregarSelecoes()) {
     const disciplina = dados.disciplinasPorCodigo.get(codigo);
     const turma = disciplina?.turmas.find((t) => t.numero === numero);
@@ -31,7 +30,6 @@ export function criarStore(dados) {
       const turma = dados.turmasPorId.get(turmaId);
       return !!turma && selecao.get(turma.disciplina.codigo)?.id === turmaId;
     },
-    /** Adiciona (ou troca) a turma da disciplina. Retorna { acao, anterior }. */
     adicionar(turmaId) {
       const turma = dados.turmasPorId.get(turmaId);
       if (!turma) return { acao: 'invalida' };
