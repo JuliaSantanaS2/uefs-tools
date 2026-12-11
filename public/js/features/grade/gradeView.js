@@ -1,24 +1,25 @@
-import { esc, debounce, pluralizar } from '../utils/dom.js';
-import { icone } from '../utils/icons.js';
-import { botaoTemaHtml } from '../utils/theme.js';
-import { toast } from '../utils/toast.js';
-import { confirmar } from '../utils/confirm.js';
-import { carregarDados } from '../grade/dataService.js';
-import { criarStore } from '../grade/store.js';
-import { TIPOS, NOME_TIPO } from '../grade/normalizer.js';
-import { TURNOS, NOME_DIA } from '../grade/time.js';
+import { esc, debounce, pluralizar } from '../../shared/dom.js';
+import { icone } from '../../shared/icons.js';
+import { botaoTemaHtml } from '../../shared/theme.js';
+import { toast } from '../../shared/toast.js';
+import { confirmar } from '../../shared/confirm.js';
+import { carregarDados } from './data/dataService.js';
+import { criarStore } from './data/store.js';
+import { TIPOS, NOME_TIPO } from './data/normalizer.js';
+import { TURNOS, NOME_DIA } from './domain/time.js';
 import {
   aplicarFiltros,
   contarPorTipo,
   criarFiltrosPadrao,
   haFiltrosAtivos,
   opcoesDeSemestre,
-} from '../grade/filters.js';
-import { detectarConflitos, mapearConflitos } from '../grade/conflicts.js';
-import { renderListaDisciplinas } from '../grade/components/listaDisciplinas.js';
-import { renderAgenda } from '../grade/components/agenda.js';
-import { renderPainelSelecionadas } from '../grade/components/painelSelecionadas.js';
-import { abrirModalSugestoes } from '../grade/components/modalSugestoes.js';
+} from './domain/filters.js';
+import { detectarConflitos, mapearConflitos } from './domain/conflicts.js';
+import { renderListaDisciplinas } from './components/listaDisciplinas.js';
+import { renderAgenda } from './components/agenda.js';
+import { renderPainelSelecionadas } from './components/painelSelecionadas.js';
+import { abrirModalSugestoes } from './components/modalSugestoes.js';
+import { abrirModalExportar } from './export/modalExportar.js';
 
 const CHAVE_PAINEL = 'hub-apps:grade-semestral:painel-aberto';
 
@@ -42,7 +43,7 @@ export async function montarGrade(raiz) {
         <h1>Não foi possível carregar as disciplinas</h1>
         <p>${esc(erro.message)}</p>
         <div class="em-breve__acoes">
-          <a href="#/" class="btn">${icone('voltar')} Voltar ao Hub</a>
+          <a href="#/" class="btn">${icone('voltar')} Voltar ao início</a>
           <button type="button" class="btn btn--primary" id="btn-tentar-novamente">Tentar novamente</button>
         </div>
       </div>`;
@@ -77,6 +78,7 @@ export async function montarGrade(raiz) {
     tipo: view.querySelector('#filtro-tipo'),
     limparFiltros: view.querySelector('#btn-limpar-filtros'),
     contadorAba: view.querySelector('#contador-aba-agenda'),
+    btnExportar: view.querySelector('#btn-exportar'),
   };
 
   /* ------------------------------ Renderização ------------------------------ */
@@ -103,6 +105,11 @@ export async function montarGrade(raiz) {
       ${semHorario ? ` · <span class="texto-aviso">${semHorario} sem horário definido</span>` : ''}`;
     el.contadorAba.textContent = selecionadas.length;
     el.contadorAba.hidden = selecionadas.length === 0;
+
+    el.btnExportar.disabled = selecionadas.length === 0;
+    el.btnExportar.title = selecionadas.length
+      ? 'Exportar grade em PDF ou Google Agenda'
+      : 'Adicione disciplinas à grade para exportar';
   }
 
   function renderTudo() {
@@ -156,7 +163,6 @@ export async function montarGrade(raiz) {
     const disciplina = dados.disciplinasPorCodigo.get(codigo);
     if (!disciplina) return;
 
-    // Garante que a disciplina apareça na lista mesmo com filtros ativos
     const visivel = aplicarFiltros([disciplina], estado.filtros).length > 0;
     if (!visivel) {
       estado.filtros = criarFiltrosPadrao();
@@ -244,13 +250,27 @@ export async function montarGrade(raiz) {
         renderLista();
         break;
       case 'sugerir':
+        if (fecharModal) fecharModal();
         fecharModal = abrirModalSugestoes({
           dados,
           store,
-          obterFiltros: () => estado.filtros,
           aoAdicionar: adicionarTurma,
         });
         break;
+      case 'exportar': {
+        const selecionadas = store.obterSelecionadas();
+        if (!selecionadas.length) return;
+        const conflitos = detectarConflitos(selecionadas);
+        const mapaConflitos = mapearConflitos(conflitos);
+        if (fecharModal) fecharModal();
+        fecharModal = abrirModalExportar({
+          meta: dados.meta,
+          selecionadas,
+          conflitos,
+          mapaConflitos,
+        });
+        break;
+      }
     }
   });
 
@@ -274,7 +294,6 @@ export async function montarGrade(raiz) {
     renderLista();
   });
 
-  // Mantém a grade sincronizada se o usuário editar em outra aba do navegador
   const aoMudarStorage = (e) => {
     if (e.key && e.key.startsWith('hub-apps:grade-semestral:v')) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -305,15 +324,15 @@ function templateBase(dados) {
       <div class="grade-topo__esq">
         <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
         <div>
-          <h1 class="grade-topo__titulo">
-            <span>Organizador de Grade Semestral</span>
-            <span class="grade-topo__sigla">ECOMP · UEFS</span>
-          </h1>
+          <h1 class="grade-topo__titulo">Organizador de Grade Semestral</h1>
           <p class="grade-topo__sub">${esc(meta.curso)} · ${esc(meta.instituicao)} · ${esc(meta.periodo)}</p>
         </div>
       </div>
       <div class="grade-topo__dir">
         ${botaoTemaHtml({ compacto: true })}
+        <button type="button" class="btn" id="btn-exportar" data-acao="exportar" disabled>
+          ${icone('exportar')} <span>Exportar</span>
+        </button>
         <button type="button" class="btn btn--primary" id="btn-sugerir" data-acao="sugerir">
           ${icone('horarios')} <span>Sugerir para horários vagos</span>
         </button>
@@ -353,9 +372,9 @@ function templateBase(dados) {
               <span class="field__label">Tipo</span>
               <select id="filtro-tipo" class="select">
                 <option value="">Todos</option>
-                ${TIPOS.map(
-                  (t) => `<option value="${t.id}" ${porTipo[t.id] ? '' : 'disabled'}>${esc(NOME_TIPO[t.id])} (${porTipo[t.id] ?? 0})</option>`
-                ).join('')}
+                ${TIPOS.filter((t) => porTipo[t.id] > 0)
+                  .map((t) => `<option value="${t.id}">${esc(NOME_TIPO[t.id])} (${porTipo[t.id]})</option>`)
+                  .join('')}
               </select>
             </label>
           </div>

@@ -1,9 +1,9 @@
-import { iniciarRouter } from './router.js';
-import { iniciarTema } from './utils/theme.js';
-import { montarHub } from './views/hub.js';
-import { montarGrade } from './views/grade.js';
-import { montarEmBreve } from './views/emBreve.js';
-import { montarNaoEncontrada } from './views/naoEncontrada.js';
+import { iniciarRouter } from './core/router.js';
+import { iniciarTema } from './shared/theme.js';
+import { montarHub } from './features/hub/hubView.js';
+import { montarGrade } from './features/grade/gradeView.js';
+import { montarEmBreve } from './features/hub/emBreveView.js';
+import { montarNaoEncontrada } from './features/hub/naoEncontradaView.js';
 
 iniciarTema();
 

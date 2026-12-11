@@ -1,10 +1,10 @@
-import { icone } from '../utils/icons.js';
-import { botaoTemaHtml } from '../utils/theme.js';
+import { icone } from '../../shared/icons.js';
+import { botaoTemaHtml } from '../../shared/theme.js';
 
 /**
  * Espaço reservado para a Aplicação 2.
- * Quando for desenvolvida, substitua esta view pela implementação real
- * (ex.: views/aplicacao2.js) e atualize a rota em main.js.
+ * Quando for desenvolvida, crie uma pasta em js/features/<nova-app>/
+ * e atualize a rota em js/main.js.
  */
 export function montarEmBreve(raiz) {
   const view = document.createElement('section');

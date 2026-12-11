@@ -1,4 +1,4 @@
-import { normalizarTexto } from '../utils/dom.js';
+import { normalizarTexto } from '../../../shared/dom.js';
 
 export function criarFiltrosPadrao() {
   return { busca: '', turnos: [], semestre: '', tipo: '' };

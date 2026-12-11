@@ -10,7 +10,6 @@ export function toast(mensagem, tipo = 'info', duracao = 2800) {
   el.innerHTML = `<span>${esc(mensagem)}</span>`;
   area.appendChild(el);
 
-  // Limita a quantidade de toasts empilhados
   while (area.children.length > 4) area.firstElementChild.remove();
 
   setTimeout(() => {

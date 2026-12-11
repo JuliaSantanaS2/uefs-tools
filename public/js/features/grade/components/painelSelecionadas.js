@@ -1,11 +1,13 @@
-import { esc, pluralizar } from '../../utils/dom.js';
-import { icone } from '../../utils/icons.js';
-import { formatarDuracao } from '../time.js';
-import { htmlHorarios, htmlProfessores } from './partials.js';
+import { esc, pluralizar } from '../../../shared/dom.js';
+import { icone } from '../../../shared/icons.js';
+import { formatarDuracao } from '../domain/time.js';
+import { htmlCargaHorariaTurma, htmlHorarios, htmlProfessores } from './partials.js';
 
 /** Painel inferior com as disciplinas escolhidas. */
 export function renderPainelSelecionadas(container, selecionadas, mapaConflitos, { aberto }) {
   const cargaTotal = selecionadas.reduce((s, t) => s + t.cargaSemanalMin, 0);
+  const chInformadas = selecionadas.filter((t) => t.cargaHoraria != null);
+  const chTotal = chInformadas.reduce((s, t) => s + t.cargaHoraria, 0);
   const qtdConflitos = selecionadas.filter((t) => mapaConflitos.get(t.id)?.size).length;
 
   container.classList.toggle('is-aberto', aberto);
@@ -18,6 +20,7 @@ export function renderPainelSelecionadas(container, selecionadas, mapaConflitos,
       </button>
       <div class="painel__stats">
         <span class="badge badge--cyan">${icone('relogio')} ${formatarDuracao(cargaTotal)}/semana</span>
+        ${chTotal > 0 ? `<span class="badge badge--uefs">${icone('livro')} ${chTotal}h${chInformadas.length < selecionadas.length ? '+' : ''}</span>` : ''}
         ${
           qtdConflitos
             ? `<span class="badge badge--danger">${icone('alerta')} ${pluralizar(qtdConflitos, 'turma', 'turmas')} em conflito</span>`
@@ -53,6 +56,7 @@ function cardSelecionada(turma, mapaConflitos) {
       </div>
       <div class="sel__badges">
         <span class="badge badge--violet">${esc(d.categoria)}</span>
+        ${htmlCargaHorariaTurma(turma)}
         ${turma.semHorario ? '<span class="badge badge--warning">Fora da agenda</span>' : ''}
       </div>
       ${htmlHorarios(turma, { compacto: true })}

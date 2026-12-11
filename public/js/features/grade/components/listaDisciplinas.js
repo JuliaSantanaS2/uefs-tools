@@ -1,9 +1,15 @@
-import { esc, pluralizar } from '../../utils/dom.js';
-import { icone } from '../../utils/icons.js';
-import { NOME_TIPO } from '../normalizer.js';
-import { NOME_TURNO } from '../time.js';
-import { conflitosDaCandidata } from '../conflicts.js';
-import { htmlHorarios, htmlProfessores, htmlTurnos } from './partials.js';
+import { esc, pluralizar } from '../../../shared/dom.js';
+import { icone } from '../../../shared/icons.js';
+import { NOME_TIPO } from '../data/normalizer.js';
+import { NOME_TURNO } from '../domain/time.js';
+import { conflitosDaCandidata } from '../domain/conflicts.js';
+import {
+  htmlCargaHorariaDisciplina,
+  htmlCargaHorariaTurma,
+  htmlHorarios,
+  htmlProfessores,
+  htmlTurnos,
+} from './partials.js';
 
 /**
  * Lista de disciplinas agrupadas, com as turmas de cada uma.
@@ -41,6 +47,7 @@ function cardDisciplina({ disciplina, turmas }, { store, selecionadas, aberta })
           <span class="disc__linha">
             <span class="disc__codigo">${esc(disciplina.codigo)}</span>
             <span class="badge badge--violet">${esc(disciplina.categoria)}</span>
+            ${htmlCargaHorariaDisciplina(disciplina)}
             ${escolhida ? `<span class="badge badge--success">${icone('check')} ${esc(escolhida.numero)}</span>` : ''}
           </span>
           <span class="disc__nome">${esc(disciplina.nome)}</span>
@@ -82,7 +89,7 @@ function cardTurma(turma, escolhida, selecionadas) {
     <div class="turma ${ehEscolhida ? 'is-selecionada' : ''} ${choques.length ? 'tem-conflito' : ''}">
       <div class="turma__topo">
         <span class="turma__numero">${esc(turma.numero)}</span>
-        <span class="turma__turnos">${htmlTurnos(turma.turnos)}</span>
+        <span class="turma__turnos">${htmlTurnos(turma.turnos)}${htmlCargaHorariaTurma(turma)}</span>
         ${botao}
       </div>
       ${htmlHorarios(turma)}

@@ -1,12 +1,10 @@
-import { esc } from '../../utils/dom.js';
-import { icone } from '../../utils/icons.js';
-import { AGENDA_FIM, AGENDA_INICIO, AGENDA_PASSO, DIAS, paraHHMM } from '../time.js';
-
-const SIGLA_HOJE = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'][new Date().getDay()];
+import { esc } from '../../../shared/dom.js';
+import { icone } from '../../../shared/icons.js';
+import { AGENDA_FIM, AGENDA_INICIO, AGENDA_PASSO, DIAS, paraHHMM } from '../domain/time.js';
 
 /**
  * Agenda semanal SEG–DOM, 07:30–23:00.
- * mapaConflitos: Map<turmaId, Set<codigo>> vindo de mapearConflitos().
+ * Não destaca o dia atual da semana, pois funciona como planejador semestral.
  */
 export function renderAgenda(container, selecionadas, mapaConflitos) {
   const totalSlots = (AGENDA_FIM - AGENDA_INICIO) / AGENDA_PASSO;
@@ -36,13 +34,13 @@ export function renderAgenda(container, selecionadas, mapaConflitos) {
     <div class="agenda" style="--slots:${totalSlots}">
       <div class="agenda__canto"></div>
       ${DIAS.map(
-        (d) => `<div class="agenda__dia-titulo ${d.sigla === SIGLA_HOJE ? 'is-hoje' : ''}">
+        (d) => `<div class="agenda__dia-titulo">
           <span class="agenda__dia-nome">${d.nome}</span><span class="agenda__dia-curto">${d.curto}</span>
         </div>`
       ).join('')}
       <div class="agenda__horas">${rotulos.join('')}</div>
       ${DIAS.map(
-        (d) => `<div class="agenda__coluna ${d.sigla === SIGLA_HOJE ? 'is-hoje' : ''}" data-dia="${d.sigla}">
+        (d) => `<div class="agenda__coluna" data-dia="${d.sigla}">
           ${distribuirColunas(eventosPorDia[d.sigla]).map((ev) => htmlEvento(ev, mapaConflitos)).join('')}
         </div>`
       ).join('')}
@@ -59,10 +57,9 @@ export function renderAgenda(container, selecionadas, mapaConflitos) {
 }
 
 /**
- * Distribui eventos sobrepostos lado a lado (como no Google Agenda),
- * para que conflitos fiquem visíveis em vez de um bloco esconder o outro.
+ * Distribui eventos sobrepostos lado a lado para manter conflitos visíveis.
  */
-function distribuirColunas(eventos) {
+export function distribuirColunas(eventos) {
   const ordenados = [...eventos].sort((a, b) => a.inicio - b.inicio || b.fim - a.fim);
   const resultado = [];
   let grupo = [];

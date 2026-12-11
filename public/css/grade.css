@@ -110,22 +110,10 @@ html[data-theme='dark'] .grade {
   flex-shrink: 0;
 }
 .grade-topo__titulo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font-size: clamp(1.05rem, 2vw, 1.3rem);
   font-weight: 700;
   color: var(--text);
   line-height: 1.2;
-}
-.grade-topo__sigla {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.14rem 0.5rem;
-  border-radius: 99px;
-  background: var(--brand-soft);
-  color: var(--brand-text);
-  flex-shrink: 0;
 }
 .grade-topo__sub {
   color: var(--text-muted);
@@ -290,6 +278,19 @@ html[data-theme='dark'] .grade {
   background: var(--noite-bg);
   color: var(--noite-text);
   border-color: var(--noite-border);
+}
+.badge--ch {
+  height: 20px;
+  font-size: 0.67rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  border-color: var(--border);
+}
+.badge--ch-definida {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  border-color: var(--brand-border);
 }
 .badge svg {
   width: 10.5px;
@@ -671,16 +672,6 @@ html[data-theme='dark'] .disc__codigo {
   color: var(--text-soft);
   border-left: 1px solid var(--border);
 }
-.agenda__dia-titulo.is-hoje {
-  color: #ffffff;
-}
-.agenda__dia-titulo.is-hoje span {
-  padding: 0.2rem 0.7rem;
-  border-radius: 99px;
-  background: var(--brand);
-  color: #ffffff;
-  font-weight: 600;
-}
 .agenda__dia-curto {
   display: none;
 }
@@ -719,9 +710,6 @@ html[data-theme='dark'] .disc__codigo {
   background-position: 0 var(--off);
   background-size: 100% calc(100% - var(--off) * 2);
   background-repeat: no-repeat;
-}
-.agenda__coluna.is-hoje {
-  background-color: var(--agenda-hoje-bg);
 }
 
 .agenda__vazia {
@@ -1125,6 +1113,60 @@ html[data-theme='dark'] .sel__codigo {
   font-style: italic;
 }
 
+.sug-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.sug-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 33px;
+  padding: 0 0.78rem;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+}
+.sug-chip:hover {
+  background: var(--surface-2);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+.sug-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sug-chip__qtd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 0.35rem;
+  border-radius: 99px;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sug-chip.is-ativo {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+.sug-chip.is-ativo .sug-chip__qtd {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
 .sug__lista {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -1157,6 +1199,140 @@ html[data-theme='dark'] .sug {
 .sug__turmas {
   display: grid;
   gap: 0.45rem;
+}
+
+/* ------------------------------ Modal de exportação ------------------------------ */
+.modal--exportar {
+  width: min(760px, 100% - 2rem);
+}
+.modal--exportar .modal__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.modal--exportar .modal__subtitle .badge {
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.export-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.05rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.export-card__topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.export-card__icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  flex-shrink: 0;
+}
+.export-card__icone svg {
+  width: 18px;
+  height: 18px;
+}
+.export-card__titulo {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.export-card__desc {
+  margin-top: 0.25rem;
+  font-size: 0.83rem;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+.export-datas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.export-datas .input {
+  height: 35px;
+  font-size: 0.82rem;
+  padding: 0 0.6rem;
+}
+.export-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.export-aviso svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.export-card__rodape {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.export-card__dica {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.export-passos {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.79rem;
+  color: var(--text-soft);
+}
+.export-passos summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand-text);
+}
+.export-passos ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  line-height: 1.45;
+}
+.export-passos code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+}
+.export-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.export-link svg {
+  width: 12px;
+  height: 12px;
 }
 
 /* ------------------------------ Abas (mobile) ------------------------------ */
@@ -1267,14 +1443,16 @@ html[data-theme='dark'] .sug {
     flex-wrap: wrap;
     padding: 0.75rem 0.9rem;
   }
-  .grade-topo__sigla {
-    display: none;
-  }
   .grade-topo__dir {
     width: 100%;
+    flex-wrap: wrap;
   }
   #btn-sugerir {
     flex: 1;
+  }
+  .export-grid,
+  .export-datas {
+    grid-template-columns: 1fr;
   }
   .btn-tema--compacto .btn-tema__texto {
     display: none;
