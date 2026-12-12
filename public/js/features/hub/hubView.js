@@ -24,7 +24,7 @@ export function montarHub(raiz) {
 
     <section class="hub-hero container">
       <h1 class="hub-hero__titulo">Tudo o que você precisa para o <span class="text-accent">semestre</span>, em um só lugar.</h1>
-      <p class="hub-hero__texto">Escolha uma aplicação abaixo. Seus dados ficam salvos apenas no seu navegador — sem cadastro, sem servidor.</p>
+      <p class="hub-hero__texto">Seus dados ficam salvos apenas no seu navegador — sem cadastro, sem servidor.</p>
     </section>
 
     <section class="hub-secao container" aria-labelledby="titulo-biblioteca">

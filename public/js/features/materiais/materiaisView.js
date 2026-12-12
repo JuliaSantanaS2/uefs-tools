@@ -116,6 +116,7 @@ export async function montarMateriais(raiz) {
       <div class="grade-carregando">
         <div class="spinner"></div>
         <p>Carregando provas e materiais do acervo…</p>
+        <p style="font-size:0.82rem;color:var(--text-muted)">Os arquivos vêm do Google Drive — na primeira vez pode demorar alguns segundos.</p>
       </div>`;
   }
 
