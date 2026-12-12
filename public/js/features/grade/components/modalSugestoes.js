@@ -55,7 +55,8 @@ export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdic
 
   function render() {
     const selecionadas = store.obterSelecionadas();
-    const todasSugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas, { syncGraduacao });
+    const catalogo = store.obterTodasDisciplinas ? store.obterTodasDisciplinas() : dados.disciplinas;
+    const todasSugestoes = sugerirDisciplinas(catalogo, selecionadas, { syncGraduacao });
     const cargasDisponiveis = opcoesCargaHorariaSugestao(todasSugestoes);
     const dispEfetiva = calcularDisponibilidadeEfetiva(selecionadas, filtros.disponibilidade);
     dispEfetivaAtual = dispEfetiva;

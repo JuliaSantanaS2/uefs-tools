@@ -173,6 +173,11 @@ html[data-theme='dark'] .grade {
   height: 14px;
   color: var(--brand-text);
 }
+.grade-lateral__acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
 
 .grade-principal {
   display: flex;
@@ -194,11 +199,19 @@ html[data-theme='dark'] .grade {
   align-items: center;
   gap: 0.75rem;
 }
-.btn-expandir-lateral {
+.btn-expandir-lateral,
+.btn-outro-curso-agenda {
   display: none;
 }
-.grade.is-lateral-recolhida .btn-expandir-lateral {
+.grade.is-lateral-recolhida .btn-expandir-lateral,
+.grade.is-lateral-recolhida .btn-outro-curso-agenda {
   display: inline-flex;
+}
+.grade-principal__dir {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
 }
 .grade-principal__titulo {
   display: flex;
@@ -709,6 +722,15 @@ html[data-theme='dark'] .disc__codigo {
 .turma__aviso-hora {
   opacity: 0.88;
   font-variant-numeric: tabular-nums;
+}
+.turma__acoes-ext {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding-top: 0.35rem;
+  margin-top: 0.1rem;
+  border-top: 1px dashed var(--border);
 }
 
 .horarios {
@@ -1265,6 +1287,113 @@ html[data-theme='dark'] .sel__codigo {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+}
+
+/* ------------------------------ Modal: Disciplina de outro curso ------------------------------ */
+.modal--outro-curso {
+  width: min(640px, 100% - 2rem);
+}
+.ext-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ext-form__erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-title);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.ext-form__erro svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ext-form__linha-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+  gap: 0.65rem;
+}
+.ext-form__linha-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.ext-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.ext-horarios__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.ext-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+.ext-check input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.ext-horarios__nota {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ext-horarios__lista {
+  display: grid;
+  gap: 0.45rem;
+}
+.ext-horario-row {
+  display: grid;
+  grid-template-columns: 112px 96px auto 96px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ext-horario-row__ate {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.ext-horario-row__espaco {
+  width: 30px;
+}
+.ext-horarios__add {
+  align-self: flex-start;
+  color: var(--brand-text);
+}
+.ext-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.ext-form__footer-dir {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* ------------------------------ Modal de sugestões ------------------------------ */
@@ -1996,6 +2125,9 @@ html[data-theme='dark'] .sug--falta-prereq {
     max-height: none;
     overflow: visible;
   }
+  .btn-outro-curso-agenda {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2119,6 +2251,28 @@ html[data-theme='dark'] .sug--falta-prereq {
   }
   .livres-acordeao__acao {
     display: none;
+  }
+  .ext-form__linha-3,
+  .ext-form__linha-2 {
+    grid-template-columns: 1fr;
+  }
+  .ext-horario-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .ext-horario-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .ext-horario-row [data-campo='dia'] {
+    grid-column: 1 / -1;
+  }
+  .ext-horario-row [data-campo='local'] {
+    grid-column: 1 / -2;
+  }
+  .ext-form__footer {
+    flex-wrap: wrap;
   }
   .legenda {
     display: none;

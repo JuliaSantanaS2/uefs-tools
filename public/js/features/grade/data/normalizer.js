@@ -11,6 +11,7 @@ export const TIPOS = [
   { id: 'optativa_complementar', nome: 'Optativa complementar' },
   { id: 'tcc', nome: 'TCC' },
   { id: 'extensao', nome: 'Extensão' },
+  { id: 'outro_curso', nome: 'Outro curso' },
   { id: 'nao_classificada', nome: 'Não classificada' },
 ];
 export const NOME_TIPO = Object.fromEntries(TIPOS.map((t) => [t.id, t.nome]));
@@ -195,4 +196,46 @@ export function normalizarDados(json, cargasHorarias = {}) {
     },
     disciplinas,
   };
+}
+
+/**
+ * Normaliza uma disciplina de outro curso criada manualmente pelo estudante
+ * para o mesmo formato das disciplinas oficiais (agenda, conflitos, sugestões e exportação).
+ */
+export function normalizarDisciplinaExterna(bruta) {
+  const codigo = String(bruta?.codigo ?? '').trim().toUpperCase();
+  const nome = String(bruta?.nome ?? '').trim();
+  if (!codigo || !nome) return null;
+
+  const cursoOrigem = String(bruta?.cursoOrigem ?? '').trim();
+  const turmaNumero = String(bruta?.turmaNumero ?? '').trim() || 'T01';
+  const professores = bruta?.professor ? [String(bruta.professor).trim()] : [];
+  const horarios = Array.isArray(bruta?.horarios) ? bruta.horarios : [];
+
+  const disciplina = normalizarDisciplina({
+    codigo,
+    nome,
+    tipo: 'outro_curso',
+    categoria_exibicao: 'Outro curso',
+    carga_horaria: bruta?.cargaHoraria ?? null,
+    turmas: [
+      {
+        numero: turmaNumero,
+        professores,
+        horarios,
+      },
+    ],
+  });
+
+  if (!disciplina) return null;
+
+  disciplina.externa = true;
+  disciplina.cursoOrigem = cursoOrigem;
+  disciplina.categoria = 'Outro curso';
+  disciplina.categoriaOrdem = 0;
+  disciplina.textoBusca = normalizarTexto(
+    [codigo, nome, cursoOrigem, ...disciplina.turmas.flatMap((t) => t.professores), 'outro curso'].join(' ')
+  );
+
+  return disciplina;
 }

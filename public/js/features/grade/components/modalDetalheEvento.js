@@ -6,7 +6,7 @@ import { htmlCargaHorariaTurma, htmlHorarios, htmlProfessores, htmlTurnos } from
 /**
  * Modal compacto de detalhes de uma disciplina ao tocar em um bloco da grade no mobile.
  */
-export function abrirModalDetalheEvento({ turma, choques, aoFocar, aoRemover }) {
+export function abrirModalDetalheEvento({ turma, choques, aoFocar, aoRemover, aoEditar = null }) {
   const d = turma.disciplina;
   const dialog = document.createElement('dialog');
   dialog.className = 'modal modal--sm modal--detalhe-evento';
@@ -20,11 +20,11 @@ export function abrirModalDetalheEvento({ turma, choques, aoFocar, aoRemover }) 
       <div>
         <div class="detalhe-ev__badges">
           <span class="disc__codigo" style="--h:${d.matiz}">${esc(d.codigo)} · ${esc(turma.numero)}</span>
-          <span class="badge badge--violet">${esc(d.categoria)}</span>
+          <span class="badge ${d.externa ? 'badge--gold' : 'badge--violet'}">${esc(d.categoria)}</span>
           ${htmlCargaHorariaTurma(turma)}
         </div>
         <h2 class="modal__title" id="detalhe-ev-titulo">${esc(d.nome)}</h2>
-        <p class="modal__subtitle">${esc(NOME_TIPO[d.tipo])}</p>
+        <p class="modal__subtitle">${esc(d.externa && d.cursoOrigem ? `${d.cursoOrigem} · ${NOME_TIPO[d.tipo]}` : NOME_TIPO[d.tipo])}</p>
       </div>
       <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
     </div>
@@ -40,6 +40,7 @@ export function abrirModalDetalheEvento({ turma, choques, aoFocar, aoRemover }) 
     </div>
     <div class="modal__footer detalhe-ev__acoes">
       <button type="button" class="btn btn--danger" data-acao="remover">${icone('lixeira')} Remover</button>
+      ${aoEditar ? `<button type="button" class="btn" data-acao="editar">Editar</button>` : ''}
       <button type="button" class="btn btn--primary" data-acao="focar">${icone('livro')} Ver na lista</button>
     </div>`;
 
@@ -52,6 +53,9 @@ export function abrirModalDetalheEvento({ turma, choques, aoFocar, aoRemover }) 
     if (acao === 'remover') {
       dialog.close();
       aoRemover(d.codigo);
+    } else if (acao === 'editar' && aoEditar) {
+      dialog.close();
+      aoEditar(d.codigo);
     } else if (acao === 'focar') {
       dialog.close();
       aoFocar(d.codigo);

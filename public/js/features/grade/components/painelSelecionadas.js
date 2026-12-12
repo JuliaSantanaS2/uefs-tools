@@ -52,10 +52,15 @@ function cardSelecionada(turma, mapaConflitos) {
           <span class="sel__codigo">${esc(d.codigo)} · ${esc(turma.numero)}</span>
           <span class="sel__nome">${esc(d.nome)}</span>
         </button>
+        ${
+          d.externa
+            ? `<button type="button" class="btn btn--sm btn--ghost" data-acao="editar-externa" data-codigo="${esc(d.codigo)}" title="Editar disciplina de outro curso">Editar</button>`
+            : ''
+        }
         <button type="button" class="btn btn--icon btn--sm btn--ghost btn--danger" data-acao="remover" data-codigo="${esc(d.codigo)}" aria-label="Remover ${esc(d.nome)}">${icone('x')}</button>
       </div>
       <div class="sel__badges">
-        <span class="badge badge--violet">${esc(d.categoria)}</span>
+        <span class="badge ${d.externa ? 'badge--gold' : 'badge--violet'}">${esc(d.externa && d.cursoOrigem ? `Outro curso · ${d.cursoOrigem}` : d.categoria)}</span>
         ${htmlCargaHorariaTurma(turma)}
         ${turma.semHorario ? '<span class="badge badge--warning">Fora da agenda</span>' : ''}
       </div>

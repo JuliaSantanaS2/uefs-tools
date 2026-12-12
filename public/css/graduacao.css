@@ -122,6 +122,19 @@ html[data-theme='dark'] .grad {
   background: var(--card-cursando-bg);
   border: 1.5px solid var(--card-cursando-border);
 }
+.grad-stat--extra {
+  padding: 0.14rem 0.52rem;
+  border-radius: 99px;
+  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  color: #0f766e;
+  font-size: 0.75rem;
+}
+html[data-theme='dark'] .grad-stat--extra {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.32);
+  color: #5eead4;
+}
 
 .grad-ferramentas {
   display: flex;
@@ -654,6 +667,11 @@ html[data-theme='dark'] .grad {
   display: grid;
   place-items: center;
 }
+.col-card__sem-badge--ext {
+  font-size: 0.56rem;
+  letter-spacing: 0.02em;
+  padding: 0 5px;
+}
 .col-card__ch {
   font-size: 0.68rem;
   font-weight: 600;
@@ -1078,6 +1096,119 @@ html[data-theme='dark'] .grad {
   margin-top: 0.2rem;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+/* Faixa de disciplinas de outro curso abaixo da Árvore */
+.arvore-extras {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.arvore-extras__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-bottom: 0.65rem;
+}
+.arvore-extras__topo strong {
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.arvore-extras__topo span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.arvore-extras__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.arvore-extra-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 175px;
+  max-width: 240px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  background: var(--card-pendente-bg);
+  border: 1.5px solid var(--card-pendente-border);
+  border-left: 4px solid #0f766e;
+  text-align: left;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.arvore-extra-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.arvore-extra-card.is-concluida {
+  background: var(--card-concluida-bg);
+  border-color: var(--card-concluida-border);
+  border-left-color: #0f766e;
+}
+.arvore-extra-card.is-cursando {
+  background: var(--card-cursando-bg);
+  border-color: var(--card-cursando-border);
+  border-left-color: #0f766e;
+}
+.arvore-extra-card.is-disponivel {
+  background: var(--card-disponivel-bg);
+  border-color: var(--card-disponivel-border);
+  border-left-color: #0f766e;
+}
+.arvore-extra-card__topo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+}
+.arvore-extra-card__topo strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.arvore-extra-card__topo span {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arvore-extra-card__nome {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+.arvore-extra-card__origem {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+html[data-theme='dark'] .arvore-extra-card__origem {
+  color: #5eead4;
+}
+
+.grad-ext-dica {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.grad-modal__footer-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
 }
 
 /* Modal de adicionar semestre (regular ou férias) */

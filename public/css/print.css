@@ -273,6 +273,18 @@
     transform: scale(0.655);
     transform-origin: top left;
   }
+  .print-grad-sheet .arvore-extras {
+    margin-top: 8px;
+    padding: 6px 8px;
+    box-shadow: none;
+  }
+  .print-grad-sheet .arvore-extras__topo {
+    margin-bottom: 4px;
+  }
+  .print-grad-sheet .arvore-extra-card {
+    min-width: 130px;
+    padding: 4px 6px;
+  }
 
   /* Colunas compactadas para caber em 1 folha paisagem */
   .print-colunas-box .colunas-board-wrap {

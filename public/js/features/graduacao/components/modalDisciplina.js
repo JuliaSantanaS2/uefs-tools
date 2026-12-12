@@ -1,7 +1,8 @@
 import { esc } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import { toast } from '../../../shared/toast.js';
-import { STATUS_DISCIPLINA, corDoSemestre } from '../domain/semestres.js';
+import { confirmar } from '../../../shared/confirm.js';
+import { COR_OUTRO_CURSO, STATUS_DISCIPLINA, corDoSemestre } from '../domain/semestres.js';
 
 const ROTULO_GRUPO_OPT = {
   OPT_PROF: 'Profissionalizante',
@@ -99,7 +100,8 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
     }
 
     const { semestres, personalizacoes } = store.obterEstado();
-    const corSem = corDoSemestre(comp.semestre_padrao);
+    const ehExterna = Boolean(comp.externa);
+    const corSem = ehExterna ? COR_OUTRO_CURSO : corDoSemestre(comp.semestre_padrao);
     const prereqs = (comp.prerequisitos ?? []).map((p) => store.obterComponente(p)).filter(Boolean);
     const dependentes = (store.grafo.dependentesDiretos.get(comp.id) ?? [])
       .map((d) => store.obterComponente(d))
@@ -108,7 +110,7 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
     const opcoesSemestre = semestres.map((s) => {
       const atual = comp.semestreAlocado === s.id;
       const valid = atual ? { ok: true } : store.validarMover(comp.id, s.id);
-      const sufixoFluxo = s.numeroPadrao === comp.semestre_padrao ? ' (fluxograma)' : '';
+      const sufixoFluxo = !ehExterna && s.numeroPadrao === comp.semestre_padrao ? ' (fluxograma)' : '';
       return {
         valor: s.id,
         rotulo: `${s.rotuloLongo || s.rotulo}${sufixoFluxo}`,
@@ -126,23 +128,34 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
       valid: validPend,
     });
 
-    const usadosPorOutros = comp.editavel ? store.obterCodigosOptativasEmUso(comp.id) : new Set();
-    const grupoDisp = comp.editavel
+    const usadosPorOutros = comp.editavel && !ehExterna ? store.obterCodigosOptativasEmUso(comp.id) : new Set();
+    const grupoDisp = comp.editavel && !ehExterna
       ? filtrarDisponiveisNoCatalogo(catalogoOptativas?.[comp.grupo] ?? [], usadosPorOutros)
       : [];
-    const todasDisp = comp.editavel
+    const todasDisp = comp.editavel && !ehExterna
       ? filtrarDisponiveisNoCatalogo(catalogoOptativas?.TODAS ?? [], usadosPorOutros)
       : [];
-    const persAtual = personalizacoes[comp.id] ?? { codigo: '', nome: '', cargaHoraria: comp.carga_horaria };
+    const persAtual = ehExterna
+      ? {
+          codigo: comp.codigoExibicao,
+          nome: comp.nomeExibicao,
+          cursoOrigem: comp.cursoOrigem ?? '',
+          cargaHoraria: comp.cargaExibicao,
+        }
+      : personalizacoes[comp.id] ?? { codigo: '', nome: '', cargaHoraria: comp.carga_horaria };
     const classePendenteVisual = comp.situacaoVisual === 'bloqueada' ? 'bloqueada' : 'disponivel';
+
+    const tagTopo = ehExterna
+      ? `<span class="grad-modal__sem-tag" style="background:${corSem.cor};color:${corSem.texto}">${esc(comp.cursoOrigem ? `Outro curso · ${comp.cursoOrigem}` : 'Outro curso')}</span>`
+      : `<span class="grad-modal__sem-tag" style="background:${corSem.cor};color:${corSem.texto}">${comp.semestre_padrao}º sem. (fluxograma)</span>`;
 
     dialog.innerHTML = `
       <div class="modal__header">
         <div>
           <div class="grad-modal__tags">
-            <span class="grad-modal__sem-tag" style="background:${corSem.cor};color:${corSem.texto}">${comp.semestre_padrao}º sem. (fluxograma)</span>
+            ${tagTopo}
             <span class="badge">${comp.cargaExibicao}h</span>
-            ${comp.peso > 1 ? `<span class="badge badge--uefs">Cadeia: ${comp.peso} disciplinas</span>` : ''}
+            ${!ehExterna && comp.peso > 1 ? `<span class="badge badge--uefs">Cadeia: ${comp.peso} disciplinas</span>` : ''}
           </div>
           <h2 class="modal__title" id="modal-disc-titulo">${esc(comp.codigoExibicao)} — ${esc(comp.nomeExibicao)}</h2>
         </div>
@@ -195,8 +208,34 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
         </div>
 
         ${
-          comp.editavel
+          ehExterna
             ? `
+            <div class="grad-modal__bloco grad-modal__optativa">
+              <span class="field__label">Dados da disciplina de outro curso</span>
+              <div class="grad-modal__opt-campos">
+                <label class="field">
+                  <span class="field__label">Código</span>
+                  <input type="text" id="opt-codigo" class="input" placeholder="Ex.: ADM101" value="${esc(persAtual.codigo)}" maxlength="14" />
+                </label>
+                <label class="field">
+                  <span class="field__label">Carga horária (h)</span>
+                  <input type="number" id="opt-ch" class="input" min="15" max="360" step="15" value="${esc(persAtual.cargaHoraria)}" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field__label">Nome da disciplina</span>
+                <input type="text" id="opt-nome" class="input" placeholder="Ex.: Gestão de Projetos" value="${esc(persAtual.nome)}" maxlength="120" />
+              </label>
+              <label class="field">
+                <span class="field__label">Curso de origem (opcional)</span>
+                <input type="text" id="opt-curso-origem" class="input" placeholder="Ex.: Administração, Letras, Eng. Civil…" value="${esc(persAtual.cursoOrigem)}" maxlength="80" />
+              </label>
+              <div class="grad-modal__opt-acoes">
+                <button type="button" class="btn btn--sm btn--primary" data-acao="salvar-ext">${icone('check')} Salvar alterações</button>
+              </div>
+            </div>`
+            : comp.editavel
+              ? `
             <div class="grad-modal__bloco grad-modal__optativa">
               <div class="opt-topo">
                 <span class="field__label">Escolher disciplina optativa / UCE</span>
@@ -227,7 +266,7 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
                   : ''
               }
 
-              <div class="opt-manual-sep">Ou preencher manualmente</div>
+              <div class="opt-manual-sep">Ou preencher manualmente (inclusive de outro curso)</div>
               <div class="grad-modal__opt-campos">
                 <label class="field">
                   <span class="field__label">Código</span>
@@ -251,10 +290,13 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
                 <button type="button" class="btn btn--sm btn--primary" data-acao="salvar-opt">${icone('check')} Salvar disciplina</button>
               </div>
             </div>`
-            : ''
+              : ''
         }
 
-        <div class="grad-modal__deps">
+        ${
+          ehExterna
+            ? `<p class="grad-ext-dica">Disciplina externa ao fluxograma oficial de ECOMP — pode ser movida livremente entre semestres e conta na carga horária total da coluna escolhida.</p>`
+            : `<div class="grad-modal__deps">
           ${
             comp.requisito_ch
               ? `<p class="grad-modal__req-ch">${icone('alerta')} <span><strong>Exigência:</strong> ${esc(comp.requisito_ch.descricao)}</span></p>`
@@ -286,14 +328,20 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
                 : `<p class="grad-modal__vazio">Nenhuma disciplina depende desta (pode ficar em Pendentes se desejar).</p>`
             }
           </div>
-        </div>
+        </div>`
+        }
       </div>
 
-      <div class="modal__footer">
+      <div class="modal__footer ${ehExterna ? 'grad-modal__footer-split' : ''}">
+        ${
+          ehExterna
+            ? `<button type="button" class="btn btn--danger" data-acao="excluir-ext-grad">${icone('lixeira')} Excluir disciplina</button>`
+            : ''
+        }
         <button type="button" class="btn btn--primary" data-acao="fechar">Concluir</button>
       </div>`;
 
-    if (comp.editavel) {
+    if (comp.editavel && !ehExterna) {
       renderListaOptativas(comp, persAtual, usadosPorOutros);
 
       const inputBusca = dialog.querySelector('#busca-optativa');
@@ -365,6 +413,46 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
       if (!res.ok) mensagemErro = res.motivo;
       else mensagemErro = '';
       render();
+      return;
+    }
+
+    if (alvo.dataset.acao === 'salvar-ext') {
+      const codigo = dialog.querySelector('#opt-codigo')?.value ?? '';
+      const nome = dialog.querySelector('#opt-nome')?.value ?? '';
+      const cursoOrigem = dialog.querySelector('#opt-curso-origem')?.value ?? '';
+      const cargaHoraria = dialog.querySelector('#opt-ch')?.value;
+      const res = store.atualizarDisciplinaExterna(id, {
+        codigo,
+        nome,
+        cursoOrigem,
+        cargaHoraria,
+      });
+      if (!res.ok) {
+        mensagemErro = res.motivo;
+      } else {
+        mensagemErro = '';
+        toast('Disciplina de outro curso atualizada', 'success');
+      }
+      render();
+      return;
+    }
+
+    if (alvo.dataset.acao === 'excluir-ext-grad') {
+      const compAtual = store.obterComponente(id);
+      if (!compAtual?.externa) return;
+      confirmar({
+        titulo: `Excluir ${compAtual.codigoExibicao}?`,
+        mensagem: `A disciplina "${compAtual.nomeExibicao}" será removida do seu planejamento.`,
+        textoConfirmar: 'Excluir disciplina',
+        perigo: true,
+      }).then((ok) => {
+        if (!ok) return;
+        const res = store.removerDisciplinaExterna(id);
+        if (res.ok) {
+          toast(`${compAtual.codigoExibicao} removida do planejamento`, 'info');
+          dialog.close();
+        }
+      });
       return;
     }
 
