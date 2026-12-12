@@ -1,4 +1,4 @@
-import { horariosSobrepoem, paraHHMM } from './time.js';
+import { ORDEM_DIA, horariosSobrepoem, paraHHMM } from './time.js';
 
 /**
  * Detecta todos os choques entre as turmas selecionadas.
@@ -54,4 +54,86 @@ export function conflitosDaCandidata(turma, selecionadas) {
     }
   }
   return choques;
+}
+
+/**
+ * Detalha cada disciplina/turma da grade atual que conflita com uma turma candidata,
+ * incluindo os dias e intervalos exatos de sobreposição.
+ */
+export function detalhesConflitosDaCandidata(turma, selecionadas) {
+  const resultado = [];
+  for (const outra of selecionadas) {
+    if (outra.disciplina.codigo === turma.disciplina.codigo) continue;
+    const encontros = [];
+    for (const h of turma.horarios) {
+      for (const o of outra.horarios) {
+        if (!horariosSobrepoem(h, o)) continue;
+        encontros.push({
+          dia: h.dia,
+          inicio: paraHHMM(Math.max(h.inicioMin, o.inicioMin)),
+          fim: paraHHMM(Math.min(h.fimMin, o.fimMin)),
+        });
+      }
+    }
+    if (encontros.length) {
+      encontros.sort(
+        (x, y) =>
+          (ORDEM_DIA[x.dia] ?? 9) - (ORDEM_DIA[y.dia] ?? 9) ||
+          x.inicio.localeCompare(y.inicio)
+      );
+      resultado.push({ turma: outra, disciplina: outra.disciplina, encontros });
+    }
+  }
+  return resultado;
+}
+
+/**
+ * Avalia os choques de todas as turmas visíveis de uma disciplina contra a grade atual,
+ * permitindo indicar conflitos antes mesmo de expandir o card ou adicionar a turma.
+ */
+export function resumoConflitosDisciplina(turmas, selecionadas) {
+  const porTurma = new Map();
+  if (!turmas.length || !selecionadas.length) {
+    return {
+      status: 'nenhum',
+      totalTurmas: turmas.length,
+      turmasLivres: turmas.length,
+      turmasComChoque: 0,
+      conflitaCom: [],
+      porTurma,
+    };
+  }
+
+  const mapaDisc = new Map();
+  let turmasComChoque = 0;
+
+  for (const turma of turmas) {
+    const detalhes = detalhesConflitosDaCandidata(turma, selecionadas);
+    porTurma.set(turma.id, detalhes);
+    if (detalhes.length) {
+      turmasComChoque++;
+      for (const d of detalhes) {
+        if (!mapaDisc.has(d.disciplina.codigo)) {
+          mapaDisc.set(d.disciplina.codigo, d.disciplina);
+        }
+      }
+    }
+  }
+
+  const turmasLivres = turmas.length - turmasComChoque;
+  const status =
+    turmasComChoque === 0 ? 'nenhum' : turmasLivres === 0 ? 'total' : 'parcial';
+
+  const conflitaCom = [...mapaDisc.values()].sort((a, b) =>
+    a.codigo.localeCompare(b.codigo, 'pt-BR')
+  );
+
+  return {
+    status,
+    totalTurmas: turmas.length,
+    turmasLivres,
+    turmasComChoque,
+    conflitaCom,
+    porTurma,
+  };
 }
