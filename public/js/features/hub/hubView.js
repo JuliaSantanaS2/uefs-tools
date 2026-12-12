@@ -38,7 +38,19 @@ export function montarHub(raiz) {
 
     <footer class="hub-rodape container">
       <p><strong>Ecomp Tools</strong> · UEFS</p>
-      <p>Dados salvos localmente no navegador</p>
+      <p class="hub-rodape__autora">
+        <span>Desenvolvido por <strong>Julia Santana</strong></span>
+        <a
+          href="https://www.linkedin.com/in/juliasantana-dev"
+          class="hub-rodape__link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn de Julia Santana"
+        >
+          ${icone('linkedin')}
+          <span>LinkedIn</span>
+        </a>
+      </p>
     </footer>
   `;
 
