@@ -1,12 +1,16 @@
 import { esc, pluralizar } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import { NOME_TIPO } from '../data/normalizer.js';
-import { formatarDuracao } from '../domain/time.js';
+import { DIAS, TURNOS, formatarDuracao } from '../domain/time.js';
 import {
   FILTROS_SUGESTAO,
   calcularHorariosLivres,
   contarSugestoesPorFiltro,
+  criarFiltrosSugestaoPadrao,
+  filtrarSugestoesPorHorarioECh,
   filtrarSugestoesPorTipo,
+  haFiltrosSugestaoAtivos,
+  opcoesCargaHorariaSugestao,
   sugerirDisciplinas,
 } from '../domain/suggestions.js';
 import {
@@ -18,11 +22,12 @@ import {
 } from './partials.js';
 
 const JANELA_MINIMA = 60; // só exibe janelas livres de pelo menos 1h
+const DIAS_FILTRO = DIAS.filter((d) => d.sigla !== 'DOM');
 
 /**
  * Modal de sugestões para horários vagos.
- * Respeita a sincronização opcional com a Graduação (ocultando concluídas, cursando e
- * categorias optativas completas; destacando em vermelho as que ainda têm pré-requisito pendente).
+ * Permite filtrar por carga horária, dia da semana, período (manhã, tarde, noite)
+ * e tipo de disciplina, respeitando a sincronização opcional com a Graduação.
  */
 export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdicionar }) {
   const dialog = document.createElement('dialog');
@@ -30,14 +35,20 @@ export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdic
   dialog.setAttribute('aria-labelledby', 'sugestoes-titulo');
   document.body.appendChild(dialog);
 
-  let tipoSelecionado = 'todos';
+  const filtros = criarFiltrosSugestaoPadrao();
+  let mostrarLivres = false;
 
   function render() {
     const selecionadas = store.obterSelecionadas();
     const todasSugestoes = sugerirDisciplinas(dados.disciplinas, selecionadas, { syncGraduacao });
-    const contagens = contarSugestoesPorFiltro(todasSugestoes);
-    const sugestoes = filtrarSugestoesPorTipo(todasSugestoes, tipoSelecionado);
-    const livres = calcularHorariosLivres(selecionadas).filter((d) => d.dia !== 'DOM');
+    const cargasDisponiveis = opcoesCargaHorariaSugestao(todasSugestoes);
+    const aposHorarioECh = filtrarSugestoesPorHorarioECh(todasSugestoes, filtros);
+    const contagens = contarSugestoesPorFiltro(aposHorarioECh);
+    const sugestoes = filtrarSugestoesPorTipo(aposHorarioECh, filtros.tipo);
+    const livres = mostrarLivres
+      ? calcularHorariosLivres(selecionadas).filter((d) => d.dia !== 'DOM')
+      : [];
+    const temFiltroAtivo = haFiltrosSugestaoAtivos(filtros);
     const rolagem = dialog.querySelector('.modal__body')?.scrollTop ?? 0;
 
     dialog.innerHTML = `
@@ -52,30 +63,94 @@ export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdic
         <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
       </div>
       <div class="modal__body">
-        <h3 class="sug__secao">Seus horários livres (Seg–Sáb, 07:30–23:00)</h3>
-        <div class="livres">
-          ${livres
-            .map((d) => {
-              const janelas = d.janelas.filter((j) => j.minutos >= JANELA_MINIMA);
-              return `<div class="livres__dia">
-                <span class="livres__nome">${d.nome}</span>
-                <span class="livres__janelas">
-                  ${
-                    janelas.length
-                      ? janelas.map((j) => `<span class="livres__janela">${j.inicio}–${j.fim} <small>${formatarDuracao(j.minutos)}</small></span>`).join('')
-                      : '<span class="livres__cheio">Sem janelas livres</span>'
-                  }
-                </span>
-              </div>`;
-            })
-            .join('')}
+        <section class="livres-acordeao ${mostrarLivres ? 'is-aberto' : ''}">
+          <button
+            type="button"
+            class="livres-acordeao__btn"
+            data-acao="toggle-livres"
+            aria-expanded="${mostrarLivres}"
+            aria-controls="sug-livres-painel"
+          >
+            <span class="livres-acordeao__esq">
+              ${icone('relogio')}
+              <span class="livres-acordeao__titulo">${mostrarLivres ? 'Ocultar meus horários livres' : 'Ver meus horários livres'}</span>
+              <span class="livres-acordeao__meta">Seg–Sáb, 07:30–23:00</span>
+            </span>
+            ${icone('chevron', 'livres-acordeao__chevron')}
+          </button>
+          ${
+            mostrarLivres
+              ? `<div class="livres" id="sug-livres-painel">
+                  ${livres
+                    .map((d) => {
+                      const janelas = d.janelas.filter((j) => j.minutos >= JANELA_MINIMA);
+                      return `<div class="livres__dia">
+                        <span class="livres__nome">${d.nome}</span>
+                        <span class="livres__janelas">
+                          ${
+                            janelas.length
+                              ? janelas.map((j) => `<span class="livres__janela">${j.inicio}–${j.fim} <small>${formatarDuracao(j.minutos)}</small></span>`).join('')
+                              : '<span class="livres__cheio">Sem janelas livres</span>'
+                          }
+                        </span>
+                      </div>`;
+                    })
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </section>
+
+        <div class="sug__secao-topo">
+          <h3 class="sug__secao">Filtrar sugestões</h3>
+          ${
+            temFiltroAtivo
+              ? `<button type="button" class="btn btn--sm btn--ghost" data-acao="limpar-filtros-sug">${icone('x')} Limpar filtros</button>`
+              : ''
+          }
         </div>
 
-        <h3 class="sug__secao">Filtrar sugestões por tipo</h3>
+        <div class="sug-filtros-extra">
+          <label class="field" for="sug-filtro-ch">
+            <span class="field__label">Carga horária</span>
+            <select id="sug-filtro-ch" class="select">
+              <option value="">Todas</option>
+              ${cargasDisponiveis
+                .map(
+                  (ch) =>
+                    `<option value="${ch}" ${filtros.cargaHoraria === String(ch) ? 'selected' : ''}>${ch}h</option>`
+                )
+                .join('')}
+            </select>
+          </label>
+
+          <label class="field" for="sug-filtro-dia">
+            <span class="field__label">Dia da semana</span>
+            <select id="sug-filtro-dia" class="select">
+              <option value="">Qualquer dia</option>
+              ${DIAS_FILTRO.map(
+                (d) =>
+                  `<option value="${d.sigla}" ${filtros.dia === d.sigla ? 'selected' : ''}>${esc(d.nome)}</option>`
+              ).join('')}
+            </select>
+          </label>
+
+          <div class="field sug-periodo">
+            <span class="field__label">Período</span>
+            <div class="sug-periodo__opcoes" role="group" aria-label="Filtrar por período do dia">
+              <button type="button" class="sug-periodo__btn ${!filtros.turno ? 'is-ativo' : ''}" data-filtro-turno="" aria-pressed="${!filtros.turno}">Todos</button>
+              ${TURNOS.map(
+                (t) =>
+                  `<button type="button" class="sug-periodo__btn ${filtros.turno === t.id ? 'is-ativo' : ''}" data-filtro-turno="${t.id}" aria-pressed="${filtros.turno === t.id}">${esc(t.nome)}</button>`
+              ).join('')}
+            </div>
+          </div>
+        </div>
+
         <div class="sug-filtros" role="group" aria-label="Filtrar sugestões por tipo de disciplina">
           ${FILTROS_SUGESTAO.map((f) => {
             const qtd = contagens[f.id] ?? 0;
-            const ativo = f.id === tipoSelecionado;
+            const ativo = f.id === filtros.tipo;
             return `<button type="button" class="sug-chip ${ativo ? 'is-ativo' : ''}"
                             data-filtro-sugestao="${esc(f.id)}"
                             aria-pressed="${ativo}"
@@ -90,9 +165,18 @@ export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdic
         ${
           sugestoes.length
             ? `<div class="sug__lista">${sugestoes.map(cardSugestao).join('')}</div>`
-            : `<div class="estado-vazio">${icone('calendario')}<strong>Nenhuma turma cabe neste filtro</strong><span>Tente escolher outro tipo de disciplina ou liberar horários na grade.</span></div>`
+            : `<div class="estado-vazio">${icone('calendario')}<strong>Nenhuma turma encontrada neste filtro</strong><span>Tente escolher outra carga horária, dia, período ou tipo de disciplina.</span></div>`
         }
       </div>`;
+
+    dialog.querySelector('#sug-filtro-ch')?.addEventListener('change', (e) => {
+      filtros.cargaHoraria = e.target.value;
+      render();
+    });
+    dialog.querySelector('#sug-filtro-dia')?.addEventListener('change', (e) => {
+      filtros.dia = e.target.value;
+      render();
+    });
 
     const corpo = dialog.querySelector('.modal__body');
     if (corpo) corpo.scrollTop = rolagem;
@@ -106,9 +190,28 @@ export function abrirModalSugestoes({ dados, store, syncGraduacao = null, aoAdic
       return;
     }
 
+    if (e.target.closest('[data-acao="toggle-livres"]')) {
+      mostrarLivres = !mostrarLivres;
+      render();
+      return;
+    }
+
+    if (e.target.closest('[data-acao="limpar-filtros-sug"]')) {
+      Object.assign(filtros, criarFiltrosSugestaoPadrao());
+      render();
+      return;
+    }
+
+    const btnTurno = e.target.closest('[data-filtro-turno]');
+    if (btnTurno) {
+      filtros.turno = btnTurno.dataset.filtroTurno;
+      render();
+      return;
+    }
+
     const chip = e.target.closest('[data-filtro-sugestao]');
     if (chip) {
-      tipoSelecionado = chip.dataset.filtroSugestao;
+      filtros.tipo = chip.dataset.filtroSugestao;
       render();
       return;
     }

@@ -45,10 +45,75 @@ export const FILTROS_SUGESTAO = [
   },
 ];
 
+export function criarFiltrosSugestaoPadrao() {
+  return {
+    tipo: 'todos',
+    cargaHoraria: '',
+    dia: '',
+    turno: '',
+  };
+}
+
+export function haFiltrosSugestaoAtivos(f) {
+  return Boolean((f.tipo && f.tipo !== 'todos') || f.cargaHoraria || f.dia || f.turno);
+}
+
+/**
+ * Retorna as cargas horárias distintas presentes nas sugestões (ex.: [30, 45, 60, 90]).
+ */
+export function opcoesCargaHorariaSugestao(sugestoes) {
+  const set = new Set();
+  for (const item of sugestoes) {
+    if (item.disciplina.cargaHoraria) set.add(item.disciplina.cargaHoraria);
+    for (const t of item.turmas) {
+      if (t.cargaHoraria) set.add(t.cargaHoraria);
+    }
+  }
+  return [...set].sort((a, b) => a - b);
+}
+
+/**
+ * Filtra sugestões por carga horária, dia da semana e período (manhã, tarde, noite).
+ * Quando dia e período são combinados (ex.: Terça + Tarde), exige que a turma tenha
+ * aula nesse mesmo dia E período (não apenas em dias/períodos separados).
+ */
+export function filtrarSugestoesPorHorarioECh(sugestoes, { cargaHoraria = '', dia = '', turno = '' } = {}) {
+  const chAlvo = cargaHoraria ? Number(cargaHoraria) : null;
+  if (!chAlvo && !dia && !turno) return sugestoes;
+
+  const resultado = [];
+  for (const item of sugestoes) {
+    const turmasFiltradas = item.turmas.filter((t) => {
+      if (chAlvo) {
+        const ch = t.cargaHoraria ?? item.disciplina.cargaHoraria;
+        if (ch !== chAlvo) return false;
+      }
+      if (dia || turno) {
+        const bateHorario = t.horarios.some(
+          (h) => (!dia || h.dia === dia) && (!turno || h.turno === turno)
+        );
+        if (!bateHorario) return false;
+      }
+      return true;
+    });
+
+    if (turmasFiltradas.length) {
+      resultado.push({ ...item, turmas: turmasFiltradas });
+    }
+  }
+
+  return resultado;
+}
+
 export function filtrarSugestoesPorTipo(sugestoes, filtroId = 'todos') {
   const regra = FILTROS_SUGESTAO.find((f) => f.id === filtroId);
   if (!regra || regra.id === 'todos') return sugestoes;
   return sugestoes.filter((item) => regra.testar(item.disciplina));
+}
+
+export function aplicarFiltrosSugestao(sugestoes, filtros) {
+  const porHorario = filtrarSugestoesPorHorarioECh(sugestoes, filtros);
+  return filtrarSugestoesPorTipo(porHorario, filtros?.tipo ?? 'todos');
 }
 
 export function contarSugestoesPorFiltro(sugestoes) {
