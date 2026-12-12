@@ -13,7 +13,7 @@ export const APLICACOES = [
     status: 'ativo',
     capa: 'assets/capa-grade-semestral.svg',
     capaEscura: 'assets/capa-grade-semestral-escuro.svg',
-    tags: ['Acadêmico', 'Grade', 'UEFS 2026.2'],
+    tags: ['Grade', 'UEFS 2026.2'],
     destaque: 'var(--brand)',
   },
   {
@@ -25,19 +25,19 @@ export const APLICACOES = [
     status: 'ativo',
     capa: 'assets/capa-graduacao.svg',
     capaEscura: 'assets/capa-graduacao-escuro.svg',
-    tags: ['Fluxograma', 'Pré-requisitos', 'UEFS'],
+    tags: ['Fluxograma'],
     destaque: 'var(--brand)',
   },
   {
     id: 'materiais',
     titulo: 'Banco de Materiais',
     descricao:
-      'Explore provas antigas, listas de exercícios, problemas de MI, gabaritos e livros do curso integrados em tempo real ao Google Drive — com busca, filtros e visualização direta.',
+      'Explore provas antigas, listas de exercícios, problemas de MI, gabaritos e livros com busca, filtros e visualização direta. Os arquivos vêm do Google Drive, por isso o primeiro carregamento pode levar alguns segundos — e, se puder, contribua com o acervo também.',
     rota: '/materiais',
     status: 'ativo',
     capa: 'assets/capa-materiais.svg',
     capaEscura: 'assets/capa-materiais-escuro.svg',
-    tags: ['Provas', 'Listas', 'Google Drive'],
+    tags: ['Provas', 'Listas', 'Livros'],
     destaque: 'var(--brand)',
   },
 ];
