@@ -198,12 +198,13 @@ function calcularCaminhoSeta(origem, destino) {
  * Reutilizado tanto na tela interativa quanto na exportação em PDF.
  */
 export function gerarMarkupArvore(componentes, grafo, { interativo = true } = {}) {
-  const porId = new Map(componentes.map((c) => [c.id, c]));
+  const daArvore = componentes.filter((c) => c.arvore);
+  const porId = new Map(daArvore.map((c) => [c.id, c]));
   const prefixoId = interativo ? 'arv-' : 'print-arv-';
 
   // Monta todas as setas entre disciplinas
   const setas = [];
-  for (const comp of componentes) {
+  for (const comp of daArvore) {
     for (const preId of comp.prerequisitos ?? []) {
       const origem = porId.get(preId);
       if (!origem) continue;
@@ -213,7 +214,7 @@ export function gerarMarkupArvore(componentes, grafo, { interativo = true } = {}
   }
 
   // Notas de requisito percentual (topo direito)
-  const notasPercentuais = componentes
+  const notasPercentuais = daArvore
     .filter((c) => c.requisito_ch && c.arvore?.notaY != null)
     .map((c) => {
       const x = c.arvore.x;
@@ -296,8 +297,8 @@ export function gerarMarkupArvore(componentes, grafo, { interativo = true } = {}
           .join('')}
       </svg>
 
-      <!-- Cards de todas as 58 disciplinas -->
-      ${componentes
+      <!-- Cards de todas as 58 disciplinas oficiais -->
+      ${daArvore
         .map((c) => {
           const corSem = corDoSemestre(c.semestre_padrao);
           const ehSlotOpt = c.arvore.secao === 'optativas';
@@ -364,9 +365,41 @@ export function gerarMarkupArvore(componentes, grafo, { interativo = true } = {}
     </div>`;
 }
 
+/** Gera a faixa complementar de disciplinas de outro curso abaixo da árvore. */
+export function gerarMarkupExtrasArvore(extras, { interativo = true } = {}) {
+  if (!extras.length) return '';
+  const tag = interativo ? 'button' : 'div';
+  const attrBtn = interativo ? 'type="button"' : '';
+
+  return `
+    <section class="arvore-extras" aria-label="Disciplinas de outro curso">
+      <div class="arvore-extras__topo">
+        <strong>Disciplinas de outro curso</strong>
+        <span>${extras.length} ${extras.length === 1 ? 'disciplina' : 'disciplinas'} fora do fluxograma oficial · clique para editar</span>
+      </div>
+      <div class="arvore-extras__lista">
+        ${extras
+          .map(
+            (c) => `
+          <${tag} ${attrBtn} class="arvore-extra-card is-${c.situacaoVisual}" data-comp-id="${esc(c.id)}"
+            title="${esc(`${c.codigoExibicao} — ${c.nomeExibicao} (${c.cargaExibicao}h) · ${c.semestreRotulo}`)}">
+            <span class="arvore-extra-card__topo">
+              <strong>${esc(c.codigoExibicao)}</strong>
+              <span>${c.cargaExibicao}h · ${esc(c.semestreRotulo)}</span>
+            </span>
+            <span class="arvore-extra-card__nome">${esc(c.nomeExibicao)}</span>
+            ${c.cursoOrigem ? `<span class="arvore-extra-card__origem">${esc(c.cursoOrigem)}</span>` : ''}
+          </${tag}>`
+          )
+          .join('')}
+      </div>
+    </section>`;
+}
+
 /** Renderiza a Visualização 1 (Árvore de Dependências) com zoom e destaque de cadeia no hover. */
 export function renderArvoreView(container, store, { zoom = 1, aoSelecionarCard }) {
   const componentes = store.obterComponentesResolvidos();
+  const extras = componentes.filter((c) => c.externa);
   const larguraEscalada = Math.round(ARVORE_W * zoom);
   const alturaEscalada = Math.round(ARVORE_H * zoom);
 
@@ -377,9 +410,11 @@ export function renderArvoreView(container, store, { zoom = 1, aoSelecionarCard 
           ${gerarMarkupArvore(componentes, store.grafo, { interativo: true })}
         </div>
       </div>
+      ${gerarMarkupExtrasArvore(extras, { interativo: true })}
     </div>`;
 
   const canvas = container.querySelector('.arvore-canvas');
+  const extrasBox = container.querySelector('.arvore-extras');
 
   const limparDestaque = () => {
     canvas.classList.remove('tem-hover');
@@ -422,6 +457,11 @@ export function renderArvoreView(container, store, { zoom = 1, aoSelecionarCard 
   });
 
   canvas.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-comp-id]');
+    if (card) aoSelecionarCard(card.dataset.compId);
+  });
+
+  extrasBox?.addEventListener('click', (e) => {
     const card = e.target.closest('[data-comp-id]');
     if (card) aoSelecionarCard(card.dataset.compId);
   });

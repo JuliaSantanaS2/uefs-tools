@@ -10,18 +10,49 @@ import { carregarPlanoSalvo, salvarPlano } from './storage.js';
 
 const MAX_SEMESTRES = 16;
 
+function montarComponenteExterno(bruto) {
+  const codigo = String(bruto?.codigo ?? '').trim().toUpperCase();
+  const nome = String(bruto?.nome ?? '').trim();
+  const cursoOrigem = String(bruto?.cursoOrigem ?? '').trim();
+  const chNum = Number(bruto?.carga_horaria ?? bruto?.cargaHoraria);
+  const cargaHoraria = Number.isFinite(chNum) && chNum > 0 ? Math.round(chNum) : 60;
+
+  return {
+    id: String(bruto.id),
+    codigo,
+    nome,
+    nome_curto: nome,
+    cursoOrigem,
+    carga_horaria: cargaHoraria,
+    semestre_padrao: null,
+    grupo: 'OUTRO_CURSO',
+    tipo: 'Disciplina de outro curso',
+    prerequisitos: [],
+    editavel: true,
+    externa: true,
+    arvore: null,
+  };
+}
+
 /**
  * Estado reativo do Organizador da Graduação.
  * Mantém sincronizadas a Árvore de Dependências e a visualização por Colunas,
- * com suporte a semestres regulares extras e semestres de férias (ex.: 2026.2E).
+ * com suporte a semestres regulares extras, semestres de férias (ex.: 2026.2E)
+ * e disciplinas extras cursadas em outro curso.
  */
 export function criarStoreGraduacao(curriculo) {
-  const componentes = curriculo.componentes;
-  const grafo = construirGrafo(componentes);
+  const componentesOficiais = curriculo.componentes;
   const semestresPadrao = curriculo.total_semestres_padrao ?? 10;
   const assinantes = new Set();
 
-  const estado = criarEstadoInicial(componentes, semestresPadrao, carregarPlanoSalvo());
+  const estado = criarEstadoInicial(componentesOficiais, semestresPadrao, carregarPlanoSalvo());
+  let todosComponentes = [...componentesOficiais, ...estado.extras];
+  let grafo = construirGrafo(todosComponentes);
+
+  function reconstruirIndices() {
+    todosComponentes = [...componentesOficiais, ...estado.extras];
+    grafo = construirGrafo(todosComponentes);
+  }
 
   function persistirENotificar() {
     salvarPlano(estado);
@@ -42,10 +73,10 @@ export function criarStoreGraduacao(curriculo) {
 
   function resolverComponente(comp) {
     const pers = estado.personalizacoes[comp.id];
-    const codigo = pers?.codigo || comp.codigo || 'XXX000';
-    const nome = pers?.nome || comp.nome;
-    const nomeCurto = pers?.nome || comp.nome_curto || comp.nome;
-    const cargaHoraria = pers?.cargaHoraria || comp.carga_horaria;
+    const codigo = comp.externa ? comp.codigo : pers?.codigo || comp.codigo || 'XXX000';
+    const nome = comp.externa ? comp.nome : pers?.nome || comp.nome;
+    const nomeCurto = comp.externa ? comp.nome_curto || comp.nome : pers?.nome || comp.nome_curto || comp.nome;
+    const cargaHoraria = comp.externa ? comp.carga_horaria : pers?.cargaHoraria || comp.carga_horaria;
     const statusAtual = estado.status[comp.id] ?? 'pendente';
     const semId = estado.alocacoes[comp.id] ?? null;
     const semObj = semId ? estado.semestres.find((s) => s.id === semId) : null;
@@ -54,7 +85,7 @@ export function criarStoreGraduacao(curriculo) {
       statusAtual === 'pendente'
         ? verificarDisponibilidade({
             id: comp.id,
-            componentes,
+            componentes: todosComponentes,
             statusMap: estado.status,
             personalizacoes: estado.personalizacoes,
             grafo,
@@ -76,7 +107,7 @@ export function criarStoreGraduacao(curriculo) {
       nomeExibicao: nome,
       nomeCurtoExibicao: nomeCurto,
       cargaExibicao: cargaHoraria,
-      personalizada: Boolean(pers && (pers.codigo || pers.nome)),
+      personalizada: comp.externa ? true : Boolean(pers && (pers.codigo || pers.nome)),
       semestreAlocado: semId,
       semestreRotulo: semObj ? semObj.rotuloLongo || semObj.rotulo : 'Pendente',
       statusAtual,
@@ -91,11 +122,37 @@ export function criarStoreGraduacao(curriculo) {
     return String(destino);
   }
 
+  function codigoJaExisteNoPlano(codigoUpper, ignorarId = null) {
+    for (const c of componentesOficiais) {
+      if (c.id === ignorarId) continue;
+      if (c.codigo && c.codigo.toUpperCase() === codigoUpper) return true;
+    }
+    for (const [slotId, pers] of Object.entries(estado.personalizacoes)) {
+      if (slotId === ignorarId) continue;
+      if (String(pers?.codigo ?? '').trim().toUpperCase() === codigoUpper) return true;
+    }
+    for (const ext of estado.extras) {
+      if (ext.id === ignorarId) continue;
+      if (ext.codigo.toUpperCase() === codigoUpper) return true;
+    }
+    return false;
+  }
+
   return {
     curriculo,
-    componentes,
-    grafo,
     semestresPadrao,
+
+    get componentes() {
+      return todosComponentes;
+    },
+
+    get componentesOficiais() {
+      return componentesOficiais;
+    },
+
+    get grafo() {
+      return grafo;
+    },
 
     obterEstado() {
       return {
@@ -103,12 +160,17 @@ export function criarStoreGraduacao(curriculo) {
         status: { ...estado.status },
         personalizacoes: { ...estado.personalizacoes },
         semestres: estado.semestres.map((s) => ({ ...s })),
+        extras: estado.extras.map((e) => ({ ...e })),
         numSemestres: estado.semestres.length,
       };
     },
 
     obterComponentesResolvidos() {
-      return componentes.map(resolverComponente);
+      return todosComponentes.map(resolverComponente);
+    },
+
+    obterComponentesExtras() {
+      return estado.extras.map(resolverComponente);
     },
 
     obterComponente(id) {
@@ -116,13 +178,17 @@ export function criarStoreGraduacao(curriculo) {
       return comp ? resolverComponente(comp) : null;
     },
 
-    /** Retorna o conjunto de códigos já escolhidos em OUTRAS vagas editáveis. */
+    /** Retorna o conjunto de códigos já escolhidos em OUTRAS vagas editáveis ou disciplinas extras. */
     obterCodigosOptativasEmUso(ignorarId = null) {
       const usados = new Set();
       for (const [slotId, pers] of Object.entries(estado.personalizacoes)) {
         if (slotId === ignorarId) continue;
         const cod = String(pers?.codigo ?? '').trim().toUpperCase();
         if (cod) usados.add(cod);
+      }
+      for (const ext of estado.extras) {
+        if (ext.id === ignorarId) continue;
+        if (ext.codigo) usados.add(ext.codigo.toUpperCase());
       }
       return usados;
     },
@@ -131,7 +197,7 @@ export function criarStoreGraduacao(curriculo) {
       return validarMovimentacao({
         id,
         destino: normalizarDestino(destino),
-        componentes,
+        componentes: todosComponentes,
         alocacoes: estado.alocacoes,
         personalizacoes: estado.personalizacoes,
         semestres: estado.semestres,
@@ -159,7 +225,7 @@ export function criarStoreGraduacao(curriculo) {
       const validacao = validarStatus({
         id,
         novoStatus,
-        componentes,
+        componentes: todosComponentes,
         statusMap: estado.status,
         personalizacoes: estado.personalizacoes,
         grafo,
@@ -174,7 +240,7 @@ export function criarStoreGraduacao(curriculo) {
     /** Marca todas as disciplinas alocadas em um semestre (respeitando pré-requisitos). */
     marcarSemestre(semId, novoStatus) {
       const idNorm = String(semId);
-      const naColuna = componentes.filter((c) => estado.alocacoes[c.id] === idNorm);
+      const naColuna = todosComponentes.filter((c) => estado.alocacoes[c.id] === idNorm);
       if (!naColuna.length) return { ok: false, motivo: 'Não há disciplinas neste semestre.' };
 
       const ordenadas = [...naColuna].sort((a, b) => (a.requisito_ch ? 1 : 0) - (b.requisito_ch ? 1 : 0));
@@ -186,7 +252,7 @@ export function criarStoreGraduacao(curriculo) {
         const res = validarStatus({
           id: comp.id,
           novoStatus,
-          componentes,
+          componentes: todosComponentes,
           statusMap: copiaStatus,
           personalizacoes: estado.personalizacoes,
           grafo,
@@ -210,6 +276,9 @@ export function criarStoreGraduacao(curriculo) {
     personalizar(id, { codigo, nome, cargaHoraria }) {
       const comp = grafo.porId.get(id);
       if (!comp || !comp.editavel) return { ok: false, motivo: 'Este componente não é editável.' };
+      if (comp.externa) {
+        return this.atualizarDisciplinaExterna(id, { codigo, nome, cargaHoraria });
+      }
 
       const codLimpo = String(codigo ?? '').trim().toUpperCase();
       const nomeLimpo = String(nome ?? '').trim();
@@ -221,13 +290,12 @@ export function criarStoreGraduacao(curriculo) {
         return { ok: true };
       }
 
-      // Impede escolher o mesmo código de optativa em duas vagas diferentes
       if (codLimpo) {
         const emUso = this.obterCodigosOptativasEmUso(id);
         if (emUso.has(codLimpo)) {
           return {
             ok: false,
-            motivo: `A disciplina ${codLimpo} já foi selecionada em outra vaga de optativa.`,
+            motivo: `A disciplina ${codLimpo} já foi selecionada em outra vaga.`,
           };
         }
       }
@@ -240,6 +308,96 @@ export function criarStoreGraduacao(curriculo) {
 
       persistirENotificar();
       return { ok: true };
+    },
+
+    /** Adiciona uma disciplina cursada em outro curso ao planejamento da graduação. */
+    adicionarDisciplinaExterna({
+      codigo,
+      nome,
+      cursoOrigem = '',
+      cargaHoraria = 60,
+      semestreId = null,
+      status = 'pendente',
+    }) {
+      const codLimpo = String(codigo ?? '').trim().toUpperCase();
+      const nomeLimpo = String(nome ?? '').trim();
+      if (!codLimpo) return { ok: false, motivo: 'Informe o código da disciplina.' };
+      if (!nomeLimpo) return { ok: false, motivo: 'Informe o nome da disciplina.' };
+      if (codigoJaExisteNoPlano(codLimpo)) {
+        return {
+          ok: false,
+          motivo: `A disciplina ${codLimpo} já está cadastrada no seu planejamento.`,
+        };
+      }
+
+      const destNorm = normalizarDestino(semestreId);
+      const semValido = destNorm && estado.semestres.some((s) => s.id === destNorm) ? destNorm : null;
+      const stValido = status === 'concluida' || status === 'cursando' ? status : 'pendente';
+
+      let novoId = `EXT_CURSO_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`;
+      while (grafo.porId.has(novoId)) {
+        novoId = `EXT_CURSO_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      const nova = montarComponenteExterno({
+        id: novoId,
+        codigo: codLimpo,
+        nome: nomeLimpo,
+        cursoOrigem,
+        cargaHoraria,
+      });
+
+      estado.extras.push(nova);
+      estado.alocacoes[novoId] = semValido;
+      estado.status[novoId] = stValido;
+      reconstruirIndices();
+      persistirENotificar();
+      return { ok: true, componente: resolverComponente(nova) };
+    },
+
+    /** Atualiza os dados de uma disciplina de outro curso já cadastrada. */
+    atualizarDisciplinaExterna(id, { codigo, nome, cursoOrigem, cargaHoraria }) {
+      const idx = estado.extras.findIndex((e) => e.id === id);
+      if (idx < 0) return { ok: false, motivo: 'Disciplina de outro curso não encontrada.' };
+
+      const atual = estado.extras[idx];
+      const codLimpo = String(codigo ?? atual.codigo).trim().toUpperCase();
+      const nomeLimpo = String(nome ?? atual.nome).trim();
+      if (!codLimpo) return { ok: false, motivo: 'Informe o código da disciplina.' };
+      if (!nomeLimpo) return { ok: false, motivo: 'Informe o nome da disciplina.' };
+      if (codigoJaExisteNoPlano(codLimpo, id)) {
+        return {
+          ok: false,
+          motivo: `A disciplina ${codLimpo} já está cadastrada em outro card do planejamento.`,
+        };
+      }
+
+      const chNum = Number(cargaHoraria);
+      estado.extras[idx] = montarComponenteExterno({
+        id,
+        codigo: codLimpo,
+        nome: nomeLimpo,
+        cursoOrigem: cursoOrigem !== undefined ? cursoOrigem : atual.cursoOrigem,
+        cargaHoraria: Number.isFinite(chNum) && chNum > 0 ? chNum : atual.carga_horaria,
+      });
+
+      reconstruirIndices();
+      persistirENotificar();
+      return { ok: true, componente: resolverComponente(estado.extras[idx]) };
+    },
+
+    /** Exclui permanentemente uma disciplina de outro curso do planejamento. */
+    removerDisciplinaExterna(id) {
+      const alvo = estado.extras.find((e) => e.id === id);
+      if (!alvo) return { ok: false, motivo: 'Disciplina de outro curso não encontrada.' };
+
+      estado.extras = estado.extras.filter((e) => e.id !== id);
+      delete estado.alocacoes[id];
+      delete estado.status[id];
+      delete estado.personalizacoes[id];
+      reconstruirIndices();
+      persistirENotificar();
+      return { ok: true, removida: alvo };
     },
 
     /**
@@ -311,7 +469,7 @@ export function criarStoreGraduacao(curriculo) {
 
       const validacao = validarRemocaoSemestre({
         semId: idNorm,
-        componentes,
+        componentes: todosComponentes,
         alocacoes: estado.alocacoes,
         personalizacoes: estado.personalizacoes,
         semestres: estado.semestres,
@@ -341,11 +499,13 @@ export function criarStoreGraduacao(curriculo) {
     },
 
     restaurarPadrao() {
-      const limpo = criarEstadoInicial(componentes, semestresPadrao, null);
+      const limpo = criarEstadoInicial(componentesOficiais, semestresPadrao, null);
       estado.alocacoes = limpo.alocacoes;
       estado.status = limpo.status;
       estado.personalizacoes = limpo.personalizacoes;
       estado.semestres = limpo.semestres;
+      estado.extras = limpo.extras;
+      reconstruirIndices();
       persistirENotificar();
     },
 
@@ -359,7 +519,7 @@ export function criarStoreGraduacao(curriculo) {
 function criarEstadoInicial(componentes, semestresPadrao, salvo) {
   let semestres = criarSemestresPadrao(semestresPadrao);
 
-  // Restaura semestres da v2 (incluindo semestres de férias) ou migra da v1 (numSemestres)
+  // Restaura semestres da v2/v3 (incluindo semestres de férias) ou migra da v1 (numSemestres)
   if (Array.isArray(salvo?.semestres) && salvo.semestres.length >= semestresPadrao) {
     const idsVistos = new Set();
     const validos = [];
@@ -368,7 +528,11 @@ function criarEstadoInicial(componentes, semestresPadrao, salvo) {
       const idStr = String(s.id);
       idsVistos.add(idStr);
       const tipo = s.tipo === 'ferias' ? 'ferias' : 'regular';
-      const padrao = Boolean(s.padrao) && tipo === 'regular' && Number(s.numeroPadrao) >= 1 && Number(s.numeroPadrao) <= semestresPadrao;
+      const padrao =
+        Boolean(s.padrao) &&
+        tipo === 'regular' &&
+        Number(s.numeroPadrao) >= 1 &&
+        Number(s.numeroPadrao) <= semestresPadrao;
       validos.push({
         id: idStr,
         numeroPadrao: tipo === 'regular' ? Number(s.numeroPadrao) || null : null,
@@ -382,7 +546,11 @@ function criarEstadoInicial(componentes, semestresPadrao, salvo) {
       validos.some((v) => v.id === p.id)
     );
     if (temTodosPadrao) semestres = validos.slice(0, MAX_SEMESTRES);
-  } else if (salvo?.numSemestres && Number.isInteger(salvo.numSemestres) && salvo.numSemestres > semestresPadrao) {
+  } else if (
+    salvo?.numSemestres &&
+    Number.isInteger(salvo.numSemestres) &&
+    salvo.numSemestres > semestresPadrao
+  ) {
     const extra = Math.min(MAX_SEMESTRES, salvo.numSemestres);
     for (let s = semestresPadrao + 1; s <= extra; s++) {
       semestres.push({
@@ -397,9 +565,11 @@ function criarEstadoInicial(componentes, semestresPadrao, salvo) {
   }
 
   const idsValidos = new Set(semestres.map((s) => s.id));
+  const idsOficiais = new Set(componentes.map((c) => c.id));
   const alocacoes = {};
   const status = {};
   const personalizacoes = {};
+  const extras = [];
 
   for (const c of componentes) {
     const semSalvo = salvo?.alocacoes?.[c.id];
@@ -424,5 +594,25 @@ function criarEstadoInicial(componentes, semestresPadrao, salvo) {
     }
   }
 
-  return { alocacoes, status, personalizacoes, semestres };
+  if (Array.isArray(salvo?.extras)) {
+    const idsExtrasVistos = new Set();
+    for (const raw of salvo.extras) {
+      if (!raw || !raw.id || !raw.codigo || !raw.nome) continue;
+      const extId = String(raw.id);
+      if (idsOficiais.has(extId) || idsExtrasVistos.has(extId)) continue;
+      idsExtrasVistos.add(extId);
+
+      const ext = montarComponenteExterno(raw);
+      if (!ext.codigo || !ext.nome) continue;
+      extras.push(ext);
+
+      const semSalvo = salvo?.alocacoes?.[extId];
+      alocacoes[extId] = semSalvo != null && idsValidos.has(String(semSalvo)) ? String(semSalvo) : null;
+
+      const stSalvo = salvo?.status?.[extId];
+      status[extId] = stSalvo === 'concluida' || stSalvo === 'cursando' ? stSalvo : 'pendente';
+    }
+  }
+
+  return { alocacoes, status, personalizacoes, semestres, extras };
 }

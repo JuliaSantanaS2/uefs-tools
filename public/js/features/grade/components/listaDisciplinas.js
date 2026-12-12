@@ -64,6 +64,11 @@ function cardDisciplina({ disciplina, turmas, gradInfo }, { store, selecionadas,
   const resumoConflito = resumoConflitosDisciplina(turmas, selecionadas);
   const mostrarAlertaCard = !escolhida && resumoConflito.status !== 'nenhum';
   const conflitoTotal = mostrarAlertaCard && resumoConflito.status === 'total';
+  const classeCatBadge = disciplina.externa ? 'badge--gold' : 'badge--violet';
+  const origemMeta =
+    disciplina.externa && disciplina.cursoOrigem
+      ? `${disciplina.cursoOrigem} · `
+      : '';
 
   let badgeConflito = '';
   let avisoConflitoCard = '';
@@ -89,14 +94,14 @@ function cardDisciplina({ disciplina, turmas, gradInfo }, { store, selecionadas,
         <span class="disc__info">
           <span class="disc__linha">
             <span class="disc__codigo">${esc(disciplina.codigo)}</span>
-            <span class="badge badge--violet">${esc(disciplina.categoria)}</span>
+            <span class="badge ${classeCatBadge}">${esc(disciplina.categoria)}</span>
             ${htmlCargaHorariaDisciplina(disciplina)}
             ${escolhida ? `<span class="badge badge--success">${icone('check')} ${esc(escolhida.numero)}</span>` : ''}
             ${badgeConflito}
             ${badgeGrad}
           </span>
           <span class="disc__nome">${esc(disciplina.nome)}</span>
-          <span class="disc__meta">${esc(NOME_TIPO[disciplina.tipo])} · ${pluralizar(disciplina.turmas.length, 'turma')} · ${esc(turnos)}</span>
+          <span class="disc__meta">${esc(origemMeta)}${esc(NOME_TIPO[disciplina.tipo])} · ${pluralizar(disciplina.turmas.length, 'turma')} · ${esc(turnos)}</span>
           ${avisoConflitoCard}
           ${faltaPrereq && gradInfo.motivoPrerequisito ? `<span class="disc__prereq-aviso">${esc(gradInfo.motivoPrerequisito)}</span>` : ''}
         </span>
@@ -149,6 +154,14 @@ function cardTurma(turma, escolhida, detalhesChoques) {
       </div>
       ${htmlHorarios(turma)}
       ${htmlProfessores(turma)}
+      ${
+        turma.disciplina.externa
+          ? `<div class="turma__acoes-ext">
+              <button type="button" class="btn btn--sm btn--ghost" data-acao="editar-externa" data-codigo="${esc(turma.disciplina.codigo)}">Editar dados</button>
+              <button type="button" class="btn btn--sm btn--ghost btn--danger" data-acao="excluir-externa" data-codigo="${esc(turma.disciplina.codigo)}">${icone('lixeira')} Excluir</button>
+            </div>`
+          : ''
+      }
       ${aviso}
     </div>`;
 }

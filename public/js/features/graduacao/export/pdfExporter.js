@@ -1,7 +1,7 @@
 import { esc } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import { calcularProgressoCurso } from '../domain/semestres.js';
-import { gerarMarkupArvore } from '../components/arvoreView.js';
+import { gerarMarkupArvore, gerarMarkupExtrasArvore } from '../components/arvoreView.js';
 import { gerarMarkupColunas } from '../components/colunasView.js';
 
 const ID_PRINT = 'area-impressao-graduacao';
@@ -83,6 +83,7 @@ function removerFolha() {
 export function montarHtmlImpressaoGraduacao(store, modo = 'ambos') {
   const { status, personalizacoes } = store.obterEstado();
   const componentes = store.obterComponentesResolvidos();
+  const extras = componentes.filter((c) => c.externa);
   const prog = calcularProgressoCurso(store.componentes, status, personalizacoes);
   const geradoEm = new Date().toLocaleDateString('pt-BR');
 
@@ -96,6 +97,7 @@ export function montarHtmlImpressaoGraduacao(store, modo = 'ambos') {
         <span>Concluídas: ${prog.chConcluida}h (${prog.pctTotal}%)</span>
         <span>Cursando: ${prog.chCursando}h</span>
         <span>MI+MO+DO: ${prog.pctMiMoDo}%</span>
+        ${prog.extrasTotal ? `<span>Outro curso: ${prog.extrasTotal} (${prog.chExtrasTotal}h)</span>` : ''}
         <span>Gerado em ${esc(geradoEm)}</span>
       </div>
     </header>`;
@@ -109,6 +111,7 @@ export function montarHtmlImpressaoGraduacao(store, modo = 'ambos') {
         <div class="print-arvore-box">
           ${gerarMarkupArvore(componentes, store.grafo, { interativo: false })}
         </div>
+        ${gerarMarkupExtrasArvore(extras, { interativo: false })}
       </div>`);
   }
 

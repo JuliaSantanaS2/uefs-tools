@@ -1,5 +1,5 @@
 const CHAVE = 'ecomp-tools:graduacao:v1';
-const VERSAO = 2;
+const VERSAO = 3;
 
 export function carregarPlanoSalvo() {
   try {
@@ -25,6 +25,7 @@ export function salvarPlano(estado) {
         personalizacoes: estado.personalizacoes,
         semestres: estado.semestres,
         numSemestres: estado.semestres.length,
+        extras: estado.extras ?? [],
       })
     );
     return true;

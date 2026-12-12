@@ -350,6 +350,17 @@ html[data-theme='dark'] .img-tema-escuro {
   color: var(--text);
 }
 
+.btn--outline-brand {
+  color: var(--brand-text);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+.btn--outline-brand:hover {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+}
 .btn--warning {
   color: var(--warning);
   border-color: var(--warning-border);
@@ -371,7 +382,18 @@ html[data-theme='dark'] .img-tema-escuro {
   border-color: var(--danger);
   color: var(--danger-title);
 }
-.btn--ghost.btn--warning {
+.btn--ghost.btn--outline-brand {
+  color: var(--brand-text);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+.btn--outline-brand:hover {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+}
+.btn--warning {
   color: var(--warning);
   border-color: var(--warning-border);
   background: var(--warning-soft);
@@ -530,6 +552,12 @@ html[data-theme='dark'] .img-tema-escuro {
 }
 html[data-theme='dark'] .select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.input--sm {
+  height: 32px;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
 }
 .select--sm {
   height: 32px;

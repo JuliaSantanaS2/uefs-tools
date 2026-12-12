@@ -15,7 +15,14 @@ export const CORES_SEMESTRE = {
   10: { cor: '#f472b6', texto: '#1e293b', nome: '10º semestre' },
 };
 
+export const COR_OUTRO_CURSO = {
+  cor: '#0f766e',
+  texto: '#ffffff',
+  nome: 'Outro curso',
+};
+
 export function corDoSemestre(semestre) {
+  if (semestre == null) return COR_OUTRO_CURSO;
   return CORES_SEMESTRE[semestre] ?? {
     cor: '#475569',
     texto: '#ffffff',
@@ -102,11 +109,12 @@ export function calcularTotaisPorSemestre(componentes, alocacoes, personalizacoe
   return { porSemestre, pendentes };
 }
 
-/** Calcula carga horária total do curso e MI+MO+DO. */
+/** Calcula carga horária total oficial do curso e MI+MO+DO (ignora extras de outro curso). */
 export function calcularChBase(componentes, personalizacoes) {
   let totalCurso = 0;
   let totalMiMoDo = 0;
   for (const c of componentes) {
+    if (c.externa) continue;
     const ch = cargaEfetiva(c, personalizacoes);
     totalCurso += ch;
     if (ehMiMoDo(c)) totalMiMoDo += ch;
@@ -114,7 +122,7 @@ export function calcularChBase(componentes, personalizacoes) {
   return { totalCurso, totalMiMoDo };
 }
 
-/** Calcula CH acumulada em todos os semestres anteriores (na ordem cronológica) ao `semIdAlvo`. */
+/** Calcula CH oficial acumulada em todos os semestres anteriores (na ordem cronológica) ao `semIdAlvo`. */
 export function calcularChAntesDoSemestre(
   componentes,
   alocacoes,
@@ -130,7 +138,7 @@ export function calcularChAntesDoSemestre(
   let chTotal = 0;
   let chMiMoDo = 0;
   for (const c of componentes) {
-    if (c.id === ignorarId) continue;
+    if (c.externa || c.id === ignorarId) continue;
     const semId = alocacoes[c.id];
     const idx = semId != null ? ordem.get(semId) : undefined;
     if (idx != null && idx < idxAlvo) {
@@ -146,7 +154,7 @@ export function calcularChConcluida(componentes, statusMap, personalizacoes, ign
   let chTotal = 0;
   let chMiMoDo = 0;
   for (const c of componentes) {
-    if (c.id === ignorarId) continue;
+    if (c.externa || c.id === ignorarId) continue;
     if ((statusMap[c.id] ?? 'pendente') === 'concluida') {
       const ch = cargaEfetiva(c, personalizacoes);
       chTotal += ch;
@@ -156,16 +164,18 @@ export function calcularChConcluida(componentes, statusMap, personalizacoes, ign
   return { chTotal, chMiMoDo };
 }
 
-/** Progresso geral do estudante com base nos status (concluída / cursando). */
+/** Progresso geral do estudante com base nos status (concluída / cursando), separando disciplinas extras de outro curso. */
 export function calcularProgressoCurso(componentes, statusMap, personalizacoes) {
-  const { totalCurso, totalMiMoDo } = calcularChBase(componentes, personalizacoes);
+  const oficiais = componentes.filter((c) => !c.externa);
+  const extras = componentes.filter((c) => c.externa);
+  const { totalCurso, totalMiMoDo } = calcularChBase(oficiais, personalizacoes);
   let chConcluida = 0;
   let chCursando = 0;
   let chMiMoDoConcluida = 0;
   let concluidas = 0;
   let cursando = 0;
 
-  for (const c of componentes) {
+  for (const c of oficiais) {
     const st = statusMap[c.id] ?? 'pendente';
     const ch = cargaEfetiva(c, personalizacoes);
     if (st === 'concluida') {
@@ -178,6 +188,24 @@ export function calcularProgressoCurso(componentes, statusMap, personalizacoes) 
     }
   }
 
+  let chExtrasTotal = 0;
+  let chExtrasConcluidas = 0;
+  let chExtrasCursando = 0;
+  let extrasConcluidas = 0;
+  let extrasCursando = 0;
+  for (const c of extras) {
+    const st = statusMap[c.id] ?? 'pendente';
+    const ch = cargaEfetiva(c, personalizacoes);
+    chExtrasTotal += ch;
+    if (st === 'concluida') {
+      chExtrasConcluidas += ch;
+      extrasConcluidas++;
+    } else if (st === 'cursando') {
+      chExtrasCursando += ch;
+      extrasCursando++;
+    }
+  }
+
   return {
     totalCurso,
     totalMiMoDo,
@@ -186,8 +214,14 @@ export function calcularProgressoCurso(componentes, statusMap, personalizacoes) 
     chMiMoDoConcluida,
     concluidas,
     cursando,
-    totalComponentes: componentes.length,
+    totalComponentes: oficiais.length,
     pctTotal: totalCurso ? Math.round((chConcluida / totalCurso) * 1000) / 10 : 0,
     pctMiMoDo: totalMiMoDo ? Math.round((chMiMoDoConcluida / totalMiMoDo) * 1000) / 10 : 0,
+    extrasTotal: extras.length,
+    extrasConcluidas,
+    extrasCursando,
+    chExtrasTotal,
+    chExtrasConcluidas,
+    chExtrasCursando,
   };
 }

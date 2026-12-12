@@ -23,6 +23,7 @@ import { renderAgenda } from './components/agenda.js';
 import { renderPainelSelecionadas } from './components/painelSelecionadas.js';
 import { abrirModalSugestoes } from './components/modalSugestoes.js';
 import { abrirModalDetalheEvento } from './components/modalDetalheEvento.js';
+import { abrirModalOutroCurso } from './components/modalOutroCurso.js';
 import { abrirModalExportar } from './export/modalExportar.js';
 
 const CHAVE_PAINEL = 'hub-apps:grade-semestral:painel-aberto';
@@ -140,19 +141,41 @@ export async function montarGrade(raiz) {
       </div>`;
   }
 
+  function atualizarOpcoesFiltros(disciplinas) {
+    const semestres = opcoesDeSemestre(disciplinas);
+    const porTipo = contarPorTipo(disciplinas);
+
+    const semVal = estado.filtros.semestre;
+    el.semestre.innerHTML = `<option value="">Todos</option>${semestres
+      .map((s) => `<option value="${esc(s.valor)}">${esc(s.valor)} (${s.qtd})</option>`)
+      .join('')}`;
+    el.semestre.value = semestres.some((s) => s.valor === semVal) ? semVal : '';
+    estado.filtros.semestre = el.semestre.value;
+
+    const tipoVal = estado.filtros.tipo;
+    el.tipo.innerHTML = `<option value="">Todos</option>${TIPOS.filter((t) => porTipo[t.id] > 0)
+      .map((t) => `<option value="${t.id}">${esc(NOME_TIPO[t.id])} (${porTipo[t.id]})</option>`)
+      .join('')}`;
+    el.tipo.value = porTipo[tipoVal] > 0 ? tipoVal : '';
+    estado.filtros.tipo = el.tipo.value;
+  }
+
   function renderLista() {
+    const todasDisciplinas = store.obterTodasDisciplinas();
+    atualizarOpcoesFiltros(todasDisciplinas);
+
     const selecionadas = store.obterSelecionadas();
     const codigosSelecionados = new Set(selecionadas.map((t) => t.disciplina.codigo));
     const syncEfetivo = obterSyncEfetivo();
 
     renderBarraSync(codigosSelecionados);
 
-    const itens = aplicarFiltros(dados.disciplinas, estado.filtros, {
+    const itens = aplicarFiltros(todasDisciplinas, estado.filtros, {
       syncGraduacao: syncEfetivo,
       codigosSelecionados,
     });
     renderListaDisciplinas(el.lista, itens, { store, expandidas: estado.expandidas });
-    el.contador.textContent = `${pluralizar(itens.length, 'disciplina')} de ${dados.disciplinas.length}`;
+    el.contador.textContent = `${pluralizar(itens.length, 'disciplina')} de ${todasDisciplinas.length}`;
     el.limparFiltros.hidden = !haFiltrosAtivos(estado.filtros);
   }
 
@@ -228,8 +251,58 @@ export async function montarGrade(raiz) {
     }
   }
 
+  function abrirOutroCurso(codigoEdicao = null) {
+    if (fecharModal) fecharModal();
+    fecharModal = abrirModalOutroCurso({
+      store,
+      codigoEdicao,
+      aoSalvar(res) {
+        const { disciplina, turma, editada } = res;
+        const choques = detectarConflitos(store.obterSelecionadas()).filter(
+          (c) => c.a.id === turma.id || c.b.id === turma.id
+        );
+        if (choques.length) {
+          const outras = [
+            ...new Set(choques.map((c) => (c.a.id === turma.id ? c.b : c.a).disciplina.codigo)),
+          ];
+          toast(
+            `${disciplina.codigo} ${editada ? 'atualizada' : 'adicionada'}, mas choca com ${outras.join(', ')}`,
+            'warning',
+            4200
+          );
+        } else {
+          toast(
+            editada
+              ? `${disciplina.codigo} atualizada`
+              : `${disciplina.codigo} (outro curso) adicionada à grade`,
+            'success'
+          );
+        }
+      },
+      aoExcluir(removida) {
+        estado.expandidas.delete(removida.codigo);
+        toast(`${removida.codigo} excluída da sua lista`, 'info');
+      },
+    });
+  }
+
+  async function excluirDisciplinaExterna(codigo) {
+    const disc = store.obterDisciplina(codigo);
+    if (!disc?.externa) return;
+    const ok = await confirmar({
+      titulo: `Excluir ${disc.codigo}?`,
+      mensagem: `A disciplina "${disc.nome}" será removida permanentemente da sua lista e da grade.`,
+      textoConfirmar: 'Excluir disciplina',
+      perigo: true,
+    });
+    if (!ok) return;
+    store.excluirExterna(codigo);
+    estado.expandidas.delete(codigo);
+    toast(`${disc.codigo} excluída da sua lista`, 'info');
+  }
+
   function focarDisciplina(codigo) {
-    const disciplina = dados.disciplinasPorCodigo.get(codigo);
+    const disciplina = store.obterDisciplina(codigo);
     if (!disciplina) return;
 
     if (estado.lateralRecolhida) {
@@ -282,7 +355,7 @@ export async function montarGrade(raiz) {
 
   function lidarCliqueEvento(codigo, turmaId) {
     if (window.matchMedia('(max-width: 960px)').matches) {
-      const turma = dados.turmasPorId.get(turmaId);
+      const turma = store.obterTurma(turmaId);
       if (!turma) return;
       const conflitos = detectarConflitos(store.obterSelecionadas());
       const mapa = mapearConflitos(conflitos);
@@ -292,6 +365,7 @@ export async function montarGrade(raiz) {
         choques: mapa.get(turma.id),
         aoFocar: focarDisciplina,
         aoRemover: removerDisciplina,
+        aoEditar: turma.disciplina.externa ? abrirOutroCurso : null,
       });
     } else {
       focarDisciplina(codigo);
@@ -366,6 +440,17 @@ export async function montarGrade(raiz) {
         sincronizarControlesDeFiltro();
         renderLista();
         break;
+      case 'add-outro-curso':
+        abrirOutroCurso();
+        break;
+      case 'editar-externa':
+        e.stopPropagation();
+        abrirOutroCurso(codigo);
+        break;
+      case 'excluir-externa':
+        e.stopPropagation();
+        excluirDisciplinaExterna(codigo);
+        break;
       case 'sugerir':
         if (fecharModal) fecharModal();
         fecharModal = abrirModalSugestoes({
@@ -413,7 +498,11 @@ export async function montarGrade(raiz) {
   });
 
   const aoMudarStorage = (e) => {
-    if (e.key && e.key.startsWith('hub-apps:grade-semestral:v')) {
+    if (
+      e.key &&
+      (e.key.startsWith('hub-apps:grade-semestral:v') ||
+        e.key === 'ecomp-tools:grade:externas:v1')
+    ) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     } else if (e.key === 'ecomp-tools:graduacao:v1') {
       atualizarSyncGraduacao();
@@ -467,9 +556,14 @@ function templateBase(dados) {
       <aside class="grade-lateral glass" aria-label="Disciplinas disponíveis">
         <div class="grade-lateral__topo">
           <span class="grade-lateral__titulo">${icone('livro')} Disciplinas</span>
-          <button type="button" class="btn btn--sm btn--ghost" data-acao="toggle-lateral" title="Recolher barra lateral">
-            ${icone('painelEsq')} <span>Recolher</span>
-          </button>
+          <div class="grade-lateral__acoes">
+            <button type="button" class="btn btn--sm btn--outline-brand" data-acao="add-outro-curso" title="Cadastrar disciplina de outro curso na grade">
+              ${icone('mais')} <span>Outro curso</span>
+            </button>
+            <button type="button" class="btn btn--sm btn--ghost" data-acao="toggle-lateral" title="Recolher barra lateral">
+              ${icone('painelEsq')} <span>Recolher</span>
+            </button>
+          </div>
         </div>
 
         <div class="filtros">
@@ -526,9 +620,14 @@ function templateBase(dados) {
               <p class="grade-principal__resumo" id="resumo-grade"></p>
             </div>
           </div>
-          <div class="legenda">
-            ${TURNOS.map((t) => `<span class="legenda__item legenda__item--${t.id}">${t.nome}</span>`).join('')}
-            <span class="legenda__item legenda__item--conflito">Conflito</span>
+          <div class="grade-principal__dir">
+            <button type="button" class="btn btn--sm btn-outro-curso-agenda" data-acao="add-outro-curso" title="Cadastrar disciplina de outro curso na grade">
+              ${icone('mais')} <span>Outro curso</span>
+            </button>
+            <div class="legenda">
+              ${TURNOS.map((t) => `<span class="legenda__item legenda__item--${t.id}">${t.nome}</span>`).join('')}
+              <span class="legenda__item legenda__item--conflito">Conflito</span>
+            </div>
           </div>
         </div>
         <div id="alerta-conflitos"></div>

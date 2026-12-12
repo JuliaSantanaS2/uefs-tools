@@ -2,6 +2,7 @@ import { esc } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import {
   CORES_SEMESTRE,
+  COR_OUTRO_CURSO,
   calcularTotaisPorSemestre,
   corDoSemestre,
   corDoSemestreObj,
@@ -26,15 +27,17 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
     else porSemestre[c.semestreAlocado].push(c);
   }
 
-  // Em cada coluna: disciplinas do próprio semestre primeiro; de outros semestres na parte de baixo
+  // Em cada coluna: disciplinas do próprio semestre primeiro; de outros semestres (e de outro curso) na parte de baixo
   for (const sem of semestres) {
     porSemestre[sem.id].sort((a, b) => {
-      const aProprio = sem.numeroPadrao != null && a.semestre_padrao === sem.numeroPadrao ? 0 : 1;
-      const bProprio = sem.numeroPadrao != null && b.semestre_padrao === sem.numeroPadrao ? 0 : 1;
+      const aProprio = !a.externa && sem.numeroPadrao != null && a.semestre_padrao === sem.numeroPadrao ? 0 : 1;
+      const bProprio = !b.externa && sem.numeroPadrao != null && b.semestre_padrao === sem.numeroPadrao ? 0 : 1;
       if (aProprio !== bProprio) return aProprio - bProprio;
 
-      if (aProprio === 1 && a.semestre_padrao !== b.semestre_padrao) {
-        return a.semestre_padrao - b.semestre_padrao;
+      const aSem = a.semestre_padrao ?? 999;
+      const bSem = b.semestre_padrao ?? 999;
+      if (aProprio === 1 && aSem !== bSem) {
+        return aSem - bSem;
       }
 
       const aEdit = a.editavel ? 1 : 0;
@@ -46,12 +49,16 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
   }
 
   pendentes.sort((a, b) => {
-    if (a.semestre_padrao !== b.semestre_padrao) return a.semestre_padrao - b.semestre_padrao;
+    const aSem = a.semestre_padrao ?? 999;
+    const bSem = b.semestre_padrao ?? 999;
+    if (aSem !== bSem) return aSem - bSem;
     const aEdit = a.editavel ? 1 : 0;
     const bEdit = b.editavel ? 1 : 0;
     if (aEdit !== bEdit) return aEdit - bEdit;
     return (ordemOriginal.get(a.id) ?? 0) - (ordemOriginal.get(b.id) ?? 0);
   });
+
+  const temExtras = componentes.some((c) => c.externa);
 
   const colunasHtml = [];
   for (const sem of semestres) {
@@ -124,6 +131,11 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
                   `<span class="colunas-legenda__item"><i style="background:${info.cor}"></i>${num}º sem.</span>`
               )
               .join('')}
+            ${
+              temExtras
+                ? `<span class="colunas-legenda__item"><i style="background:${COR_OUTRO_CURSO.cor}"></i>Outro curso</span>`
+                : ''
+            }
           </div>
         </div>
         <div class="colunas-legenda__grupo">
@@ -148,28 +160,45 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
 }
 
 function htmlCardColuna(c, { interativo }) {
-  const corPadrao = corDoSemestre(c.semestre_padrao);
+  const ehExterna = Boolean(c.externa);
+  const corPadrao = ehExterna ? COR_OUTRO_CURSO : corDoSemestre(c.semestre_padrao);
   const tag = interativo ? 'article' : 'div';
   const dragAttr = interativo ? 'draggable="true" tabindex="0" role="button"' : '';
-  const slotNaoEscolhido = c.editavel && !c.personalizada;
+  const slotNaoEscolhido = !ehExterna && c.editavel && !c.personalizada;
 
   const dica = [
     `${c.codigoExibicao} — ${c.nomeExibicao} (${c.cargaExibicao}h).`,
+    ehExterna ? `Outro curso${c.cursoOrigem ? `: ${c.cursoOrigem}` : ''}.` : '',
     c.motivoBloqueio ? `Bloqueada: ${c.motivoBloqueio}` : '',
     'Clique para editar ou arraste para outro semestre.',
   ]
     .filter(Boolean)
     .join('\n');
 
+  const rotuloSemBadge = ehExterna ? 'EXT' : c.semestre_padrao;
+  const tituloSemBadge = ehExterna
+    ? c.cursoOrigem
+      ? `Outro curso: ${c.cursoOrigem}`
+      : 'Disciplina de outro curso'
+    : `${corPadrao.nome} no fluxograma`;
+
+  const hintTexto = ehExterna
+    ? c.cursoOrigem || 'Outro curso'
+    : c.editavel && interativo
+      ? c.personalizada
+        ? 'Editável'
+        : 'Clique para escolher'
+      : '';
+
   return `
-    <${tag} class="col-card is-${c.situacaoVisual} ${slotNaoEscolhido ? 'is-editavel-vazio' : ''}"
+    <${tag} class="col-card is-${c.situacaoVisual} ${slotNaoEscolhido ? 'is-editavel-vazio' : ''} ${ehExterna ? 'col-card--externa' : ''}"
             data-comp-id="${esc(c.id)}" ${dragAttr}
             title="${esc(dica)}">
-      <span class="col-card__sem-badge" style="background:${corPadrao.cor};color:${corPadrao.texto}" title="${corPadrao.nome} no fluxograma">${c.semestre_padrao}</span>
+      <span class="col-card__sem-badge ${ehExterna ? 'col-card__sem-badge--ext' : ''}" style="background:${corPadrao.cor};color:${corPadrao.texto}" title="${esc(tituloSemBadge)}">${esc(rotuloSemBadge)}</span>
       <span class="col-card__ch">${c.cargaExibicao}h</span>
       <strong class="col-card__codigo">${esc(c.codigoExibicao)}</strong>
       <span class="col-card__nome">${esc(c.nomeCurtoExibicao)}</span>
-      ${c.editavel && interativo ? `<span class="col-card__edit-hint">${c.personalizada ? 'Editável' : 'Clique para escolher'}</span>` : ''}
+      ${hintTexto ? `<span class="col-card__edit-hint">${esc(hintTexto)}</span>` : ''}
     </${tag}>`;
 }
 

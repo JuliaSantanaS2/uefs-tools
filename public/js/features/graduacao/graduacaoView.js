@@ -10,6 +10,7 @@ import { ARVORE_W, renderArvoreView } from './components/arvoreView.js';
 import { renderColunasView } from './components/colunasView.js';
 import { abrirModalDisciplina } from './components/modalDisciplina.js';
 import { abrirModalNovoSemestre } from './components/modalNovoSemestre.js';
+import { abrirModalOutroCursoGrad } from './components/modalOutroCursoGrad.js';
 import { abrirModalExportarGraduacao } from './export/pdfExporter.js';
 
 const CHAVE_ABA = 'ecomp-tools:graduacao:aba';
@@ -92,7 +93,14 @@ export async function montarGraduacao(raiz) {
       </span>
       <span class="grad-stat grad-stat--muted">
         ${p.concluidas}/${p.totalComponentes} componentes
-      </span>`;
+      </span>
+      ${
+        p.extrasTotal > 0
+          ? `<span class="grad-stat grad-stat--extra" title="${p.extrasConcluidas} concluída(s) · ${p.extrasCursando} cursando">
+              + <strong>${p.extrasTotal}</strong> outro curso (${p.chExtrasTotal}h)
+            </span>`
+          : ''
+      }`;
   }
 
   function renderCorpo() {
@@ -180,7 +188,7 @@ export async function montarGraduacao(raiz) {
   async function restaurarTudo() {
     const ok = await confirmar({
       titulo: 'Restaurar fluxograma padrão?',
-      mensagem: 'Todas as movimentações de semestres, status e optativas escolhidas voltarão ao padrão da Resolução 073/2023.',
+      mensagem: 'Todas as movimentações de semestres, status, optativas escolhidas e disciplinas de outro curso serão removidas, voltando ao padrão da Resolução 073/2023.',
       textoConfirmar: 'Restaurar padrão',
       perigo: true,
     });
@@ -216,6 +224,10 @@ export async function montarGraduacao(raiz) {
       case 'add-semestre':
         if (fecharModal) fecharModal();
         fecharModal = abrirModalNovoSemestre({ store });
+        break;
+      case 'add-outro-curso-grad':
+        if (fecharModal) fecharModal();
+        fecharModal = abrirModalOutroCursoGrad({ store });
         break;
       case 'restaurar':
         restaurarTudo();
@@ -272,6 +284,9 @@ function templateBase(curriculo) {
           <button type="button" class="btn btn--sm" data-acao="zoom-ajustar" id="grad-zoom-label" title="Ajustar à tela">100%</button>
           <button type="button" class="btn btn--sm btn--icon" data-acao="zoom-mais" title="Aumentar zoom">+</button>
         </div>
+        <button type="button" class="btn btn--sm btn--outline-brand" data-acao="add-outro-curso-grad" title="Adicionar disciplina cursada em outro curso">
+          ${icone('mais')} <span>Outro curso</span>
+        </button>
         <div class="grad-col-acoes" id="grad-controles-colunas" hidden>
           <button type="button" class="btn btn--sm" data-acao="add-semestre">${icone('mais')} Semestre</button>
         </div>

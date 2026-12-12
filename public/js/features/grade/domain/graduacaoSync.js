@@ -45,12 +45,13 @@ export function analisarProgressoGraduacao(curriculo, planoSalvo) {
   }
 
   const componentes = curriculo.componentes;
+  const extras = Array.isArray(planoSalvo.extras) ? planoSalvo.extras : [];
   const statusMap = planoSalvo.status ?? {};
   const personalizacoes = planoSalvo.personalizacoes ?? {};
 
   let totalConcluidas = 0;
   let totalCursando = 0;
-  for (const c of componentes) {
+  for (const c of [...componentes, ...extras]) {
     const st = statusMap[c.id];
     if (st === 'concluida') totalConcluidas++;
     else if (st === 'cursando') totalCursando++;
@@ -68,11 +69,15 @@ export function analisarProgressoGraduacao(curriculo, planoSalvo) {
 
   const grafo = construirGrafo(componentes);
 
-  // Mapeia códigos personalizados escolhidos nos slots editáveis (optativas/UCE)
+  // Mapeia códigos personalizados escolhidos nos slots editáveis (optativas/UCE) e disciplinas extras de outro curso
   const slotPorCodigoPersonalizado = new Map();
   for (const [slotId, pers] of Object.entries(personalizacoes)) {
     const cod = String(pers?.codigo ?? '').trim().toUpperCase();
     if (cod) slotPorCodigoPersonalizado.set(cod, slotId);
+  }
+  for (const ext of extras) {
+    const cod = String(ext?.codigo ?? '').trim().toUpperCase();
+    if (cod && !slotPorCodigoPersonalizado.has(cod)) slotPorCodigoPersonalizado.set(cod, ext.id);
   }
 
   // Verifica quais grupos de optativas/UCE já têm TODAS as vagas concluídas ou em curso
