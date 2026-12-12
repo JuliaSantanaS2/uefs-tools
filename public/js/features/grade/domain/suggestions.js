@@ -7,6 +7,16 @@ const TIPOS_OPTATIVAS = new Set([
   'optativa_complementar',
 ]);
 
+export const DIAS_DISPONIBILIDADE = DIAS.filter((d) => d.sigla !== 'DOM');
+export const PASSO_DISPONIBILIDADE = 30;
+export const DURACAO_MINIMA_JANELA = 60;
+
+export const PERIODOS_DISPONIBILIDADE = [
+  { id: 'manha', nome: 'Manhã', inicioMin: 7 * 60 + 30, fimMin: 12 * 60 + 30 },
+  { id: 'tarde', nome: 'Tarde', inicioMin: 13 * 60 + 30, fimMin: 18 * 60 + 30 },
+  { id: 'noite', nome: 'Noite', inicioMin: 18 * 60 + 30, fimMin: 23 * 60 },
+];
+
 /**
  * Grupos de filtro exibidos dentro do modal de sugestões.
  * Cada item define um predicado sobre a disciplina.
@@ -45,17 +55,35 @@ export const FILTROS_SUGESTAO = [
   },
 ];
 
+export function criarDisponibilidadePadrao() {
+  return Object.fromEntries(
+    DIAS_DISPONIBILIDADE.map((d) => [d.sigla, { ativo: true, faixas: null }])
+  );
+}
+
 export function criarFiltrosSugestaoPadrao() {
   return {
     tipo: 'todos',
     cargaHoraria: '',
-    dia: '',
-    turno: '',
+    disponibilidade: criarDisponibilidadePadrao(),
   };
 }
 
+export function haDisponibilidadePersonalizada(disponibilidade) {
+  if (!disponibilidade) return false;
+  return DIAS_DISPONIBILIDADE.some((d) => {
+    const pref = disponibilidade[d.sigla];
+    return pref && (!pref.ativo || pref.faixas !== null);
+  });
+}
+
 export function haFiltrosSugestaoAtivos(f) {
-  return Boolean((f.tipo && f.tipo !== 'todos') || f.cargaHoraria || f.dia || f.turno);
+  if (!f) return false;
+  return Boolean(
+    (f.tipo && f.tipo !== 'todos') ||
+      f.cargaHoraria ||
+      haDisponibilidadePersonalizada(f.disponibilidade)
+  );
 }
 
 /**
@@ -73,13 +101,192 @@ export function opcoesCargaHorariaSugestao(sugestoes) {
 }
 
 /**
- * Filtra sugestões por carga horária, dia da semana e período (manhã, tarde, noite).
- * Quando dia e período são combinados (ex.: Terça + Tarde), exige que a turma tenha
- * aula nesse mesmo dia E período (não apenas em dias/períodos separados).
+ * Gera opções de horário em passos de 30 min dentro de [inicioMin, fimMin].
  */
-export function filtrarSugestoesPorHorarioECh(sugestoes, { cargaHoraria = '', dia = '', turno = '' } = {}) {
+export function gerarPassosHorario(inicioMin, fimMin, passo = PASSO_DISPONIBILIDADE) {
+  const lista = [];
+  for (let m = inicioMin; m <= fimMin; m += passo) {
+    lista.push(m);
+  }
+  if (lista.length && lista[lista.length - 1] !== fimMin && fimMin > inicioMin) {
+    lista.push(fimMin);
+  }
+  return lista;
+}
+
+/**
+ * Interseca as janelas reais livres de um dia com as faixas desejadas pelo estudante,
+ * preservando os limites (baseInicioMin/baseFimMin) da janela real que contém cada trecho.
+ */
+export function intersecarIntervalos(reais, faixas) {
+  if (!faixas) {
+    return reais
+      .filter((r) => r.minutos >= DURACAO_MINIMA_JANELA)
+      .map((r) => ({
+        ...r,
+        baseInicioMin: r.inicioMin,
+        baseFimMin: r.fimMin,
+      }));
+  }
+
+  const ordenadas = [...faixas]
+    .filter((f) => f.fimMin > f.inicioMin)
+    .sort((a, b) => a.inicioMin - b.inicioMin);
+
+  const resultado = [];
+  for (const r of reais) {
+    if (r.minutos < DURACAO_MINIMA_JANELA) continue;
+    for (const f of ordenadas) {
+      const inicioMin = Math.max(r.inicioMin, f.inicioMin);
+      const fimMin = Math.min(r.fimMin, f.fimMin);
+      if (fimMin - inicioMin >= DURACAO_MINIMA_JANELA) {
+        resultado.push({
+          ...criarJanela(inicioMin, fimMin),
+          baseInicioMin: r.inicioMin,
+          baseFimMin: r.fimMin,
+        });
+      }
+    }
+  }
+  return resultado;
+}
+
+/**
+ * Calcula a disponibilidade efetiva (Seg–Sáb) combinando a grade atual com as
+ * restrições manuais escolhidas pelo usuário no painel de horários livres.
+ */
+export function calcularDisponibilidadeEfetiva(selecionadas, disponibilidade) {
+  const base = calcularHorariosLivres(selecionadas);
+  const porDia = new Map(base.map((d) => [d.dia, d]));
+
+  return DIAS_DISPONIBILIDADE.map(({ sigla, nome, curto }) => {
+    const info = porDia.get(sigla);
+    const reais = (info?.janelas ?? []).filter((j) => j.minutos >= DURACAO_MINIMA_JANELA);
+    const pref = disponibilidade?.[sigla] ?? { ativo: true, faixas: null };
+    const efetivas = pref.ativo ? intersecarIntervalos(reais, pref.faixas) : [];
+
+    return {
+      dia: sigla,
+      nome,
+      curto,
+      ativo: pref.ativo,
+      personalizado: !pref.ativo || pref.faixas !== null,
+      reais,
+      efetivas,
+    };
+  });
+}
+
+/**
+ * Retorna quais períodos (manhã, tarde, noite) possuem ao menos 1h efetivamente livre
+ * entre os dias ativos.
+ */
+export function detectarPeriodosAtivos(disponibilidadeEfetiva) {
+  const ativos = new Set();
+  for (const dia of disponibilidadeEfetiva) {
+    if (!dia.ativo) continue;
+    for (const p of PERIODOS_DISPONIBILIDADE) {
+      const cobre = dia.efetivas.some(
+        (j) => Math.min(j.fimMin, p.fimMin) - Math.max(j.inicioMin, p.inicioMin) >= DURACAO_MINIMA_JANELA
+      );
+      if (cobre) ativos.add(p.id);
+    }
+  }
+  return ativos;
+}
+
+/**
+ * Constrói as faixas correspondentes a um conjunto de períodos selecionados (manhã/tarde/noite),
+ * unindo períodos adjacentes para evitar divisões desnecessárias.
+ */
+export function faixasParaPeriodos(idsPeriodos) {
+  const set = new Set(idsPeriodos);
+  const manha = set.has('manha');
+  const tarde = set.has('tarde');
+  const noite = set.has('noite');
+
+  if ((manha && tarde && noite) || (!manha && !tarde && !noite)) return null;
+  if (manha && tarde) return [{ inicioMin: 7 * 60 + 30, fimMin: 18 * 60 + 30 }];
+  if (tarde && noite) return [{ inicioMin: 13 * 60 + 30, fimMin: 23 * 60 }];
+  if (manha && noite) {
+    return [
+      { inicioMin: 7 * 60 + 30, fimMin: 12 * 60 + 30 },
+      { inicioMin: 18 * 60 + 30, fimMin: 23 * 60 },
+    ];
+  }
+  const unico = PERIODOS_DISPONIBILIDADE.find((p) => set.has(p.id));
+  return unico ? [{ inicioMin: unico.inicioMin, fimMin: unico.fimMin }] : null;
+}
+
+/**
+ * Verifica se TODOS os encontros de uma turma cabem dentro da disponibilidade efetiva.
+ */
+export function turmaCabeNaDisponibilidade(turma, disponibilidadeEfetiva) {
+  if (!turma.horarios?.length) return false;
+  const porDia = new Map(disponibilidadeEfetiva.map((d) => [d.dia, d]));
+
+  return turma.horarios.every((h) => {
+    const dia = porDia.get(h.dia);
+    if (!dia || !dia.ativo) return false;
+    return dia.efetivas.some((j) => h.inicioMin >= j.inicioMin && h.fimMin <= j.fimMin);
+  });
+}
+
+/**
+ * Gera resumo curto da disponibilidade para exibir no cabeçalho recolhido.
+ */
+export function resumirDisponibilidade(disponibilidadeEfetiva, disponibilidade) {
+  if (!haDisponibilidadePersonalizada(disponibilidade)) {
+    return 'Seg–Sáb · todos os horários livres';
+  }
+
+  const diasAtivos = disponibilidadeEfetiva.filter((d) => d.ativo && d.efetivas.length > 0);
+  if (!diasAtivos.length) return 'Nenhum horário ativo';
+
+  let textoDias;
+  if (diasAtivos.length === DIAS_DISPONIBILIDADE.length) {
+    textoDias = 'Seg–Sáb';
+  } else if (
+    diasAtivos.length === 5 &&
+    diasAtivos.every((d) => d.dia !== 'SAB')
+  ) {
+    textoDias = 'Seg–Sex';
+  } else {
+    textoDias = diasAtivos.map((d) => d.curto).join(', ');
+  }
+
+  const temFaixaManual = diasAtivos.some((d) => disponibilidade?.[d.dia]?.faixas !== null);
+  if (!temFaixaManual) return `${textoDias} · livre`;
+
+  const faixasComuns = diasAtivos.every((d) => {
+    const f0 = disponibilidade?.[diasAtivos[0].dia]?.faixas;
+    const fd = disponibilidade?.[d.dia]?.faixas;
+    if (!f0 || !fd || f0.length !== fd.length) return false;
+    return f0.every((x, i) => x.inicioMin === fd[i].inicioMin && x.fimMin === fd[i].fimMin);
+  });
+
+  if (faixasComuns) {
+    const f0 = disponibilidade[diasAtivos[0].dia].faixas;
+    const textoHoras = f0.map((f) => `${paraHHMM(f.inicioMin)}–${paraHHMM(f.fimMin)}`).join(', ');
+    return `${textoDias} · ${textoHoras}`;
+  }
+
+  return `${textoDias} · horários personalizados`;
+}
+
+/**
+ * Filtra sugestões por carga horária e pela disponibilidade interativa (dias + intervalos).
+ * Quando a disponibilidade foi personalizada, exige que TODOS os encontros da turma
+ * caibam dentro dos dias e intervalos permitidos.
+ */
+export function filtrarSugestoesPorDisponibilidadeECh(
+  sugestoes,
+  { cargaHoraria = '', disponibilidade = null } = {},
+  disponibilidadeEfetiva = null
+) {
   const chAlvo = cargaHoraria ? Number(cargaHoraria) : null;
-  if (!chAlvo && !dia && !turno) return sugestoes;
+  const filtrarDisp = Boolean(disponibilidadeEfetiva && haDisponibilidadePersonalizada(disponibilidade));
+  if (!chAlvo && !filtrarDisp) return sugestoes;
 
   const resultado = [];
   for (const item of sugestoes) {
@@ -88,11 +295,8 @@ export function filtrarSugestoesPorHorarioECh(sugestoes, { cargaHoraria = '', di
         const ch = t.cargaHoraria ?? item.disciplina.cargaHoraria;
         if (ch !== chAlvo) return false;
       }
-      if (dia || turno) {
-        const bateHorario = t.horarios.some(
-          (h) => (!dia || h.dia === dia) && (!turno || h.turno === turno)
-        );
-        if (!bateHorario) return false;
+      if (filtrarDisp && !turmaCabeNaDisponibilidade(t, disponibilidadeEfetiva)) {
+        return false;
       }
       return true;
     });
@@ -111,9 +315,9 @@ export function filtrarSugestoesPorTipo(sugestoes, filtroId = 'todos') {
   return sugestoes.filter((item) => regra.testar(item.disciplina));
 }
 
-export function aplicarFiltrosSugestao(sugestoes, filtros) {
-  const porHorario = filtrarSugestoesPorHorarioECh(sugestoes, filtros);
-  return filtrarSugestoesPorTipo(porHorario, filtros?.tipo ?? 'todos');
+export function aplicarFiltrosSugestao(sugestoes, filtros, disponibilidadeEfetiva = null) {
+  const porDisp = filtrarSugestoesPorDisponibilidadeECh(sugestoes, filtros, disponibilidadeEfetiva);
+  return filtrarSugestoesPorTipo(porDisp, filtros?.tipo ?? 'todos');
 }
 
 export function contarSugestoesPorFiltro(sugestoes) {
@@ -124,7 +328,7 @@ export function contarSugestoesPorFiltro(sugestoes) {
 
 /**
  * Janelas livres de cada dia dentro da agenda (07:30–23:00), considerando a grade atual.
- * Retorna [{ dia, nome, janelas: [{ inicio, fim, minutos }] }]
+ * Retorna [{ dia, nome, janelas: [{ inicio, fim, inicioMin, fimMin, minutos }] }]
  */
 export function calcularHorariosLivres(selecionadas) {
   return DIAS.map(({ sigla, nome }) => {
@@ -147,8 +351,14 @@ export function calcularHorariosLivres(selecionadas) {
   });
 }
 
-function criarJanela(inicio, fim) {
-  return { inicio: paraHHMM(inicio), fim: paraHHMM(fim), minutos: fim - inicio };
+function criarJanela(inicioMin, fimMin) {
+  return {
+    inicio: paraHHMM(inicioMin),
+    fim: paraHHMM(fimMin),
+    inicioMin,
+    fimMin,
+    minutos: fimMin - inicioMin,
+  };
 }
 
 /**
