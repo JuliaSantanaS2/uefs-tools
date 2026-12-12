@@ -30,7 +30,6 @@ export function montarHub(raiz) {
     <section class="hub-secao container" aria-labelledby="titulo-biblioteca">
       <div class="hub-secao__cabecalho">
         <h2 id="titulo-biblioteca" class="hub-secao__titulo">Aplicações</h2>
-        <span class="hub-secao__contador">${APLICACOES.length} aplicações</span>
       </div>
       <div class="hub-grid">
         ${APLICACOES.map((app) => cardAplicacao(app, contadores[app.id])).join('')}
@@ -48,9 +47,7 @@ export function montarHub(raiz) {
 
 function cardAplicacao(app, infoProgresso) {
   const ativo = app.status === 'ativo';
-  const statusBadge = ativo
-    ? `<span class="badge badge--success">${icone('check')} Disponível</span>`
-    : `<span class="badge badge--gold">${icone('cadeado')} Em breve</span>`;
+  const statusBadge = ativo ? '' : `<div class="app-card__status"><span class="badge badge--gold">${icone('cadeado')} Em breve</span></div>`;
 
   const progresso =
     ativo && infoProgresso && infoProgresso.qtd > 0
@@ -69,7 +66,7 @@ function cardAplicacao(app, infoProgresso) {
        aria-label="${esc(app.titulo)}${ativo ? '' : ' (em breve)'}">
       <div class="app-card__capa">
         ${capaHtml}
-        <div class="app-card__status">${statusBadge}</div>
+        ${statusBadge}
       </div>
       <div class="app-card__corpo">
         <div class="app-card__tags">${app.tags.map((t) => `<span class="badge">${esc(t)}</span>`).join('')}</div>

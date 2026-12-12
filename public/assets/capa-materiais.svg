@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Prévia do Banco de Materiais">
+  <rect width="640" height="400" fill="#EBF3FC"/>
+
+  <g transform="translate(46, 34)">
+    <rect x="0" y="6" width="548" height="332" rx="14" fill="#0F172A" opacity="0.06"/>
+    <rect width="548" height="332" rx="14" fill="#FFFFFF" stroke="#D5E3F3" stroke-width="1.5"/>
+
+    <!-- Topo -->
+    <path d="M 0 14 Q 0 0 14 0 H 534 Q 548 0 548 14 V 48 H 0 Z" fill="#F8FAFC"/>
+    <line x1="0" y1="48" x2="548" y2="48" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="20" y="16" width="16" height="16" rx="4" fill="#004A8F"/>
+    <text x="44" y="29" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Banco de Materiais</text>
+    <rect x="442" y="13" width="88" height="22" rx="11" fill="#E8F1FB"/>
+    <text x="486" y="27.5" text-anchor="middle" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">Google Drive</text>
+
+    <!-- Barra de busca e filtros -->
+    <g transform="translate(22, 64)">
+      <rect x="0" y="0" width="320" height="30" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="14" y="19" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="10.5">Buscar por prova, lista, professor…</text>
+      <rect x="330" y="0" width="82" height="30" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="371" y="19" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600">1º–6º sem.</text>
+      <rect x="422" y="0" width="82" height="30" rx="8" fill="#004A8F"/>
+      <text x="463" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600">Provas</text>
+
+      <!-- Chips -->
+      <g transform="translate(0, 42)">
+        <rect x="0" y="0" width="60" height="22" rx="11" fill="#004A8F"/>
+        <text x="30" y="14.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600">Todos</text>
+        <rect x="68" y="0" width="66" height="22" rx="11" fill="#E8F1FB" stroke="#BFD8F5"/>
+        <text x="101" y="14.5" text-anchor="middle" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600">Provas</text>
+        <rect x="142" y="0" width="66" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <text x="175" y="14.5" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600">Listas</text>
+        <rect x="216" y="0" width="84" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <text x="258" y="14.5" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600">Problemas MI</text>
+        <rect x="308" y="0" width="76" height="22" rx="11" fill="#DCFCE7" stroke="#86EFAC"/>
+        <text x="346" y="14.5" text-anchor="middle" fill="#15803D" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600">Gabaritos</text>
+      </g>
+
+      <!-- Grid de cards de arquivos -->
+      <g transform="translate(0, 78)">
+        <!-- Card 1 -->
+        <rect x="0" y="0" width="246" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="12" y="12" width="32" height="18" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+        <text x="28" y="24.5" text-anchor="middle" fill="#B91C1C" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="800">PDF</text>
+        <rect x="50" y="12" width="44" height="18" rx="9" fill="#E8F1FB"/>
+        <text x="72" y="24.5" text-anchor="middle" fill="#004A8F" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600">Prova</text>
+        <text x="12" y="47" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">2 Prova 2024.1 - Claudia.pdf</text>
+        <text x="12" y="63" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="9">1º sem. · Algoritmos e Programação I</text>
+
+        <!-- Card 2 -->
+        <g transform="translate(258, 0)">
+          <rect x="0" y="0" width="246" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <rect x="12" y="12" width="32" height="18" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="28" y="24.5" text-anchor="middle" fill="#B91C1C" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="800">PDF</text>
+          <rect x="50" y="12" width="58" height="18" rx="9" fill="#DCFCE7"/>
+          <text x="79" y="24.5" text-anchor="middle" fill="#15803D" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600">Gabarito</text>
+          <text x="12" y="47" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">Gabarito da Lista 1.pdf</text>
+          <text x="12" y="63" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="9">4º sem. · Sistemas Operacionais</text>
+        </g>
+
+        <!-- Card 3 -->
+        <g transform="translate(0, 88)">
+          <rect x="0" y="0" width="246" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <rect x="12" y="12" width="32" height="18" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="28" y="24.5" text-anchor="middle" fill="#B91C1C" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="800">PDF</text>
+          <rect x="50" y="12" width="76" height="18" rx="9" fill="#EDE9FE"/>
+          <text x="88" y="24.5" text-anchor="middle" fill="#6D28D9" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600">Problema MI</text>
+          <text x="12" y="47" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">Problema 1 2025.1.pdf</text>
+          <text x="12" y="63" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="9">4º sem. · MI - Sistemas Digitais</text>
+        </g>
+
+        <!-- Card 4 -->
+        <g transform="translate(258, 88)">
+          <rect x="0" y="0" width="246" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <rect x="12" y="12" width="52" height="18" rx="4" fill="#F0FDF4" stroke="#BBF7D0"/>
+          <text x="38" y="24.5" text-anchor="middle" fill="#15803D" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="800">Planilha</text>
+          <rect x="70" y="12" width="42" height="18" rx="9" fill="#F1F5F9"/>
+          <text x="91" y="24.5" text-anchor="middle" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="600">Geral</text>
+          <text x="12" y="47" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">Email - Professores</text>
+          <text x="12" y="63" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="9">Contatos · 90° MATERIAIS</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

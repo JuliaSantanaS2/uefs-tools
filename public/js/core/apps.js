@@ -28,4 +28,16 @@ export const APLICACOES = [
     tags: ['Fluxograma', 'Pré-requisitos', 'UEFS'],
     destaque: 'var(--brand)',
   },
+  {
+    id: 'materiais',
+    titulo: 'Banco de Materiais',
+    descricao:
+      'Explore provas antigas, listas de exercícios, problemas de MI, gabaritos e livros do curso integrados em tempo real ao Google Drive — com busca, filtros e visualização direta.',
+    rota: '/materiais',
+    status: 'ativo',
+    capa: 'assets/capa-materiais.svg',
+    capaEscura: 'assets/capa-materiais-escuro.svg',
+    tags: ['Provas', 'Listas', 'Google Drive'],
+    destaque: 'var(--brand)',
+  },
 ];

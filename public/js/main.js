@@ -3,6 +3,7 @@ import { iniciarTema } from './shared/theme.js';
 import { montarHub } from './features/hub/hubView.js';
 import { montarGrade } from './features/grade/gradeView.js';
 import { montarGraduacao } from './features/graduacao/graduacaoView.js';
+import { montarMateriais } from './features/materiais/materiaisView.js';
 import { montarNaoEncontrada } from './features/hub/naoEncontradaView.js';
 
 iniciarTema();
@@ -37,6 +38,20 @@ iniciarRouter({
       descricao:
         'Árvore de dependências e planejamento por semestres da Engenharia de Computação da UEFS (Resolução 073/2023).',
       montar: montarGraduacao,
+    },
+    {
+      caminho: '/materiais',
+      titulo: 'Banco de Materiais — Ecomp Tools',
+      descricao:
+        'Provas antigas, listas de exercícios, problemas de MI e materiais de Engenharia de Computação da UEFS integrados ao Google Drive.',
+      montar: montarMateriais,
+    },
+    {
+      caminho: '/app-3',
+      titulo: 'Banco de Materiais — Ecomp Tools',
+      descricao:
+        'Provas antigas, listas de exercícios, problemas de MI e materiais de Engenharia de Computação da UEFS integrados ao Google Drive.',
+      montar: montarMateriais,
     },
   ],
   rotaNaoEncontrada: {
