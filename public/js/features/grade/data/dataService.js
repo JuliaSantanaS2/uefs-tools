@@ -1,6 +1,6 @@
 import { normalizarDados } from './normalizer.js';
 
-const URL_DADOS = 'data/disciplinas_uefs_2026_2.json';
+const URL_DADOS = 'data/horarios/disciplinas_uefs_2027_1.json';
 const URL_CARGAS = 'data/cargas_horarias.json';
 const URL_CURRICULO = 'data/curriculo_ecomp_073_2023.json';
 

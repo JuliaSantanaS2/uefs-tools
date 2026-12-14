@@ -1,0 +1,3021 @@
+{
+  "curso": "Engenharia de Computação",
+  "instituicao": "UEFS",
+  "periodo": "2027.1",
+  "data_inicio": null,
+  "data_fim": null,
+  "curriculo": "Resolução CONSEPE 073/2023 (ingressantes a partir de 2024.1)",
+  "fontes": [
+    "SAGRES — Vagas Oferecidas/Preenchidas 2027.1 (Período 20271), emissão 14/12/2026 13:26",
+    "Fluxograma Curricular — Engenharia de Computação UEFS (Resolução CONSEPE 073/2023)"
+  ],
+  "disciplinas": [
+    {
+      "codigo": "BIO606",
+      "nome": "Educação Ambiental",
+      "tipo": "optativa_complementar",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Viviane Souza Martins"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa complementar"
+    },
+    {
+      "codigo": "CHF205",
+      "nome": "Sociologia das Organizações",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "André Almeida Uzêda"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF215",
+      "nome": "Introdução à Sociologia - E",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "João Diogenes Ferreira Dos Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF223",
+      "nome": "Sociologia Geral das Organizações",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF326",
+      "nome": "Estudos Sociológicos Aplicados à Administração",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Tainá Reis De Souza"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": "PAT19 / UEFS"
+            },
+            {
+              "dia": "QUI",
+              "inicio": "21:00",
+              "fim": "23:00",
+              "local": "PAT19 / UEFS"
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF400",
+      "nome": "Ciência Política",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T02",
+          "professores": [
+            "Clodoaldo Almeida Da Paixão"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF505",
+      "nome": "Introdução à Filosofia",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Luciane Luisa Lindenmeyer"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF509",
+      "nome": "Filosofia da Ciência",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T02",
+          "professores": [
+            "Alexandre Ziani De Borba"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF510",
+      "nome": "História e Filosofia da Ciência",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Julio Celso Ribeiro De Vasconcelos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CHF987",
+      "nome": "Psicologia das Relações Humanas-E",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "T02",
+          "professores": [
+            "José Bonifácio Do Amparo Sobrinho"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CIS107",
+      "nome": "Fundamentos Direito Publico e Privado",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T02",
+          "professores": [
+            "Odejane Lima Franco"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "16:30",
+              "fim": "18:30",
+              "local": null
+            },
+            {
+              "dia": "QUA",
+              "inicio": "16:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CIS246",
+      "nome": "Economia e Finanças",
+      "tipo": "optativa_complementar",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Gesner Brehmer De Araujo Silva"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa complementar"
+    },
+    {
+      "codigo": "CIS301",
+      "nome": "Introdução à Administração",
+      "tipo": "optativa_complementar",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Andressa De Sousa Santos Ferreira"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": null
+            },
+            {
+              "dia": "TER",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa complementar"
+    },
+    {
+      "codigo": "CIS387",
+      "nome": "Estado, Governo e Sociedade",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Maria Elisa Huber Pessina"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": null
+            },
+            {
+              "dia": "SAB",
+              "inicio": "10:00",
+              "fim": "12:00",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CIS392",
+      "nome": "Direito Trabalhista e Previdenciário",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Fernando Gabriel Lopes Cavalcante"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "19:00",
+              "fim": "21:00",
+              "local": "PAT17 / UEFS"
+            },
+            {
+              "dia": "SAB",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": "PAT17 / UEFS"
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "CIS457",
+      "nome": "Princípios de Administração",
+      "tipo": "optativa_complementar",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Adrielly Ferreira Morais"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "16:30",
+              "fim": "18:30",
+              "local": null
+            },
+            {
+              "dia": "TER",
+              "inicio": "16:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa complementar"
+    },
+    {
+      "codigo": "EDU113",
+      "nome": "Educação Especial e Políticas Educacionais Inclusivas",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP05",
+          "professores": [
+            "Aline Pereira Da Silva Matos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "EDU311",
+      "nome": "Relações Étnico-Raciais na Escola",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP03",
+          "professores": [
+            "Eduardo Oliveira Miranda"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "17:30",
+              "fim": "18:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "18:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "EXA417",
+      "nome": "Química Geral e de Materiais",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 3,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "T01P01",
+          "professores": [
+            "Humberto Talma Da Cunha"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUA",
+              "inicio": "11:30",
+              "fim": "12:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 3º semestre"
+    },
+    {
+      "codigo": "EXA543",
+      "nome": "Introdução ao Cálculo",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Jany Santos Souza Goulart"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "EXA544",
+      "nome": "Linguagens Formais e Compiladores",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Thiago D'Martin Maia"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Bianca Leite Santana",
+            "Matheus Giovanni Pires"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 9º semestre"
+    },
+    {
+      "codigo": "EXA612",
+      "nome": "Estágio",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 255,
+      "turmas": [
+        {
+          "numero": "E01",
+          "professores": [
+            "Cláudio Sérgio Da Silva Cerqueira"
+          ],
+          "horarios": [
+            {
+              "dia": "SAB",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 10º semestre"
+    },
+    {
+      "codigo": "EXA613",
+      "nome": "MI - Engenharia de Software",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Larissa Rocha Soares Bastos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Bianca Leite Santana"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Julio César Andrade Silva"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP04",
+          "professores": [
+            "Victor Travassos Sarinho"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "EXA614",
+      "nome": "Tópicos de Formação Humanística",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "David Moises Barreto Dos Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "EXA615",
+      "nome": "Ética em Computação",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 8,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01P01",
+          "professores": [
+            "Gabriela Ribeiro Peixoto Rezende Pinto"
+          ],
+          "horarios": []
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 8º semestre"
+    },
+    {
+      "codigo": "EXA616",
+      "nome": "Empreendedorismo I",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Angelo Conrado Loula"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "EXA622",
+      "nome": "Extensão em Computação I",
+      "tipo": "extensao",
+      "semestre_obrigatorio": 9,
+      "carga_horaria": 90,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Pâmela Michele Cândida Cortez"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            },
+            {
+              "dia": "SAB",
+              "inicio": "07:30",
+              "fim": "10:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 9º semestre"
+    },
+    {
+      "codigo": "EXA623",
+      "nome": "Finanças Computacionais",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Carlos Alberto Rodrigues"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "EXA702",
+      "nome": "Álgebra Vetorial e Geometria Analítica",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Moacyr Rodrigues De Miranda Júnior"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T04",
+          "professores": [
+            "Jucineide Silva Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 3º semestre"
+    },
+    {
+      "codigo": "EXA703",
+      "nome": "Álgebra Linear I E",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Ademakson Souza Araújo"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T04",
+          "professores": [
+            "Victor Borges Carneiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "EXA704",
+      "nome": "Cálculo Diferencial e Integral I E",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T02",
+          "professores": [
+            "Moacyr Rodrigues De Miranda Júnior"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T03",
+          "professores": [
+            "Rogério Gomes Matias"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 2º semestre"
+    },
+    {
+      "codigo": "EXA705",
+      "nome": "Cálculo Diferencial e Integral II E",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Jean Fernandes Barros"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 3º semestre"
+    },
+    {
+      "codigo": "EXA706",
+      "nome": "Equações Diferenciais I-E",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Darlan Ferreira De Oliveira"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "EXA709",
+      "nome": "Probabilidade e Estatística I E",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Sheila Regina Dos Santos Pereira"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "EXA801",
+      "nome": "Algoritmos e Programação I",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Claudia Pinto Pereira Sena"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Michele Fúlvia Angelo"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "EXA805",
+      "nome": "Algoritmos e Programação II",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 3,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Bianca Leite Santana"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Roberto Almeida Bittencourt"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 3º semestre"
+    },
+    {
+      "codigo": "EXA806",
+      "nome": "Estruturas de Dados",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Pâmela Michele Cândida Cortez"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Ana Lucia Lima Marreiros Maia"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 2º semestre"
+    },
+    {
+      "codigo": "EXA809",
+      "nome": "Engenharia de Software",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Larissa Rocha Soares Bastos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "EXA810",
+      "nome": "Bancos de Dados",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Claudia Pinto Pereira Sena"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Claudia Pinto Pereira Sena"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "EXA813",
+      "nome": "Análise e Projeto de Algoritmos",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Thiago D'Martin Maia"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 9º semestre"
+    },
+    {
+      "codigo": "EXA851",
+      "nome": "Qualidade de Software",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Roberto Almeida Bittencourt"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "EXA852",
+      "nome": "Introdução à Ciência Cognitiva",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Gabriela Ribeiro Peixoto Rezende Pinto"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "EXA854",
+      "nome": "MI - Algoritmos",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Julio César Andrade Silva"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Michele Fúlvia Angelo"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Thiago Antonio Melo Euzébio"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP04",
+          "professores": [
+            "Thiago D'Martin Maia"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP05",
+          "professores": [
+            "Bianca Leite Santana"
+          ],
+          "horarios": [
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "EXA861",
+      "nome": "Introdução à Engenharia de Computação",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Michele Fúlvia Angelo"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "EXA863",
+      "nome": "MI - Programação",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 3,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "TP01 (Michele)",
+          "professores": [
+            "Michele Fúlvia Angelo"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP01 (Bianca)",
+          "professores": [
+            "Bianca Leite Santana"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Matheus Giovanni Pires"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP04",
+          "professores": [
+            "Gabriela Ribeiro Peixoto Rezende Pinto"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP05",
+          "professores": [
+            "David Moises Barreto Dos Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 3º semestre"
+    },
+    {
+      "codigo": "EXA908",
+      "nome": "Informática, Globalização e Relações Humanas",
+      "tipo": "optativa_humanistica",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "David Moises Barreto Dos Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa humanística"
+    },
+    {
+      "codigo": "FIS155",
+      "nome": "Física I",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Fredson Braz Matos Dos Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "FIS156",
+      "nome": "Física Experimental I",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "P0301",
+          "professores": [
+            "Isadora Tairinne De Sena Bastos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P0302",
+          "professores": [
+            "Eduardo Brescansin De Amores"
+          ],
+          "horarios": [
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P0303",
+          "professores": [
+            "Carlos Eduardo Magalhães Batista"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "FIS160",
+      "nome": "Física III",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T03",
+          "professores": [
+            "Jean Carlos Lessa"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "FIS161",
+      "nome": "Física Experimental III",
+      "tipo": "disciplina_obrigatoria",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "P0301",
+          "professores": [
+            "Jean Carlos Lessa"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P0302",
+          "professores": [
+            "Carlos Eduardo Magalhães Batista"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "TEC167",
+      "nome": "Ciências do Ambiente - E",
+      "tipo": "optativa_complementar",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 45,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Tereza Simonne Mascarenhas Santos",
+            "Zanna Maria Rodrigues De Matos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa complementar"
+    },
+    {
+      "codigo": "TEC217",
+      "nome": "Métodos Computacionais",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Marcos De Araújo Paz"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Marcos De Araújo Paz"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "TEC218",
+      "nome": "Circuitos Elétricos",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 6,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Delmar Broglio Carvalho"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Márcia Lissandra Machado Prado"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T03",
+          "professores": [
+            "Marcos De Araújo Paz"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T04",
+          "professores": [
+            "João Bosco Gertrudes"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 6º semestre"
+    },
+    {
+      "codigo": "TEC219",
+      "nome": "Eletrônica Geral",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 7,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Márcia Lissandra Machado Prado"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 7º semestre"
+    },
+    {
+      "codigo": "TEC221",
+      "nome": "Tópicos de Formação Complementar",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Rosaria Da Paixão Trindade"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 2º semestre"
+    },
+    {
+      "codigo": "TEC224",
+      "nome": "Extensão em Computação II",
+      "tipo": "extensao",
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 90,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "José Amâncio Macedo Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "12:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 10º semestre"
+    },
+    {
+      "codigo": "TEC401",
+      "nome": "Circuitos Digitais",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 2,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Thiago Cerqueira De Jesus"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 2º semestre"
+    },
+    {
+      "codigo": "TEC402",
+      "nome": "Arquitetura de Computadores",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Angelo Amâncio Duarte"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "TEC408",
+      "nome": "Sistemas Operacionais",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Elinaldo Santos De Góes Júnior"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "TEC409",
+      "nome": "Redes de Computadores",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Antônio Augusto Teixeira Ribeiro Coutinho"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "T02",
+          "professores": [
+            "Talita Rocha Pinheiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "TEC412",
+      "nome": "Sinais e Sistemas",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 7,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Armando Sanca Sanca"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 7º semestre"
+    },
+    {
+      "codigo": "TEC430",
+      "nome": "Processamento Digital de Sinais",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Edgar Silva Junior"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 8º semestre"
+    },
+    {
+      "codigo": "TEC433",
+      "nome": "Formação e Visualização de Imagens Digitais",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Edgar Silva Junior"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC434",
+      "nome": "Computação Visual",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Fernando Flores Santos Ribeiro"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC451",
+      "nome": "Segurança de Computadores e Criptografia",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Talita Rocha Pinheiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC467",
+      "nome": "Introdução a Sistemas de Controle",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Márcia Lissandra Machado Prado"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC470",
+      "nome": "Sistemas Embarcados",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Wild Freitas Da Silva Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC497",
+      "nome": "Introdução à Eletrônica",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "P01",
+          "professores": [
+            "Delmar Broglio Carvalho"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P02",
+          "professores": [
+            "Delmar Broglio Carvalho"
+          ],
+          "horarios": [
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P03",
+          "professores": [
+            "João Bosco Gertrudes"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "P04",
+          "professores": [
+            "João Bosco Gertrudes"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "TEC498",
+      "nome": "MI - Projeto de Circuitos Digitais",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 2,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Anfranserai Morais Dias"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Wild Freitas Da Silva Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Fernando Flores Santos Ribeiro"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP04",
+          "professores": [
+            "Thiago Cerqueira De Jesus"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 2º semestre"
+    },
+    {
+      "codigo": "TEC499",
+      "nome": "MI - Sistemas Digitais",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 4,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Anfranserai Morais Dias"
+          ],
+          "horarios": []
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Thiago Cerqueira De Jesus"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Wild Freitas Da Silva Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 4º semestre"
+    },
+    {
+      "codigo": "TEC501",
+      "nome": "Eletrônica para Processamento Digital de Sinais",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "Armando Sanca Sanca"
+          ],
+          "horarios": [
+            {
+              "dia": "SEX",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 8º semestre"
+    },
+    {
+      "codigo": "TEC502",
+      "nome": "MI - Concorrência e Conectividade",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 5,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Antônio Augusto Teixeira Ribeiro Coutinho"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Elinaldo Santos De Góes Júnior"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Elisângela Oliveira Carneiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP04",
+          "professores": [
+            "Talita Rocha Pinheiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 5º semestre"
+    },
+    {
+      "codigo": "TEC503",
+      "nome": "Produção de Textos Técnicos e Acadêmicos",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 1,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Rosaria Da Paixão Trindade"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Rosaria Da Paixão Trindade"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "Elisângela Oliveira Carneiro"
+          ],
+          "horarios": [
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 1º semestre"
+    },
+    {
+      "codigo": "TEC506",
+      "nome": "MI - Projetos de Circuitos Eletrônicos",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 7,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Delmar Broglio Carvalho"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Márcia Lissandra Machado Prado"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP03",
+          "professores": [
+            "João Bosco Gertrudes"
+          ],
+          "horarios": [
+            {
+              "dia": "SEG",
+              "inicio": "15:30",
+              "fim": "17:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 7º semestre"
+    },
+    {
+      "codigo": "TEC507",
+      "nome": "Sistemas Distribuídos Avançados",
+      "tipo": "optativa_profissionalizante",
+      "semestre_obrigatorio": null,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Elisângela Oliveira Carneiro"
+          ],
+          "horarios": [
+            {
+              "dia": "TER",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            },
+            {
+              "dia": "QUI",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Optativa profissionalizante"
+    },
+    {
+      "codigo": "TEC513",
+      "nome": "MI - Processamento Digital de Sinais",
+      "tipo": "modulo_integrador",
+      "semestre_obrigatorio": 8,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Armando Sanca Sanca"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        },
+        {
+          "numero": "TP02",
+          "professores": [
+            "Edgar Silva Junior"
+          ],
+          "horarios": [
+            {
+              "dia": "QUA",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            },
+            {
+              "dia": "SEX",
+              "inicio": "13:30",
+              "fim": "15:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 8º semestre"
+    },
+    {
+      "codigo": "TEC517",
+      "nome": "Metodologia da P&D em Engenharia de Computação",
+      "tipo": "modulo_obrigatorio",
+      "semestre_obrigatorio": 8,
+      "carga_horaria": 30,
+      "turmas": [
+        {
+          "numero": "T01",
+          "professores": [
+            "José Amâncio Macedo Santos"
+          ],
+          "horarios": [
+            {
+              "dia": "QUI",
+              "inicio": "07:30",
+              "fim": "09:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 8º semestre"
+    },
+    {
+      "codigo": "TEC518",
+      "nome": "Trabalho de Conclusão de Curso I",
+      "tipo": "tcc",
+      "semestre_obrigatorio": 9,
+      "carga_horaria": 60,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "João Bosco Gertrudes"
+          ],
+          "horarios": [
+            {
+              "dia": "SAB",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 9º semestre"
+    },
+    {
+      "codigo": "TEC519",
+      "nome": "Trabalho de Conclusão de Curso II",
+      "tipo": "tcc",
+      "semestre_obrigatorio": 10,
+      "carga_horaria": 155,
+      "turmas": [
+        {
+          "numero": "TP01",
+          "professores": [
+            "Márcia Lissandra Machado Prado"
+          ],
+          "horarios": [
+            {
+              "dia": "SAB",
+              "inicio": "09:30",
+              "fim": "11:30",
+              "local": null
+            }
+          ]
+        }
+      ],
+      "situacao_curricular": "consta_na_resolucao",
+      "categoria_exibicao": "Obrigatória do 10º semestre"
+    }
+  ]
+}
