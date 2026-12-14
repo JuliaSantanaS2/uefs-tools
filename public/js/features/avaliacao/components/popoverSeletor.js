@@ -144,6 +144,7 @@ export function abrirPopoverCelula({
   function posicionar() {
     if (window.matchMedia('(max-width: 640px)').matches || !ancoraEl) {
       popover.classList.add('is-mobile-sheet');
+      popover.style.width = '';
       popover.style.top = '';
       popover.style.left = '';
       return;
@@ -152,7 +153,10 @@ export function abrirPopoverCelula({
     popover.classList.remove('is-mobile-sheet');
     const rect = ancoraEl.getBoundingClientRect();
     const popW = Math.min(360, window.innerWidth - 24);
-    const popH = Math.min(390, window.innerHeight - 24);
+    popover.style.width = `${popW}px`;
+
+    const alturaReal = popover.offsetHeight || popover.getBoundingClientRect().height || 240;
+    const popH = Math.min(alturaReal, window.innerHeight - 24);
 
     let left = rect.left;
     if (left + popW > window.innerWidth - 12) {
@@ -162,10 +166,9 @@ export function abrirPopoverCelula({
     let top = rect.bottom + 6;
     if (top + popH > window.innerHeight - 12) {
       const acima = rect.top - popH - 6;
-      top = acima >= 12 ? acima : Math.max(12, window.innerHeight - popH - 12);
+      top = acima >= 12 ? acima : Math.max(12, Math.min(rect.top, window.innerHeight - popH - 12));
     }
 
-    popover.style.width = `${popW}px`;
     popover.style.left = `${Math.round(left)}px`;
     popover.style.top = `${Math.round(top)}px`;
   }
@@ -184,11 +187,16 @@ export function abrirPopoverCelula({
   const aoTeclar = (e) => {
     if (e.key === 'Escape') fechar();
   };
+  const aoRolar = (e) => {
+    if (popover.contains(e.target)) return;
+    posicionar();
+  };
 
   function fechar() {
     document.removeEventListener('pointerdown', aoClicarFora, true);
     document.removeEventListener('keydown', aoTeclar);
     window.removeEventListener('resize', posicionar);
+    window.removeEventListener('scroll', aoRolar, true);
     popover.remove();
     if (fecharAtivo === fechar) fecharAtivo = null;
   }
@@ -198,6 +206,7 @@ export function abrirPopoverCelula({
     document.addEventListener('pointerdown', aoClicarFora, true);
     document.addEventListener('keydown', aoTeclar);
     window.addEventListener('resize', posicionar);
+    window.addEventListener('scroll', aoRolar, true);
   }, 0);
 
   popover.addEventListener('input', (e) => {
