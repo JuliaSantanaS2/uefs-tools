@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Prévia da Avaliação de Disciplinas no tema escuro">
+  <rect width="640" height="400" fill="#0F1B2D"/>
+
+  <g transform="translate(52, 34)">
+    <rect x="0" y="6" width="536" height="332" rx="14" fill="#020617" opacity="0.45"/>
+    <rect width="536" height="332" rx="14" fill="#162234" stroke="#28384F" stroke-width="1.5"/>
+
+    <path d="M 0 14 Q 0 0 14 0 H 522 Q 536 0 536 14 V 48 H 0 Z" fill="#1C2A40"/>
+    <line x1="0" y1="48" x2="536" y2="48" stroke="#28384F" stroke-width="1"/>
+    <rect x="20" y="16" width="16" height="16" rx="4" fill="#2563EB"/>
+    <text x="44" y="29" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Avaliação · Disciplinas Teóricas</text>
+    <rect x="424" y="13" width="92" height="22" rx="11" fill="#2563EB"/>
+    <text x="470" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">Enviar tudo</text>
+
+    <rect x="16" y="64" width="504" height="34" rx="8" fill="#111A2B" stroke="#253347" stroke-width="1"/>
+    <text x="28" y="85" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">PERGUNTA</text>
+    <rect x="166" y="68" width="94" height="26" rx="6" fill="#172F50"/>
+    <text x="213" y="85" text-anchor="middle" fill="#93C5FD" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700">Todas</text>
+    <text x="308" y="85" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">EXA544</text>
+    <text x="394" y="85" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">EXA545</text>
+    <text x="478" y="85" text-anchor="middle" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">EXA809</text>
+
+    <g font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600">
+      <rect x="16" y="106" width="504" height="44" rx="8" fill="#162032" stroke="#253347" stroke-width="1"/>
+      <rect x="28" y="121" width="110" height="7" rx="3.5" fill="#334155"/>
+      <rect x="28" y="132" width="76" height="5" rx="2.5" fill="#253347"/>
+      <rect x="176" y="117" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="213" y="131.5" text-anchor="middle" fill="#34D399">Sim</text>
+      <rect x="271" y="117" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="308" y="131.5" text-anchor="middle" fill="#34D399">Sim</text>
+      <rect x="357" y="117" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="394" y="131.5" text-anchor="middle" fill="#34D399">Sim</text>
+      <rect x="441" y="117" width="74" height="22" rx="11" fill="#451A22" stroke="#7F1D1D"/>
+      <text x="478" y="131.5" text-anchor="middle" fill="#FCA5A5">Não</text>
+
+      <rect x="16" y="158" width="504" height="44" rx="8" fill="#162032" stroke="#253347" stroke-width="1"/>
+      <rect x="28" y="173" width="98" height="7" rx="3.5" fill="#334155"/>
+      <rect x="28" y="184" width="68" height="5" rx="2.5" fill="#253347"/>
+      <rect x="176" y="169" width="74" height="22" rx="11" fill="#172F50" stroke="#2B558C"/>
+      <text x="213" y="183.5" text-anchor="middle" fill="#93C5FD">Misto (3/3)</text>
+      <rect x="271" y="169" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="308" y="183.5" text-anchor="middle" fill="#34D399">Sempre</text>
+      <rect x="357" y="169" width="74" height="22" rx="11" fill="#172F50" stroke="#2B558C"/>
+      <text x="394" y="183.5" text-anchor="middle" fill="#93C5FD">Muitas vezes</text>
+      <rect x="441" y="169" width="74" height="22" rx="11" fill="#3E3310" stroke="#854D0E"/>
+      <text x="478" y="183.5" text-anchor="middle" fill="#FBBF24">Poucas</text>
+
+      <rect x="16" y="210" width="504" height="44" rx="8" fill="#162032" stroke="#253347" stroke-width="1"/>
+      <rect x="28" y="225" width="118" height="7" rx="3.5" fill="#334155"/>
+      <rect x="28" y="236" width="84" height="5" rx="2.5" fill="#253347"/>
+      <rect x="176" y="221" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="213" y="235.5" text-anchor="middle" fill="#34D399">1ª vez</text>
+      <rect x="271" y="221" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="308" y="235.5" text-anchor="middle" fill="#34D399">1ª vez</text>
+      <rect x="357" y="221" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="394" y="235.5" text-anchor="middle" fill="#34D399">1ª vez</text>
+      <rect x="441" y="221" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="478" y="235.5" text-anchor="middle" fill="#34D399">1ª vez</text>
+
+      <rect x="16" y="262" width="504" height="44" rx="8" fill="#162032" stroke="#253347" stroke-width="1"/>
+      <rect x="28" y="277" width="104" height="7" rx="3.5" fill="#334155"/>
+      <rect x="28" y="288" width="72" height="5" rx="2.5" fill="#253347"/>
+      <rect x="176" y="273" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="213" y="287.5" text-anchor="middle" fill="#34D399">Adequadas</text>
+      <rect x="271" y="273" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="308" y="287.5" text-anchor="middle" fill="#34D399">Adequadas</text>
+      <rect x="357" y="273" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="394" y="287.5" text-anchor="middle" fill="#34D399">Adequadas</text>
+      <rect x="441" y="273" width="74" height="22" rx="11" fill="#133524" stroke="#226352"/>
+      <text x="478" y="287.5" text-anchor="middle" fill="#34D399">Adequadas</text>
+    </g>
+  </g>
+</svg>

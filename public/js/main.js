@@ -4,6 +4,7 @@ import { montarHub } from './features/hub/hubView.js';
 import { montarGrade } from './features/grade/gradeView.js';
 import { montarGraduacao } from './features/graduacao/graduacaoView.js';
 import { montarMateriais } from './features/materiais/materiaisView.js';
+import { montarAvaliacao } from './features/avaliacao/avaliacaoView.js';
 import { montarNaoEncontrada } from './features/hub/naoEncontradaView.js';
 
 iniciarTema();
@@ -52,6 +53,20 @@ iniciarRouter({
       descricao:
         'Provas antigas, listas de exercícios, problemas de MI e materiais de Engenharia de Computação da UEFS integrados ao Google Drive.',
       montar: montarMateriais,
+    },
+    {
+      caminho: '/avaliacao',
+      titulo: 'Avaliação de Disciplinas — Ecomp Tools',
+      descricao:
+        'Preencha a avaliação semestral das disciplinas teóricas de Engenharia de Computação em tabela e envie várias respostas de uma vez.',
+      montar: montarAvaliacao,
+    },
+    {
+      caminho: '/app-4',
+      titulo: 'Avaliação de Disciplinas — Ecomp Tools',
+      descricao:
+        'Preencha a avaliação semestral das disciplinas teóricas de Engenharia de Computação em tabela e envie várias respostas de uma vez.',
+      montar: montarAvaliacao,
     },
   ],
   rotaNaoEncontrada: {

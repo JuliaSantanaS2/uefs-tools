@@ -1,0 +1,598 @@
+{
+  "id": "1FAIpQLScVlO0wAv9ZOVlJEETmPIUS0aON0m-c9Hpj-Re7GCm7vReAug",
+  "titulo": "Avaliação Disciplinas PBL (ECOMP@UEFS)",
+  "descricao": "Este questionário foi elaborado pela Comissão de Avaliação do Curso de Engenharia de Computação (CPA@ECOMP) para ser respondido pelos estudantes matriculados no semestre 2026.2.\nOs objetivos do questionário são: 1) avaliar os componentes PBL; 2) avaliar os tutores; e 3) realizar a autoavaliação discente.\nOs dados coletados serão utilizados pela Comissão para diagnosticar os principais problemas e traçar estratégias para que eles possam ser resolvidos ou minimizados.\nAvalie apenas os componentes curriculares PBL nos quais você está matriculado no semestre vigente. Para cada componente PBL cursado, o questionário deve ser preenchido uma vez.",
+  "urlViewForm": "https://docs.google.com/forms/d/e/1FAIpQLScVlO0wAv9ZOVlJEETmPIUS0aON0m-c9Hpj-Re7GCm7vReAug/viewform",
+  "urlAction": "https://docs.google.com/forms/d/e/1FAIpQLScVlO0wAv9ZOVlJEETmPIUS0aON0m-c9Hpj-Re7GCm7vReAug/formResponse",
+  "fbzx": "1739300969800202578",
+  "pageHistory": "0",
+  "perguntas": [
+    {
+      "entryId": "1524682473",
+      "titulo": "Qual componente você deseja avaliar? (você só deve avaliar os componentes curriculares que estão sendo cursados neste semestre)",
+      "rotuloCurto": "Componente PBL (MI)",
+      "descricao": "",
+      "tipo": "dropdown",
+      "papel": "disciplina",
+      "obrigatoria": true,
+      "bulkSuportado": false,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "MI - ALGORITMOS (EXA854)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - CONCORRÊNCIA E CONECTIVIDADE (TEC502)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - PROCESSAMENTO DIGITAL DE SINAIS (TEC513)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - PROGRAMAÇÃO (EXA863)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - PROJETO DE CIRCUITOS DIGITAIS (TEC498)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - PROJETOS DE CIRCUITOS ELETRÔNICOS (TEC506)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI - SISTEMAS DIGITAIS (TEC499)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MI ENGENHARIA DE SOFTWARE (EXA613)",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "1966724256",
+      "titulo": "Qual professor foi seu tutor neste componente?",
+      "rotuloCurto": "Tutor(a) do componente",
+      "descricao": "",
+      "tipo": "dropdown",
+      "papel": "professor",
+      "obrigatoria": true,
+      "bulkSuportado": false,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "ANGELO AMÂNCIO DUARTE",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANTÔNIO AUGUSTO TEIXEIRA RIBEIRO COUTINHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ARMANDO SANCA SANCA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "BIANCA LEITE SANTANA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CARLOS ALBERTO RODRIGUES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "DAVID MOISES BARRETO DOS SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "DELMAR BROGLIO CARVALHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EDGAR SILVA JUNIOR",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELINALDO SANTOS DE GÓES JÚNIOR",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELISÂNGELA OLIVEIRA CARNEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FERNANDO FLORES SANTOS RIBEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JULIO CÉSAR ANDRADE SILVA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "LARISSA ROCHA SOARES BASTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MARCIA LISSANDRA MACHADO PRADO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MATHEUS GIOVANNI PIRES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MICHELE FÚLVIA ANGELO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ROBERTO ALMEIDA BITTENCOURT",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TALITA ROCHA PINHEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "THIAGO ANTONIO MELO EUZÉBIO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "THIAGO CERQUEIRA DE JESUS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TIAGO AMADOR COELHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "WILD FREITAS DA SILVA SANTOS",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "1950339726",
+      "titulo": "Você cursou este componente alguma outra vez?",
+      "rotuloCurto": "Cursou outra vez?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Não, esta é a primeira vez",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        }
+      ]
+    },
+    {
+      "entryId": "188967990",
+      "titulo": "Os enunciados (descrição) dos problemas foram claros e objetivos?",
+      "rotuloCurto": "Enunciados claros e objetivos?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1759489679",
+      "titulo": "Os problemas contribuíram para estimular o desenvolvimento das soluções?",
+      "rotuloCurto": "Problemas estimularam soluções?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "840766628",
+      "titulo": "Todos os problemas continham a data de entrega da solução?",
+      "rotuloCurto": "Tinham data de entrega?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "850267489",
+      "titulo": "O prazo estipulado para o desenvolvimento dos problemas foi adequado?",
+      "rotuloCurto": "Prazo adequado para problemas?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1772425129",
+      "titulo": "Para todos os problemas, foi disponibilizado um barema que apresenta de forma clara e objetiva os critérios de avaliação?",
+      "rotuloCurto": "Barema claro disponibilizado?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1059215749",
+      "titulo": "O tutor fornece feedback sobre o produto (código, relatório, apresentação etc.) antes da conclusão do problema seguinte? (CONSU 46/2006)",
+      "rotuloCurto": "Feedback do produto antes do próximo?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "604995066",
+      "titulo": "O tutor fornece feedback sobre o desempenho individual nas sessões tutoriais?",
+      "rotuloCurto": "Feedback individual nas sessões?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1977331323",
+      "titulo": "O tutor fornece feedback sobre o desempenho do grupo nas sessões tutoriais?",
+      "rotuloCurto": "Feedback do grupo nas sessões?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1563830711",
+      "titulo": "Com relação à pontualidade do tutor:",
+      "rotuloCurto": "Pontualidade do tutor",
+      "descricao": "A pontualidade se refere ao horário de início e término das sessões tutoriais.",
+      "tipo": "checkbox",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Cumpre o horário",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Termina a sessão antes do horário",
+          "tom": "negativo"
+        },
+        {
+          "valor": "Termina a sessão depois do horário",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Chega atrasado",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1342862348",
+      "titulo": "Todas as sessões tutoriais foram realizadas com a presença do tutor em sala de aula ou laboratório?",
+      "rotuloCurto": "Tutor presente em todas as sessões?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1866953967",
+      "titulo": "Como você classifica a sua participação durante as sessões tutoriais?",
+      "rotuloCurto": "Sua participação nas sessões",
+      "descricao": "",
+      "tipo": "scale",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": {
+        "minLabel": "Insuficiente/Nenhum",
+        "maxLabel": "Excelente/Completamente"
+      },
+      "opcoes": [
+        {
+          "valor": "1",
+          "tom": "neutro"
+        },
+        {
+          "valor": "2",
+          "tom": "neutro"
+        },
+        {
+          "valor": "3",
+          "tom": "neutro"
+        },
+        {
+          "valor": "4",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "1027414038",
+      "titulo": "Você considera que o seu esforço neste componente foi?",
+      "rotuloCurto": "Seu esforço no componente",
+      "descricao": "",
+      "tipo": "scale",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": {
+        "minLabel": "Insuficiente/Nenhum",
+        "maxLabel": "Excelente/Completamente"
+      },
+      "opcoes": [
+        {
+          "valor": "1",
+          "tom": "neutro"
+        },
+        {
+          "valor": "2",
+          "tom": "neutro"
+        },
+        {
+          "valor": "3",
+          "tom": "neutro"
+        },
+        {
+          "valor": "4",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "2095727270",
+      "titulo": "Qual o percentual de sessões que você frequentou?",
+      "rotuloCurto": "Frequência às sessões",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Acima de 95%",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Entre 85% e 95%",
+          "tom": "bom"
+        },
+        {
+          "valor": "Entre 75% e 85%",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Menor que 75%",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1521311979",
+      "titulo": "Se respondeu entre 75% e 85% ou menor que 75% na questão anterior, indique o motivo:",
+      "rotuloCurto": "Motivo (se frequência < 85%)",
+      "descricao": "",
+      "tipo": "checkbox",
+      "papel": "pergunta",
+      "obrigatoria": false,
+      "bulkSuportado": true,
+      "temOutro": true,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Problemas de saúde",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Problemas pessoais",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Horário das sessões",
+          "tom": "neutro"
+        }
+      ],
+      "dependeDe": {
+        "entryId": "2095727270",
+        "valores": [
+          "Entre 75% e 85%",
+          "Menor que 75%"
+        ]
+      }
+    },
+    {
+      "entryId": "1989984345",
+      "titulo": "Quais foram as suas principais dificuldades durante as sessões?",
+      "rotuloCurto": "Principais dificuldades",
+      "descricao": "",
+      "tipo": "checkbox",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": true,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Nenhuma",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Infraestrutura da sala (climatização, acústica, equipamentos, etc.)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Horário das sessões",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Desenvolvimento da solução do problema",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Acompanhar o ritmo da turma",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Trabalhar em grupo",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Se expressar oralmente",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Acessibilidade",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "366620214",
+      "titulo": "Tem algum ponto que você considera relevante e que não está presente neste questionário? (seja respeitoso na sua colocação, comentários desrespeitosos serão ignorados)",
+      "rotuloCurto": "Observações / comentários",
+      "descricao": "",
+      "tipo": "short_text",
+      "papel": "pergunta",
+      "obrigatoria": false,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": []
+    }
+  ],
+  "semestre": "2026.2"
+}

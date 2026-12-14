@@ -85,8 +85,8 @@
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.15rem;
 }
 
 /* Cards limpos de aplicativo */
