@@ -1,5 +1,4 @@
 import { carregarDisciplinasExternas, carregarSelecoes } from '../../grade/data/storage.js';
-import { carregarPlanoSalvo } from '../../graduacao/data/storage.js';
 
 const EQUIVALENCIA_CURRICULO = {
   FIS110: 'FIS155',
@@ -88,10 +87,10 @@ export function casarDisciplinaComFormulario(codigo, nome, opcoesDisciplina) {
 
 /**
  * Coleta as disciplinas atualmente selecionadas pelo estudante na Grade Semestral
- * e/ou marcadas como "Cursando" no Organizador da Graduação, intercalando
- * automaticamente com as opções exatas do formulário de avaliação.
+ * (incluindo disciplinas cadastradas de outros cursos) e intercala automaticamente
+ * com as opções exatas do formulário de avaliação.
  */
-export function analisarSincronizacaoParaFormulario(schema, { oferta = null, curriculo = null } = {}) {
+export function analisarSincronizacaoParaFormulario(schema, { oferta = null } = {}) {
   const qDisc = schema.perguntas.find((p) => p.papel === 'disciplina');
   const qProf = schema.perguntas.find((p) => p.papel === 'professor');
   const opcoesDisc = qDisc?.opcoes ?? [];
@@ -99,20 +98,17 @@ export function analisarSincronizacaoParaFormulario(schema, { oferta = null, cur
 
   const selecoesGrade = carregarSelecoes();
   const externasGrade = carregarDisciplinasExternas();
-  const planoGrad = carregarPlanoSalvo();
 
   const mapaOferta = new Map((oferta?.disciplinas ?? []).map((d) => [d.codigo, d]));
   const mapaExternas = new Map(externasGrade.map((d) => [d.codigo.toUpperCase(), d]));
   const candidatas = [];
-  const codigosVistos = new Set();
 
-  // 1. Grade Semestral (tem turma + professor exatos)
+  // Grade Semestral / Agenda (tem turma + professor exatos)
   for (const sel of selecoesGrade) {
     const cod = sel.codigo.toUpperCase();
     const discOf = mapaOferta.get(cod);
     if (discOf) {
       const turma = discOf.turmas.find((t) => t.numero === sel.numero) ?? discOf.turmas[0];
-      codigosVistos.add(cod);
       candidatas.push({
         codigo: cod,
         nome: discOf.nome,
@@ -124,39 +120,12 @@ export function analisarSincronizacaoParaFormulario(schema, { oferta = null, cur
     }
     const ext = mapaExternas.get(cod);
     if (ext) {
-      codigosVistos.add(cod);
       candidatas.push({
         codigo: cod,
         nome: ext.nome,
         turmaNumero: ext.turmaNumero || 'T01',
         professoresBrutos: ext.professor ? [ext.professor] : [],
         origem: 'grade',
-      });
-    }
-  }
-
-  // 2. Organizador da Graduação (componentes em curso que não estavam na Grade)
-  if (curriculo?.componentes && planoGrad?.status) {
-    const pers = planoGrad.personalizacoes ?? {};
-    for (const c of curriculo.componentes) {
-      if (planoGrad.status[c.id] !== 'cursando') continue;
-      const p = pers[c.id];
-      const cod = String(p?.codigo || c.codigo || '').trim().toUpperCase();
-      const nome = String(p?.nome || c.nome || '').trim();
-      if (!cod || cod === 'XXX000') continue;
-
-      const codEquiv = EQUIVALENCIA_CURRICULO[cod] ?? cod;
-      if (codigosVistos.has(cod) || codigosVistos.has(codEquiv)) continue;
-      codigosVistos.add(cod);
-
-      const discOf = mapaOferta.get(cod) ?? mapaOferta.get(codEquiv);
-      const turmaUnica = discOf?.turmas?.length === 1 ? discOf.turmas[0] : null;
-      candidatas.push({
-        codigo: discOf?.codigo ?? cod,
-        nome: discOf?.nome ?? nome,
-        turmaNumero: turmaUnica?.numero ?? '',
-        professoresBrutos: turmaUnica?.professores ?? [],
-        origem: 'graduacao',
       });
     }
   }
@@ -177,8 +146,7 @@ export function analisarSincronizacaoParaFormulario(schema, { oferta = null, cur
       .filter(Boolean);
 
     const valorProf = matchesProf.length === 1 ? matchesProf[0] : '';
-    const professorPrecisaValidar =
-      !valorProf || profsBrutos.length > 1 || item.origem === 'graduacao';
+    const professorPrecisaValidar = !valorProf || profsBrutos.length > 1;
 
     compativeis.push({
       codigo: extrairCodigoDeOpcao(valorDisc) || item.codigo,
@@ -194,7 +162,6 @@ export function analisarSincronizacaoParaFormulario(schema, { oferta = null, cur
 
   return {
     temOrigemGrade: selecoesGrade.length > 0,
-    temOrigemGraduacao: candidatas.some((c) => c.origem === 'graduacao'),
     totalOrigem: candidatas.length,
     compativeis,
     ignoradas,

@@ -16,7 +16,7 @@ import {
  * Cada disciplina avaliada é uma COLUNA e cada pergunta é uma LINHA,
  * com suporte a preenchimento em massa ("Aplicar a todas") e ajustes individuais.
  */
-export function criarStoreAvaliacao(schema, { oferta = null, curriculo = null } = {}) {
+export function criarStoreAvaliacao(schema, { oferta = null } = {}) {
   const assinantes = new Set();
   const qDisc = schema.perguntas.find((p) => p.papel === 'disciplina') ?? null;
   const qProf = schema.perguntas.find((p) => p.papel === 'professor') ?? null;
@@ -26,10 +26,10 @@ export function criarStoreAvaliacao(schema, { oferta = null, curriculo = null } 
     ? rascunho.colunas.map(normalizarColunaSalva)
     : [];
 
-  let syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta, curriculo });
+  let syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta });
   let syncAplicadaAutomaticamente = false;
 
-  // Se é o primeiro acesso neste formulário e existem disciplinas na Grade/Graduação, pré-carrega
+  // Se é o primeiro acesso neste formulário e existem disciplinas na Grade Semestral, pré-carrega
   if (!rascunho && syncInfo.compativeis.length > 0) {
     colunas = syncInfo.compativeis.map(criarColunaDeSync);
     syncAplicadaAutomaticamente = true;
@@ -125,7 +125,7 @@ export function criarStoreAvaliacao(schema, { oferta = null, curriculo = null } 
     },
 
     reanalisarSync() {
-      syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta, curriculo });
+      syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta });
       return syncInfo;
     },
 
@@ -175,9 +175,9 @@ export function criarStoreAvaliacao(schema, { oferta = null, curriculo = null } 
       };
     },
 
-    /** Sincroniza disciplinas da Grade Semestral / Graduação preservando respostas já feitas. */
+    /** Sincroniza disciplinas da Grade Semestral preservando respostas já feitas. */
     sincronizarComGrade({ substituirNaoEnviadas = false } = {}) {
-      syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta, curriculo });
+      syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta });
       if (!syncInfo.compativeis.length) {
         return { adicionadas: 0, ignoradas: syncInfo.ignoradas.length };
       }
