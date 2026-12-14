@@ -1,0 +1,930 @@
+{
+  "id": "1FAIpQLSdMGpnK7S5yQ9-BmEwBiahcYzvALwc3RHR5Wp-n-hEa_MINQA",
+  "titulo": "Avaliação Disciplinas Teóricas (ECOMP@UEFS)",
+  "descricao": "Este questionário foi elaborado pela Comissão de Avaliação do Curso de Engenharia de Computação para ser respondido pelos estudantes para avaliar o semestre 2026.2. Os objetivos do questionário são: 1) avaliar as disciplinas, 2) avaliar os docentes e 3) autoavaliação discente. Os dados coletados serão utilizados pela Comissão para diagnosticar os principais problemas e traçar estratégias para que eles possam ser resolvidos ou reduzidos. Apenas avalie os componentes curriculares nos quais estiveram matriculados no semestre vigente. Para cada componente matriculado, você deve preencher o questionário uma vez.",
+  "urlViewForm": "https://docs.google.com/forms/d/e/1FAIpQLSdMGpnK7S5yQ9-BmEwBiahcYzvALwc3RHR5Wp-n-hEa_MINQA/viewform",
+  "urlAction": "https://docs.google.com/forms/d/e/1FAIpQLSdMGpnK7S5yQ9-BmEwBiahcYzvALwc3RHR5Wp-n-hEa_MINQA/formResponse",
+  "fbzx": "1114915670721262986",
+  "pageHistory": "0",
+  "perguntas": [
+    {
+      "entryId": "1739691022",
+      "titulo": "Qual disciplina você deseja avaliar? (você só deve avaliar os componentes curriculares que estão sendo cursados neste semestre)",
+      "rotuloCurto": "Disciplina avaliada",
+      "descricao": "",
+      "tipo": "dropdown",
+      "papel": "disciplina",
+      "obrigatoria": true,
+      "bulkSuportado": false,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "ÁLGEBRA LINEAR I E (EXA703)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ÁLGEBRA VETORIAL E GEOMETRIA ANALÍTICA (EXA702)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ALGORITMOS E PROGRAMAÇÃO I (EXA801)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ALGORITMOS E PROGRAMAÇÃO II (EXA805)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANÁLISE E PROJETO DE ALGORITMOS (EXA813)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ARQUITETURA DE COMPUTADORES (TEC402)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ARQUITETURA E DESIGN DE SOFTWARE (EXA871)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "BANCO DE DADOS (EXA810)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CÁLCULO DIFERENCIAL E INTEGRAL I E (EXA704)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CÁLCULO DIFERENCIAL E INTEGRAL II E (EXA705)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CIRCUITOS DIGITAIS (TEC401)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CIRCUITOS ELÉTRICOS (TEC218)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "COMPUTAÇÃO DE ALTO DESEMPENHO (TEC508)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "COMPUTAÇÃO VISUAL (TEC434)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELETRÔNICA GERAL (TEC219)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELETRÔNICA PARA PROCESSAMENTO DIGITAL DE SINAIS (TEC501)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EMPREENDEDORISMO I (EXA616)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ENGENHARIA DE SOFTWARE (EXA809)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EQUAÇÕES DIFERENCIAIS I E (EXA706)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ESTRUTURA DE DADOS (EXA806)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ESTRUTURAS DISCRETAS (EXA807)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ÉTICA EM COMPUTAÇÃO (EXA615)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FINANÇAS COMPUTACIONAIS (EXA623)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FÍSICA EXPERIMENTAL I (FIS156)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FÍSICA EXPERIMENTAL III (FIS161)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FÍSICA I (FIS155)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FÍSICA III (FIS160)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "INFORMÁTICA NA EDUCAÇÃO (EXA619)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "INTELIGÊNCIA ARTIFICIAL GENERATIVA NA EDUCAÇÃO (EXA085)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "INTRODUÇÃO A ELETRÔNICA (TEC497)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "INTRODUÇÃO À ENGENHARIA DE COMPUTAÇÃO (EXA861)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "INTRODUÇÃO AO CÁLCULO (EXA543)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JOGOS DIGITAIS (EXA620)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "LINGUAGENS FORMAIS E COMPILADORES (EXA544)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "LÓGICA PARA COMPUTAÇÃO (EXA802)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "METODOLOGIA DA PESQUISA E DESENVOLVIMENTO EM ENGENHARIA DE COMPUTAÇÃO (TEC517)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MÉTODOS COMPUTACIONAIS (TEC217)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "PRÉ-CALCULO (EXA175)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "PROBABILIDADE E ESTATÍSTICA I E (EXA709)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "PROCESSAMENTO DIGITAL DE SINAIS (TEC430)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "PRODUÇÃO DE TEXTOS TÉCNICOS E ACADÊMICOS (TEC503)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "QUÍMICA GERAL E DE MATERIAIS (EXA417)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "REDES DE COMPUTADORES (TEC409)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "SEGURANÇA DE COMPUTADORES E CRIPTOGRAFIA (TEC451)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "SINAIS E SISTEMAS (TEC412)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "SISTEMAS OPERACIONAIS (TEC408)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "SISTEMAS ROBÓTICOS AUTÔNOMOS (TEC220)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TEORIA DA COMPUTAÇÃO (EXA545)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TÓPICOS DE FORMAÇÃO COMPLEMENTAR (TEC221)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TÓPICOS DE FORMAÇÃO HUMANÍSTICA (EXA614)",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "948988387",
+      "titulo": "Qual professor lecionou a disciplina?",
+      "rotuloCurto": "Professor(a)",
+      "descricao": "",
+      "tipo": "dropdown",
+      "papel": "professor",
+      "obrigatoria": true,
+      "bulkSuportado": false,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "ADEMAKSON SOUZA ARAÚJO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ALOISIO MACHADO DA SILVA FILHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANA CLAUDIA FIORIN PIANESSO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANA LUCIA LIMA MARREIROS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANGELO AMÂNCIO DUARTE",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANGELO CONRADO LOULA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ANTÔNIO AUGUSTO TEIXEIRA RIBEIRO COUTINHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ARMANDO SANCA SANCA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "BIANCA LEITE SANTANA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CARLOS ALBERTO RODRIGUES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CARLOS EDUARDO MAGALHÃES BATISTA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CLAUDIA PINTO PEREIRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "CRISTIANO HENRIQUE DE OLIVEIRA MASCARENHAS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "DARLAN FERREIRA DE OLIVEIRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "DAVID MOISES BARRETO DOS SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "DELMAR BROGLIO CARVALHO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EDGAR SILVA JUNIOR",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EDUARDO BRESCANSIN DE AMORES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "EDWARD LANDI TONUCCI",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELIANE SANTANA DE SOUZA OLIVEIRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELINALDO SANTOS DE GÓES JÚNIOR",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ELISÂNGELA OLIVEIRA CARNEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ERNANDO SILVA FERREIRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FERNANDO FLORES SANTOS RIBEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "FREDSON BRAZ MATOS DOS SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "GABRIELA RIBEIRO PEIXOTO REZENDE",
+          "tom": "neutro"
+        },
+        {
+          "valor": "GERMANO PINTO GUEDES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "HUMBERTO TALMA DA CUNHA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ISADORA TAIRINNE DE SENA BASTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JACQUELINE COSTA CINTRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JANY SANTOS SOUZA GOULART",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JOÃO BOSCO GERTRUDES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JOSÉ AMÂNCIO MACEDO SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "JUCINEIDE SILVA SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MAGALI TERESÓPOLIS REIS AMARAL",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MÁRCIA LISSANDRA MACHADO PRADO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MARCO SAULO MELLO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MARCOS DE ARAÚJO PAZ",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MARTA MADALEINE MIRANDA SANTOS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MATHEUS GIOVANNI PIRES",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MICHELE FÚLVIA ANGELO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "MOACYR RODRIGUES DE MIRANDA JÚNIOR",
+          "tom": "neutro"
+        },
+        {
+          "valor": "PÂMELA MICHELE CÂNDIDA CORTEZ",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ROBERTO ALMEIDA BITTENCOURT",
+          "tom": "neutro"
+        },
+        {
+          "valor": "RODRIGO TRIPODI CALUMBY",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ROGÉRIO GOMES MATIAS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "ROSARIA DA PAIXÃO TRINDADE",
+          "tom": "neutro"
+        },
+        {
+          "valor": "SHEILA REGINA DOS SANTOS PEREIRA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "TALITA ROCHA PINHEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "THIAGO CERQUEIRA DE JESUS",
+          "tom": "neutro"
+        },
+        {
+          "valor": "THIAGO D'MARTIN MAIA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "THIAGO PIRES SANTANA",
+          "tom": "neutro"
+        },
+        {
+          "valor": "VICTOR BORGES CARNEIRO",
+          "tom": "neutro"
+        },
+        {
+          "valor": "VICTOR TRAVASSOS SARINHO",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "578584415",
+      "titulo": "Você cursou essa disciplina alguma outra vez?",
+      "rotuloCurto": "Cursou outra vez?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Não, esta é a primeira vez",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        }
+      ]
+    },
+    {
+      "entryId": "113652642",
+      "titulo": "O professor apresentou e discutiu o Plano de Ensino na aula inicial da disciplina? (CONSU 46/2006)",
+      "rotuloCurto": "Apresentou Plano de Ensino?",
+      "descricao": "O Plano de Ensino deve conter a ementa, o programa, os objetivos e os critérios de avaliação.",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1153439506",
+      "titulo": "O professor cumpriu a carga horária da disciplina?",
+      "rotuloCurto": "Cumprimento da carga horária",
+      "descricao": "A carga horária indica o total de horas da disciplina.",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Cumpriu acima de 95%",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Cumpriu entre 85% e 95%",
+          "tom": "bom"
+        },
+        {
+          "valor": "Cumpriu entre 75% e 85%",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Cumpriu menos que 75%",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1021913532",
+      "titulo": "Com relação à pontualidade do professor (você pode selecionar mais de uma opção):",
+      "rotuloCurto": "Pontualidade do professor",
+      "descricao": "A pontualidade se refere ao horário de início e término da aula.",
+      "tipo": "checkbox",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": true,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Cumpre o horário",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Termina a aula antes do horário",
+          "tom": "negativo"
+        },
+        {
+          "valor": "Termina a aula depois do horário",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Chega atrasado",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "773274860",
+      "titulo": "O professor incentivou a participação dos alunos durante as aulas?",
+      "rotuloCurto": "Incentivou participação?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sempre",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Muitas vezes",
+          "tom": "bom"
+        },
+        {
+          "valor": "Poucas vezes",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Nunca",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1924029966",
+      "titulo": "O  professor responde as questões e esclarece dúvidas levantadas em sala de aula?",
+      "rotuloCurto": "Esclarece dúvidas em aula?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sempre",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Muitas vezes",
+          "tom": "bom"
+        },
+        {
+          "valor": "Poucas vezes",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Nunca",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1487406012",
+      "titulo": "Como você avalia as estratégias metodológicas (didática) utilizadas pelo professor neste componente?",
+      "rotuloCurto": "Didática / Metodologia",
+      "descricao": "As aulas foram boas de entender? O professor explicou bem o conteúdo?”",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Adequadas",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Inadequadas",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1346016036",
+      "titulo": "O conteúdo cobrado nas avaliações está de acordo com o que foi ministrado pelo professor na disciplina?",
+      "rotuloCurto": "Avaliações dentro do conteúdo?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "2082704172",
+      "titulo": "Com relação ao tempo destinado para a realização das avaliações, você considera:",
+      "rotuloCurto": "Tempo para fazer avaliações",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Suficiente",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Insuficiente",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "488795371",
+      "titulo": "Com relação ao tempo que o professor usa para corrigir e entregar os resultados das avaliações? (CONSU 46/2006)",
+      "rotuloCurto": "Prazo de correção e entrega",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "O professor corrigiu e devolveu antes da avaliação seguinte",
+          "tom": "positivo"
+        },
+        {
+          "valor": "O professor corrigiu e devolveu após a avaliação seguinte",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "537152543",
+      "titulo": "O professor discutiu (apresentou, explicou, detalhou) os resultados das avaliações? (CONSU 46/2006)",
+      "rotuloCurto": "Discutiu resultados das provas?",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Sim",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Não",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "557676242",
+      "titulo": "O número de avaliações realizadas pelo professor durante o semestre foi? (CONSU 46/2006)",
+      "rotuloCurto": "Quantidade de avaliações",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Inferior a três avaliações",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Três avaliações",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Superior a três avaliações",
+          "tom": "positivo"
+        }
+      ]
+    },
+    {
+      "entryId": "2005357282",
+      "titulo": "Como você classifica a sua participação durante as aulas?",
+      "rotuloCurto": "Sua participação nas aulas",
+      "descricao": "",
+      "tipo": "scale",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": {
+        "minLabel": "Baixa",
+        "maxLabel": "Alta"
+      },
+      "opcoes": [
+        {
+          "valor": "1",
+          "tom": "neutro"
+        },
+        {
+          "valor": "2",
+          "tom": "neutro"
+        },
+        {
+          "valor": "3",
+          "tom": "neutro"
+        },
+        {
+          "valor": "4",
+          "tom": "neutro"
+        },
+        {
+          "valor": "5",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "1551022233",
+      "titulo": "Durante a disciplina, você considera que o seu esforço foi?",
+      "rotuloCurto": "Seu esforço na disciplina",
+      "descricao": "",
+      "tipo": "scale",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": {
+        "minLabel": "Baixo",
+        "maxLabel": "Alto"
+      },
+      "opcoes": [
+        {
+          "valor": "1",
+          "tom": "neutro"
+        },
+        {
+          "valor": "2",
+          "tom": "neutro"
+        },
+        {
+          "valor": "3",
+          "tom": "neutro"
+        },
+        {
+          "valor": "4",
+          "tom": "neutro"
+        },
+        {
+          "valor": "5",
+          "tom": "neutro"
+        }
+      ]
+    },
+    {
+      "entryId": "1513474102",
+      "titulo": "Qual o percentual das aulas que você frequentou?",
+      "rotuloCurto": "Sua frequência às aulas",
+      "descricao": "",
+      "tipo": "radio",
+      "papel": "pergunta",
+      "obrigatoria": true,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Acima de 95%",
+          "tom": "positivo"
+        },
+        {
+          "valor": "Entre 85% e 95%",
+          "tom": "bom"
+        },
+        {
+          "valor": "Entre 75% e 85%",
+          "tom": "alerta"
+        },
+        {
+          "valor": "Menor que 75%",
+          "tom": "negativo"
+        }
+      ]
+    },
+    {
+      "entryId": "1247328500",
+      "titulo": "Se respondeu entre 75% e 85% ou menor que 75% na questão anterior, indique o motivo:",
+      "rotuloCurto": "Motivo (se frequência < 85%)",
+      "descricao": "",
+      "tipo": "checkbox",
+      "papel": "pergunta",
+      "obrigatoria": false,
+      "bulkSuportado": true,
+      "temOutro": true,
+      "limites": null,
+      "opcoes": [
+        {
+          "valor": "Problemas de saúde",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Problemas pessoais",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Didática do professor",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Infraestrutura da sala (climatização, acústica, equipamentos, etc.)",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Horário da disciplina",
+          "tom": "neutro"
+        },
+        {
+          "valor": "O professor não faz chamada",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Dificuldade com o conteúdo da disciplina",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Dificuldade em acompanhar o ritmo da turma",
+          "tom": "neutro"
+        },
+        {
+          "valor": "Trabalho",
+          "tom": "neutro"
+        }
+      ],
+      "dependeDe": {
+        "entryId": "1513474102",
+        "valores": [
+          "Entre 75% e 85%",
+          "Menor que 75%"
+        ]
+      }
+    },
+    {
+      "entryId": "484879158",
+      "titulo": "Tem algum ponto que você considera relevante e que não está presente neste questionário? (seja respeitoso na sua colocação, comentários desrespeitosos serão ignorados)",
+      "rotuloCurto": "Observações / comentários",
+      "descricao": "",
+      "tipo": "paragraph",
+      "papel": "pergunta",
+      "obrigatoria": false,
+      "bulkSuportado": true,
+      "temOutro": false,
+      "limites": null,
+      "opcoes": []
+    }
+  ],
+  "semestre": "2026.2"
+}

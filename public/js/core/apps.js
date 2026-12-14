@@ -40,4 +40,16 @@ export const APLICACOES = [
     tags: ['Provas', 'Listas', 'Livros'],
     destaque: 'var(--brand)',
   },
+  {
+    id: 'avaliacao',
+    titulo: 'Avaliação de Disciplinas',
+    descricao:
+      'Preencha os formulários de 2026.2 (Disciplinas Teóricas e PBL/MI) em uma planilha com tags selecionáveis, sincronize suas matérias e professores da grade e envie tudo de uma só vez.',
+    rota: '/avaliacao',
+    status: 'ativo',
+    capa: 'assets/capa-avaliacao.svg',
+    capaEscura: 'assets/capa-avaliacao-escuro.svg',
+    tags: ['2026.2', 'Teóricas & MI'],
+    destaque: 'var(--brand)',
+  },
 ];
