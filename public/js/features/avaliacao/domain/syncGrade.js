@@ -96,8 +96,9 @@ export function analisarSincronizacaoParaFormulario(schema, { oferta = null } = 
   const opcoesDisc = qDisc?.opcoes ?? [];
   const opcoesProf = qProf?.opcoes ?? [];
 
-  const selecoesGrade = carregarSelecoes();
-  const externasGrade = carregarDisciplinasExternas();
+  const semestreGrade = schema?.semestre || '2026.2';
+  const selecoesGrade = carregarSelecoes(semestreGrade);
+  const externasGrade = carregarDisciplinasExternas(semestreGrade);
 
   const mapaOferta = new Map((oferta?.disciplinas ?? []).map((d) => [d.codigo, d]));
   const mapaExternas = new Map(externasGrade.map((d) => [d.codigo.toUpperCase(), d]));
