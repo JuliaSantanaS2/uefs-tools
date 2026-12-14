@@ -4,7 +4,12 @@ import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
 import { carregarPlanoSalvo } from '../graduacao/data/storage.js';
-import { carregarDados } from './data/dataService.js';
+import {
+  HORARIOS_DISPONIVEIS,
+  carregarDados,
+  obterSemestreAtivoGrade,
+} from './data/dataService.js';
+import { salvarSemestreAtivo } from './data/storage.js';
 import { criarStore } from './data/store.js';
 import { TIPOS, NOME_TIPO } from './data/normalizer.js';
 import { TURNOS, NOME_DIA } from './domain/time.js';
@@ -40,9 +45,10 @@ export async function montarGrade(raiz) {
     </div>`;
   raiz.appendChild(view);
 
+  const semestreAtivo = obterSemestreAtivoGrade();
   let dados;
   try {
-    dados = await carregarDados();
+    dados = await carregarDados(semestreAtivo);
   } catch (erro) {
     view.innerHTML = `
       <div class="grade-carregando">
@@ -73,7 +79,7 @@ export async function montarGrade(raiz) {
   };
   let fecharModal = null;
 
-  view.innerHTML = templateBase(dados);
+  view.innerHTML = templateBase(dados, semestreAtivo);
   view.dataset.aba = estado.abaMobile;
   view.classList.toggle('is-lateral-recolhida', estado.lateralRecolhida);
 
@@ -375,6 +381,17 @@ export async function montarGrade(raiz) {
   /* -------------------------------- Eventos -------------------------------- */
 
   view.addEventListener('click', (e) => {
+    const btnSemestre = e.target.closest('[data-semestre-troca]');
+    if (btnSemestre && view.contains(btnSemestre)) {
+      const novo = btnSemestre.dataset.semestreTroca;
+      if (novo && novo !== semestreAtivo) {
+        salvarSemestreAtivo(novo);
+        toast(`Horário alterado para ${novo}`, 'info', 2500);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+      return;
+    }
+
     const alvo = e.target.closest('[data-acao], [data-turno], [data-aba-alvo]');
     if (!alvo || !view.contains(alvo)) return;
 
@@ -500,8 +517,9 @@ export async function montarGrade(raiz) {
   const aoMudarStorage = (e) => {
     if (
       e.key &&
-      (e.key.startsWith('hub-apps:grade-semestral:v') ||
-        e.key === 'ecomp-tools:grade:externas:v1')
+      (e.key.startsWith('hub-apps:grade-semestral:') ||
+        e.key.startsWith('ecomp-tools:grade:externas:') ||
+        e.key === 'ecomp-tools:grade:semestre:v1')
     ) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     } else if (e.key === 'ecomp-tools:graduacao:v1') {
@@ -525,7 +543,7 @@ export async function montarGrade(raiz) {
 
 /* ------------------------------- Templates ------------------------------- */
 
-function templateBase(dados) {
+function templateBase(dados, semestreAtivo) {
   const { meta, disciplinas } = dados;
   const semestres = opcoesDeSemestre(disciplinas);
   const porTipo = contarPorTipo(disciplinas);
@@ -540,6 +558,18 @@ function templateBase(dados) {
         </div>
       </div>
       <div class="grade-topo__dir">
+        <div class="grade-semestre-ctrl" role="group" aria-label="Alternar horário do semestre">
+          <span class="grade-semestre-ctrl__label ocultar-mobile">Horário</span>
+          ${HORARIOS_DISPONIVEIS.map(
+            (h) => `
+              <button type="button"
+                      class="grade-semestre-btn ${h.id === semestreAtivo ? 'is-ativo' : ''}"
+                      data-semestre-troca="${esc(h.id)}"
+                      aria-pressed="${h.id === semestreAtivo}">
+                ${esc(h.rotulo)}
+              </button>`
+          ).join('')}
+        </div>
         ${botaoTemaHtml({ compacto: true })}
         <button type="button" class="btn" id="btn-exportar" data-acao="exportar" disabled>
           ${icone('exportar')} <span>Exportar</span>
