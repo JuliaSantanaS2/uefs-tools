@@ -4,7 +4,6 @@ const URL_SCHEMA_TEORICAS = 'data/avaliacao_ecomp_schema.json';
 const URL_SCHEMA_MI = 'data/avaliacao_mi_schema.json';
 const URL_OFERTA = 'data/disciplinas_uefs_2026_2.json';
 const URL_CARGAS = 'data/cargas_horarias.json';
-const URL_CURRICULO = 'data/curriculo_ecomp_073_2023.json';
 
 let cacheBase = null;
 
@@ -29,19 +28,14 @@ export function carregarBaseAvaliacao() {
       .then((j) => j?.cargas_horarias ?? {})
       .catch(() => ({}));
 
-    const reqCurriculo = fetch(URL_CURRICULO)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
-
-    cacheBase = Promise.all([reqTeoricas, reqMi, reqOferta, reqCargas, reqCurriculo])
-      .then(([schemaTeoricas, schemaMi, ofertaBruta, cargas, curriculo]) => {
+    cacheBase = Promise.all([reqTeoricas, reqMi, reqOferta, reqCargas])
+      .then(([schemaTeoricas, schemaMi, ofertaBruta, cargas]) => {
         const oferta = ofertaBruta ? normalizarDados(ofertaBruta, cargas) : null;
         return {
           schemaOficial: schemaTeoricas,
           schemaTeoricas,
           schemaMi,
           oferta,
-          curriculo,
         };
       })
       .catch((erro) => {

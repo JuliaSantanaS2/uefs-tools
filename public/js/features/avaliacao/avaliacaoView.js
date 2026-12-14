@@ -153,7 +153,7 @@ export async function montarAvaliacao(raiz) {
           <div class="aval-sync__texto">
             ${icone('check')}
             <span>
-              <strong>${rotuloCompat}</strong> na sua Grade/Graduação
+              <strong>${rotuloCompat}</strong> na sua Grade Semestral
               <small>${esc(ignoradasTxt)}</small>
             </span>
           </div>
@@ -394,7 +394,12 @@ export async function montarAvaliacao(raiz) {
         if (res.adicionadas > 0) {
           toast(`${pluralizar(res.adicionadas, 'disciplina adicionada', 'disciplinas adicionadas')} da sua Grade`, 'success');
         } else {
-          toast('Todas as suas disciplinas teóricas da Grade já estão na tabela', 'info');
+          toast(
+            abaOficial === 'pbl'
+              ? 'Todos os seus componentes PBL/MI da Grade já estão na tabela'
+              : 'Todas as suas disciplinas teóricas da Grade já estão na tabela',
+            'info'
+          );
         }
         break;
       }
