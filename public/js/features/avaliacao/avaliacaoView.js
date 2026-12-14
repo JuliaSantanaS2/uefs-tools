@@ -198,7 +198,7 @@ export async function montarAvaliacao(raiz) {
     }
 
     el.resumoRodape.innerHTML = texto;
-    el.btnEnviar.disabled = pendentes.length === 0;
+    el.btnEnviar.disabled = colunas.length === 0;
   }
 
   function renderTudo() {
@@ -207,9 +207,52 @@ export async function montarAvaliacao(raiz) {
     renderRodape();
   }
 
+  function avisarJaEnviado(total) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'modal modal--sm';
+    dialog.setAttribute('aria-labelledby', 'aval-ja-enviado-titulo');
+    dialog.innerHTML = `
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title" id="aval-ja-enviado-titulo" style="display:flex;align-items:center;gap:0.45rem;">${icone('check', 'icone-titulo')} Formulário já enviado</h2>
+          <p class="modal__subtitle">
+            Você já enviou este formulário para todas as ${pluralizar(total, 'disciplina', 'disciplinas')} da tabela.
+          </p>
+        </div>
+        <button type="button" class="btn btn--icon btn--ghost" data-fechar-aviso aria-label="Fechar">${icone('x')}</button>
+      </div>
+      <div class="modal__body">
+        <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-soft);">
+          Para avaliar outra matéria ou reenviar alguma coluna, adicione uma nova disciplina ou clique no ícone de reabrir na coluna desejada.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-fechar-aviso>Entendi</button>
+      </div>`;
+
+    document.body.appendChild(dialog);
+    const fechar = () => dialog.close();
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target.closest('[data-fechar-aviso]')) fechar();
+    });
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.showModal();
+    dialog.querySelector('.btn--primary')?.focus();
+  }
+
   function abrirEnvio() {
-    const colunas = store.obterColunas().filter((c) => c.statusEnvio !== 'enviado');
-    if (!colunas.length) return;
+    const todas = store.obterColunas();
+    if (!todas.length) {
+      toast('Adicione ao menos uma disciplina antes de enviar.', 'info');
+      return;
+    }
+
+    const colunas = todas.filter((c) => c.statusEnvio !== 'enviado');
+    if (!colunas.length) {
+      toast('Você já enviou o formulário para todas as disciplinas da tabela.', 'info', 4000);
+      avisarJaEnviado(todas.length);
+      return;
+    }
 
     const invalidas = colunas
       .map((c, idx) => ({
