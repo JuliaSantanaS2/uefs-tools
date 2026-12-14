@@ -15,6 +15,7 @@ import { analisarSincronizacaoParaFormulario } from './domain/syncGrade.js';
 import { abrirPopoverCelula, fecharPopoverAtivo } from './components/popoverSeletor.js';
 import { renderTabelaAvaliacao } from './components/tabelaAvaliacao.js';
 import { abrirModalConfirmarEnvio } from './components/modalConfirmarEnvio.js';
+import { abrirModalLimpar } from './components/modalLimpar.js';
 
 /**
  * View principal da aplicação de Avaliação em Lote (estilo planilha).
@@ -390,30 +391,33 @@ export async function montarAvaliacao(raiz) {
         toast('Coluna reaberta para edição e novo envio', 'info');
         break;
       case 'sincronizar-grade': {
-        const res = store.sincronizarComGrade({ substituirNaoEnviadas: false });
-        if (res.adicionadas > 0) {
+        const res = store.sincronizarComGrade();
+        if (res.adicionadas > 0 && res.removidas > 0) {
+          toast('Tabela atualizada com as disciplinas da sua Grade Semestral', 'success');
+        } else if (res.adicionadas > 0) {
           toast(`${pluralizar(res.adicionadas, 'disciplina adicionada', 'disciplinas adicionadas')} da sua Grade`, 'success');
+        } else if (res.removidas > 0) {
+          toast('Disciplinas fora da sua Grade Semestral foram removidas', 'info');
         } else {
           toast(
             abaOficial === 'pbl'
-              ? 'Todos os seus componentes PBL/MI da Grade já estão na tabela'
-              : 'Todas as suas disciplinas teóricas da Grade já estão na tabela',
+              ? 'A tabela já está sincronizada com seus componentes PBL/MI da Grade'
+              : 'A tabela já está sincronizada com suas disciplinas da Grade',
             'info'
           );
         }
         break;
       }
       case 'limpar-respostas': {
-        const ok = await confirmar({
-          titulo: 'Limpar respostas da tabela?',
-          mensagem: 'As disciplinas selecionadas serão mantidas, mas todas as respostas das perguntas serão apagadas.',
-          textoConfirmar: 'Limpar respostas',
-          perigo: true,
-        });
-        if (ok) {
+        const escolha = await abrirModalLimpar();
+        if (escolha === 'respostas') {
           mostrarErros = false;
           store.limparRespostas();
           toast('Respostas limpas', 'info');
+        } else if (escolha === 'tudo') {
+          mostrarErros = false;
+          abaMobile = store.limparTudo();
+          toast('Disciplinas e respostas limpas', 'info');
         }
         break;
       }
@@ -482,7 +486,7 @@ function templateBase() {
           <button type="button" class="btn btn--sm" data-acao="validar-todas" title="Marcar todas as colunas como validadas">
             ${icone('check')} <span class="ocultar-mobile">Validar todas</span>
           </button>
-          <button type="button" class="btn btn--sm btn--ghost btn--danger" data-acao="limpar-respostas" title="Limpar apenas as respostas">
+          <button type="button" class="btn btn--sm btn--ghost btn--danger" data-acao="limpar-respostas" title="Limpar respostas ou disciplinas">
             ${icone('lixeira')} <span class="ocultar-mobile">Limpar</span>
           </button>
         </div>
