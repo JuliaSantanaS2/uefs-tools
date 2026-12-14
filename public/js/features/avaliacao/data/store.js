@@ -23,18 +23,20 @@ export function criarStoreAvaliacao(schema, { oferta = null } = {}) {
 
   const rascunho = carregarRascunhoPorForm(schema.id);
   let colunas = Array.isArray(rascunho?.colunas)
-    ? rascunho.colunas.map(normalizarColunaSalva)
+    ? rascunho.colunas
+        .map(normalizarColunaSalva)
+        .filter((c) => c.origem !== 'graduacao' || c.statusEnvio === 'enviado')
     : [];
 
   let syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta });
   let syncAplicadaAutomaticamente = false;
 
-  // Se é o primeiro acesso neste formulário e existem disciplinas na Grade Semestral, pré-carrega
-  if (!rascunho && syncInfo.compativeis.length > 0) {
+  // Se não há colunas válidas (primeiro acesso ou só havia cache antigo da Graduação), carrega da Grade Semestral
+  if (!colunas.length && syncInfo.compativeis.length > 0) {
     colunas = syncInfo.compativeis.map(criarColunaDeSync);
-    syncAplicadaAutomaticamente = true;
+    syncAplicadaAutomaticamente = !rascunho;
     salvar();
-  } else if (!rascunho && !colunas.length) {
+  } else if (!colunas.length) {
     // Se não há disciplinas sincronizadas, inicia com 1 coluna em branco pronta para escolher
     colunas = [criarColunaVazia()];
     salvar();
@@ -175,50 +177,91 @@ export function criarStoreAvaliacao(schema, { oferta = null } = {}) {
       };
     },
 
-    /** Sincroniza disciplinas da Grade Semestral preservando respostas já feitas. */
-    sincronizarComGrade({ substituirNaoEnviadas = false } = {}) {
+    /**
+     * Sincroniza as disciplinas da Grade Semestral:
+     * - Preserva colunas já enviadas e colunas adicionadas manualmente pelo usuário.
+     * - Substitui as demais colunas (vindas de sincronizações anteriores) exatamente pelas
+     *   disciplinas atuais da Grade Semestral, mantendo respostas já preenchidas das que permanecem.
+     */
+    sincronizarComGrade() {
       syncInfo = analisarSincronizacaoParaFormulario(schema, { oferta });
-      if (!syncInfo.compativeis.length) {
-        return { adicionadas: 0, ignoradas: syncInfo.ignoradas.length };
+
+      const enviadas = [];
+      const manuais = [];
+      const antigasSync = [];
+
+      for (const col of colunas) {
+        if (col.statusEnvio === 'enviado') {
+          enviadas.push(col);
+          continue;
+        }
+        const ehPlaceholderVazio =
+          col.origem === 'manual' &&
+          !col.respostas[qDisc?.entryId] &&
+          Object.keys(col.respostas).length === 0;
+        if (ehPlaceholderVazio) continue;
+
+        if (col.origem === 'manual') {
+          manuais.push(col);
+        } else {
+          antigasSync.push(col);
+        }
       }
 
-      const existentes = qDisc
-        ? new Set(colunas.map((c) => c.respostas[qDisc.entryId]).filter(Boolean))
-        : new Set();
+      const jaRepresentadas = new Set(
+        [...enviadas, ...manuais]
+          .map((c) => (qDisc ? c.respostas[qDisc.entryId] : ''))
+          .filter(Boolean)
+      );
 
-      if (substituirNaoEnviadas) {
-        const enviadas = colunas.filter((c) => c.statusEnvio === 'enviado');
-        const codEnviadas = qDisc
-          ? new Set(enviadas.map((c) => c.respostas[qDisc.entryId]).filter(Boolean))
-          : new Set();
-        const novas = syncInfo.compativeis
-          .filter((item) => !codEnviadas.has(item.disciplinaOpcao))
-          .map(criarColunaDeSync);
-        colunas = [...enviadas, ...novas];
-        notificar();
-        return { adicionadas: novas.length, ignoradas: syncInfo.ignoradas.length };
+      const mapaAntigasPorDisc = new Map();
+      for (const col of antigasSync) {
+        const discVal = qDisc ? col.respostas[qDisc.entryId] : '';
+        if (discVal && !mapaAntigasPorDisc.has(discVal)) {
+          mapaAntigasPorDisc.set(discVal, col);
+        }
       }
 
-      // Remove coluna inicial vazia única antes de inserir as sincronizadas
-      if (
-        colunas.length === 1 &&
-        colunas[0].origem === 'manual' &&
-        !colunas[0].respostas[qDisc?.entryId] &&
-        Object.keys(colunas[0].respostas).length === 0
-      ) {
-        colunas = [];
-      }
-
+      const novasSync = [];
+      const reutilizadasIds = new Set();
       let adicionadas = 0;
+      let mantidas = 0;
+
       for (const item of syncInfo.compativeis) {
-        if (existentes.has(item.disciplinaOpcao)) continue;
-        colunas.push(criarColunaDeSync(item));
-        existentes.add(item.disciplinaOpcao);
-        adicionadas++;
+        if (jaRepresentadas.has(item.disciplinaOpcao)) {
+          mantidas++;
+          continue;
+        }
+
+        const existente = mapaAntigasPorDisc.get(item.disciplinaOpcao);
+        if (existente) {
+          reutilizadasIds.add(existente.id);
+          existente.origem = item.origem;
+          existente.turmaNumero = item.turmaNumero || '';
+          existente.professoresSugeridos = item.professoresSugeridos || [];
+          if (qProf && !existente.respostas[qProf.entryId] && item.professorOpcao) {
+            existente.respostas[qProf.entryId] = item.professorOpcao;
+            existente.validada = !item.professorPrecisaValidar;
+          }
+          novasSync.push(existente);
+          mantidas++;
+        } else {
+          novasSync.push(criarColunaDeSync(item));
+          adicionadas++;
+        }
       }
 
-      if (adicionadas > 0) notificar();
-      return { adicionadas, ignoradas: syncInfo.ignoradas.length };
+      const removidas = antigasSync.filter((c) => !reutilizadasIds.has(c.id)).length;
+      const proximas = [...enviadas, ...novasSync, ...manuais];
+      colunas = proximas.length > 0 ? proximas : [criarColunaVazia()];
+
+      notificar();
+      return {
+        adicionadas,
+        removidas,
+        mantidas,
+        ignoradas: syncInfo.ignoradas.length,
+      };
     },
 
     adicionarColuna({ disciplina = '', professor = '' } = {}) {
@@ -414,6 +457,12 @@ export function criarStoreAvaliacao(schema, { oferta = null } = {}) {
         col.erroEnvio = '';
       }
       notificar();
+    },
+
+    limparTudo() {
+      colunas = [criarColunaVazia()];
+      notificar();
+      return colunas[0].id;
     },
 
     assinar(fn) {

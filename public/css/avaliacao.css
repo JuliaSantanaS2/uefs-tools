@@ -992,6 +992,45 @@ html[data-theme='dark'] .aval-tr:hover td {
   color: var(--brand-text);
 }
 
+/* Modal de limpeza */
+.aval-limpar-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.aval-limpar-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  text-align: left;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.aval-limpar-btn strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.aval-limpar-btn span {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.aval-limpar-btn:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.aval-limpar-btn--perigo:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.aval-limpar-btn--perigo strong {
+  color: var(--danger);
+}
+
 /* Mobile view (cards por aba) */
 .aval-mobile-wrap {
   display: none;
