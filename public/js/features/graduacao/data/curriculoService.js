@@ -1,6 +1,6 @@
 const URL_CURRICULO = 'data/curriculo_ecomp_073_2023.json';
 const URL_OPTATIVAS = 'data/optativas_ecomp.json';
-const URL_OFERTA = 'data/disciplinas_uefs_2026_2.json';
+const URL_OFERTA = 'data/horarios/disciplinas_uefs_2027_1.json';
 
 let cache = null;
 

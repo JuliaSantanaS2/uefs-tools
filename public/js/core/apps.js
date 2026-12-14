@@ -8,12 +8,12 @@ export const APLICACOES = [
     id: 'grade-semestral',
     titulo: 'Organizador de Grade Semestral',
     descricao:
-      'Monte sua grade de Engenharia de Computação (UEFS 2026.2), visualize a semana, detecte choques de horário, encontre turmas para horários vagos e exporte em PDF ou Google Agenda.',
+      'Monte sua grade de Engenharia de Computação (UEFS 2027.1), visualize a semana, detecte choques de horário, encontre turmas para horários vagos e exporte em PDF ou Google Agenda.',
     rota: '/grade',
     status: 'ativo',
     capa: 'assets/capa-grade-semestral.svg',
     capaEscura: 'assets/capa-grade-semestral-escuro.svg',
-    tags: ['Grade', 'UEFS 2026.2'],
+    tags: ['Grade', 'UEFS 2027.1'],
     destaque: 'var(--brand)',
   },
   {

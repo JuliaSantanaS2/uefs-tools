@@ -2,7 +2,7 @@ import { normalizarDados } from '../../grade/data/normalizer.js';
 
 const URL_SCHEMA_TEORICAS = 'data/avaliacao_ecomp_schema.json';
 const URL_SCHEMA_MI = 'data/avaliacao_mi_schema.json';
-const URL_OFERTA = 'data/disciplinas_uefs_2026_2.json';
+const URL_OFERTA = 'data/horarios/disciplinas_uefs_2026_2.json';
 const URL_CARGAS = 'data/cargas_horarias.json';
 
 let cacheBase = null;
