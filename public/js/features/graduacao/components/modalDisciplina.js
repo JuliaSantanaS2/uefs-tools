@@ -175,19 +175,23 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
           <div class="status-opcoes" role="group" aria-label="Situação da disciplina">
             ${STATUS_DISCIPLINA.map((s) => {
               const modCor = s.id === 'pendente' ? classePendenteVisual : s.id;
-              const rotulo =
+              const rotuloHtml =
                 s.id === 'pendente'
-                  ? comp.situacaoVisual === 'bloqueada'
-                    ? 'Não pode pegar'
-                    : 'Pode pegar'
-                  : s.nome;
+                  ? esc(
+                      comp.situacaoVisual === 'bloqueada'
+                        ? 'Não pode pegar'
+                        : 'Pode pegar'
+                    )
+                  : s.id === 'cursando'
+                    ? 'Cursando<br>(Semestre atual)'
+                    : esc(s.nome);
               return `
                 <button type="button"
                         class="status-btn status-btn--${modCor} ${comp.statusAtual === s.id ? 'is-ativo' : ''}"
                         data-acao="status" data-status="${s.id}"
                         aria-pressed="${comp.statusAtual === s.id}">
                   <span class="status-btn__bolinha"></span>
-                  <span>${esc(rotulo)}</span>
+                  <span>${rotuloHtml}</span>
                 </button>`;
             }).join('')}
           </div>
