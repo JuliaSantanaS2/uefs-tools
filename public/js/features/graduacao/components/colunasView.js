@@ -44,6 +44,13 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
       const bEdit = b.editavel ? 1 : 0;
       if (aEdit !== bEdit) return aEdit - bEdit;
 
+      const cmpCodigo = String(a.codigoExibicao ?? '').localeCompare(
+        String(b.codigoExibicao ?? ''),
+        'pt-BR',
+        { numeric: true, sensitivity: 'base' }
+      );
+      if (cmpCodigo !== 0) return cmpCodigo;
+
       return (ordemOriginal.get(a.id) ?? 0) - (ordemOriginal.get(b.id) ?? 0);
     });
   }
