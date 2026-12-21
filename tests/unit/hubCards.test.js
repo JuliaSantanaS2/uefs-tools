@@ -81,10 +81,11 @@ describe('Hub cards por tipo de curso', () => {
     }
   });
 
-  it('valida casos representativos: EComp, Agronomia e Direito', () => {
+  it('valida casos representativos: EComp, Agronomia, Direito e curso sem curriculo', () => {
     const ecompGrad = obterAplicacoesDoCurso(obterCursoPorId('ecomp')).find((a) => a.id === 'graduacao');
     const agroGrad = obterAplicacoesDoCurso(obterCursoPorId('agronomia')).find((a) => a.id === 'graduacao');
     const dirGrad = obterAplicacoesDoCurso(obterCursoPorId('direito')).find((a) => a.id === 'graduacao');
+    const dirMat = obterAplicacoesDoCurso(obterCursoPorId('direito')).find((a) => a.id === 'materiais');
 
     assert.equal(ecompGrad.emAtualizacao, false);
     assert.deepEqual(ecompGrad.tags, ['Fluxograma']);
@@ -93,9 +94,12 @@ describe('Hub cards por tipo de curso', () => {
     assert.deepEqual(agroGrad.tags, ['Fluxograma']);
     assert.ok(agroGrad.descricao.includes('Agronomia'));
 
-    assert.equal(dirGrad.emAtualizacao, true);
-    assert.ok(dirGrad.tags.includes('Semestres'));
-    assert.ok(dirGrad.tags.includes('Em breve'));
+    assert.equal(dirGrad.emAtualizacao, false);
+    assert.deepEqual(dirGrad.tags, ['Fluxograma']);
     assert.ok(dirGrad.descricao.includes('Direito'));
+
+    assert.equal(dirMat.emAtualizacao, true);
+    assert.ok(dirMat.tags.includes('Em breve'));
+    assert.ok(dirMat.descricao.includes('Direito'));
   });
 });
