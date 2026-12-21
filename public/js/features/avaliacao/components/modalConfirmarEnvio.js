@@ -33,7 +33,7 @@ export function abrirModalConfirmarEnvio({ store, aoConcluir }) {
         const st = estados.get(col.id) ?? { estado: 'aguardando', erro: '' };
         const linkPre = gerarLinkPrePreenchido(col, store.schema);
 
-        let badgeHtml = '';
+        let badgeHtml;
         if (fase === 'confirmacao') {
           badgeHtml = col.validada
             ? `<span class="badge badge--success">${icone('check')} Validada</span>`
@@ -73,7 +73,7 @@ export function abrirModalConfirmarEnvio({ store, aoConcluir }) {
     const totalEnviados = [...estados.values()].filter((s) => s.estado === 'enviado').length;
     const totalErros = [...estados.values()].filter((s) => s.estado === 'erro').length;
 
-    let rodapeHtml = '';
+    let rodapeHtml;
     if (fase === 'confirmacao') {
       rodapeHtml = `
         <button type="button" class="btn btn--ghost" data-acao="fechar">Voltar e revisar</button>
