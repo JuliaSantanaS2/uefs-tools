@@ -66,6 +66,7 @@
 /* Seção de aplicações */
 .hub-secao {
   flex: 1;
+  max-width: 900px;
 }
 .hub-secao__cabecalho {
   display: flex;
@@ -85,8 +86,11 @@
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
+}
+#card-avaliacao {
+  grid-column: 1;
 }
 
 /* Cards limpos de aplicativo */
@@ -336,6 +340,15 @@
   font-weight: 800;
   line-height: 1;
   color: var(--brand-text);
+}
+
+@media (max-width: 960px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #card-avaliacao {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 720px) {
