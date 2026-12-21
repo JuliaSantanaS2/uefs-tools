@@ -837,3 +837,27 @@ html[data-theme='dark'] .mat-cat--gabarito {
 .mat-cursos-multi__item:hover {
   background: var(--surface-2);
 }
+
+/* Correcao de tamanho do icone Previa na tabela e campo de adicionar link */
+.contrib-tabela__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--brand-text);
+  font-weight: 500;
+}
+.contrib-tabela__meta a svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.contrib-link-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.contrib-link-add .input {
+  flex: 1;
+  min-width: 220px;
+}

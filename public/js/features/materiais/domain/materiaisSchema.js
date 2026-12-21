@@ -57,41 +57,22 @@ export const EXTENSOES_BLOQUEADAS = new Set([
   'jar',
 ]);
 
-export const EXTENSOES_PERMITIDAS = new Set([
-  'pdf',
-  'doc',
-  'docx',
-  'ppt',
-  'pptx',
-  'odp',
-  'odt',
-  'ods',
-  'xls',
-  'xlsx',
-  'txt',
-  'md',
-  'csv',
-  'png',
-  'jpg',
-  'jpeg',
-  'webp',
-  'heic',
-  'zip',
-  'c',
-  'cpp',
-  'cc',
-  'h',
-  'hpp',
-  'py',
-  'java',
-  'sql',
-  'ipynb',
-  'js',
-  'ts',
-  'html',
-  'css',
-  'json',
-]);
+export const EXTENSOES_PERMITIDAS = new Set(['pdf']);
+
+export function validarUrlMaterial(url) {
+  const limpo = String(url ?? '').trim();
+  if (!limpo) return { ok: false, motivo: 'Informe um link válido (https://...).' };
+  let parsed;
+  try {
+    parsed = new URL(limpo);
+  } catch {
+    return { ok: false, motivo: 'Link inválido. Use uma URL completa (ex.: https://...).' };
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return { ok: false, motivo: 'Apenas links http:// ou https:// são permitidos.' };
+  }
+  return { ok: true, url: parsed.toString() };
+}
 
 const REGEX_PERIODO_LETIVO = /^20\d{2}\.[12]$/;
 
@@ -160,7 +141,7 @@ export function validarArquivoMaterial(
   if (!EXTENSOES_PERMITIDAS.has(ext)) {
     return {
       ok: false,
-      motivo: `Formato .${ext} não suportado. Envie PDF, Office, imagem, texto, ZIP ou código-fonte acadêmico.`,
+      motivo: `Formato .${ext} não permitido. Envie apenas arquivos PDF ou adicione um link externo.`,
     };
   }
   const maxBytes = maxTamanhoMb * 1024 * 1024;
@@ -190,18 +171,21 @@ export function calcularStatusCategorizacao({
   categoria,
   unidade,
 }) {
+  const cat = String(categoria ?? '').trim();
+  if (cat === 'livros') return 'categorizado';
+
   const discOk = Boolean(normalizarCodigoDisciplina(disciplina_codigo));
   const perOk = validarPeriodoLetivo(periodo_letivo).ok;
-  const catOk = IDS_CATEGORIAS_VALIDAS.has(String(categoria ?? '').trim());
+  const catOk = IDS_CATEGORIAS_VALIDAS.has(cat);
   const uniOk = IDS_UNIDADES_VALIDAS.has(String(unidade ?? '').trim());
   return discOk && perOk && catOk && uniOk ? 'categorizado' : 'sem_categoria';
 }
 
 /**
  * Monta a hierarquia padronizada de pastas e arquivo no Google Drive:
- * UEFS-Tools-Materiais/<curso_slug>/_sem-categoria/<arquivo>
- * ou
- * UEFS-Tools-Materiais/<curso_slug>/<disciplina>/<periodo>/<unidade>/<categoria>/<arquivo>
+ * - Livros: UEFS-Tools-Materiais/<curso_slug>/[<disciplina>/]livros/<arquivo>
+ * - Sem categoria: UEFS-Tools-Materiais/<curso_slug>/_sem-categoria/<arquivo>
+ * - Demais: UEFS-Tools-Materiais/<curso_slug>/<disciplina>/<periodo>/<unidade>/<categoria>/<arquivo>
  */
 export function montarCaminhoDrive(material, { sufixoUnico = '' } = {}) {
   const cursoSlug =
@@ -226,16 +210,29 @@ export function montarCaminhoDrive(material, { sufixoUnico = '' } = {}) {
     };
   }
 
-  const disc = normalizarCodigoDisciplina(material.disciplina_codigo) ?? '_sem-disciplina';
-  const periodo = validarPeriodoLetivo(material.periodo_letivo).ok
-    ? String(material.periodo_letivo).trim()
-    : '_sem-periodo';
-  const unidadePasta = PASTA_POR_UNIDADE[String(material.unidade).trim()] ?? 'geral';
+  const disc = normalizarCodigoDisciplina(material.disciplina_codigo);
   const categoria = IDS_CATEGORIAS_VALIDAS.has(String(material.categoria).trim())
     ? String(material.categoria).trim()
     : 'outros';
 
-  const pastas = [PASTA_RAIZ_DRIVE, cursoSlug, disc, periodo, unidadePasta, categoria];
+  if (categoria === 'livros') {
+    const pastas = disc
+      ? [PASTA_RAIZ_DRIVE, cursoSlug, disc, 'livros']
+      : [PASTA_RAIZ_DRIVE, cursoSlug, 'livros'];
+    return {
+      status_categorizacao: status,
+      pastas,
+      nomeArquivo,
+      caminhoCompleto: [...pastas, nomeArquivo].join('/'),
+    };
+  }
+
+  const periodo = validarPeriodoLetivo(material.periodo_letivo).ok
+    ? String(material.periodo_letivo).trim()
+    : '_sem-periodo';
+  const unidadePasta = PASTA_POR_UNIDADE[String(material.unidade).trim()] ?? 'geral';
+
+  const pastas = [PASTA_RAIZ_DRIVE, cursoSlug, disc ?? '_sem-disciplina', periodo, unidadePasta, categoria];
   return {
     status_categorizacao: status,
     pastas,
@@ -266,12 +263,17 @@ export function criarTituloPadraoArquivo(nomeArquivo) {
   return semExt.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Material sem título';
 }
 
-export function criarLinhaLote(arquivo, padroes = {}, idLinha = '') {
+export function criarLinhaLote(entrada, padroes = {}, idLinha = '') {
+  const ehLink = entrada?.tipo === 'link' || Boolean(entrada?.url);
   return {
     id: idLinha || `linha-${Math.random().toString(36).slice(2, 8)}`,
     marcada: true,
-    arquivo,
-    titulo: criarTituloPadraoArquivo(arquivo?.name ?? arquivo?.nome),
+    tipo: ehLink ? 'link' : 'arquivo',
+    arquivo: ehLink ? null : entrada,
+    url: ehLink ? String(entrada.url ?? '').trim() : '',
+    titulo: ehLink
+      ? String(entrada.titulo ?? entrada.url ?? 'Link de material').trim()
+      : criarTituloPadraoArquivo(entrada?.name ?? entrada?.nome),
     curso_slug: padroes.curso_slug ?? 'ecomp',
     disciplina_codigo: padroes.disciplina_codigo ?? '',
     periodo_letivo: padroes.periodo_letivo ?? '',

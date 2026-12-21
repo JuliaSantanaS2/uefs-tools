@@ -11,6 +11,7 @@ import {
   criarLinhaLote,
   validarArquivoMaterial,
   validarPeriodoLetivo,
+  validarUrlMaterial,
 } from '../domain/materiaisSchema.js';
 import { formatarTamanho } from '../domain/classifier.js';
 import { enviarMaterialBanco } from '../data/materiaisApi.js';
@@ -71,6 +72,25 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
     render();
   }
 
+  function adicionarLink(urlBruta, tituloBruto = '') {
+    const valid = validarUrlMaterial(urlBruta);
+    if (!valid.ok) {
+      erroGeral = valid.motivo;
+      render();
+      return false;
+    }
+    erroGeral = '';
+    const id = `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    const linha = criarLinhaLote(
+      { tipo: 'link', url: valid.url, titulo: tituloBruto || valid.url },
+      { curso_slug: barra.curso_slug },
+      id
+    );
+    linhas.push(linha);
+    render();
+    return true;
+  }
+
   function lerBarraDoDom() {
     barra.curso_slug = dialog.querySelector('#lote-curso')?.value || barra.curso_slug;
     barra.disciplina_codigo = dialog.querySelector('#lote-disc')?.value ?? barra.disciplina_codigo;
@@ -119,12 +139,20 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
         ${erroGeral ? `<p class="contrib-erro" role="alert">${icone('alerta')} <span>${esc(erroGeral)}</span></p>` : ''}
 
         <div class="contrib-dropzone" id="contrib-dropzone">
-          <input type="file" id="contrib-files" multiple hidden />
+          <input type="file" id="contrib-files" accept=".pdf,application/pdf" multiple hidden />
           <p class="contrib-dropzone__texto">
             ${icone('upload')}
-            <span>Arraste arquivos aqui ou <button type="button" class="link-btn" data-acao="escolher-arquivos" ${enviando ? 'disabled' : ''}>selecione do computador</button></span>
+            <span>Arraste arquivos PDF aqui ou <button type="button" class="link-btn" data-acao="escolher-arquivos" ${enviando ? 'disabled' : ''}>selecione do computador</button></span>
           </p>
-          <small>PDF, Office, imagens, ZIP e código-fonte (.c, .py, .java, .sql, .ipynb…) · até ${MAX_TAMANHO_ARQUIVO_MB_PADRAO} MB por arquivo</small>
+          <small>Apenas arquivos PDF (até ${MAX_TAMANHO_ARQUIVO_MB_PADRAO} MB por arquivo) ou adicione um link abaixo</small>
+        </div>
+
+        <div class="contrib-link-add">
+          <input type="url" id="contrib-link-url" class="input input--sm" placeholder="Cole um link (https://drive.google.com/..., GitHub, vídeo…)" ${enviando ? 'disabled' : ''} />
+          <input type="text" id="contrib-link-titulo" class="input input--sm" placeholder="Título do link (opcional)" ${enviando ? 'disabled' : ''} />
+          <button type="button" class="btn btn--sm" data-acao="adicionar-link" ${enviando ? 'disabled' : ''}>
+            ${icone('mais')} Adicionar link
+          </button>
         </div>
 
         ${
@@ -162,7 +190,12 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
               <tbody>
                 ${linhas
                   .map((l) => {
-                    const urlPreview = l.resultado?.urlVisualizacao || urlsLocais.get(l.id) || '';
+                    const urlPreview =
+                      l.resultado?.urlVisualizacao ||
+                      (l.tipo === 'link' ? l.url : urlsLocais.get(l.id)) ||
+                      '';
+                    const infoTam =
+                      l.tipo === 'link' ? 'Link externo' : formatarTamanho(l.arquivo?.size);
                     const statusCat = calcularStatusCategorizacao(l);
                     const badgeStatus =
                       l.statusEnvio === 'enviando'
@@ -181,7 +214,7 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
                         <td class="contrib-tabela__arq">
                           <input type="text" class="input input--sm" data-campo="titulo" value="${esc(l.titulo)}" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} />
                           <div class="contrib-tabela__meta">
-                            <span>${esc(formatarTamanho(l.arquivo.size))}</span>
+                            <span>${esc(infoTam)}</span>
                             ${
                               urlPreview
                                 ? `<a href="${esc(urlPreview)}" target="_blank" rel="noopener noreferrer">Prévia ${icone('externo')}</a>`
@@ -343,6 +376,13 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
       dialog.close();
     } else if (acao === 'escolher-arquivos') {
       dialog.querySelector('#contrib-files')?.click();
+    } else if (acao === 'adicionar-link') {
+      const urlEl = dialog.querySelector('#contrib-link-url');
+      const titEl = dialog.querySelector('#contrib-link-titulo');
+      if (adicionarLink(urlEl?.value, titEl?.value)) {
+        if (urlEl) urlEl.value = '';
+        if (titEl) titEl.value = '';
+      }
     } else if (acao === 'aplicar-todos') {
       lerBarraDoDom();
       linhas = aplicarEmLote(linhas, barra, { apenasMarcadas: false });

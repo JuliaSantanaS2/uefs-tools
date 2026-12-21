@@ -3,6 +3,7 @@ import {
   montarCaminhoDrive,
   validarArquivoMaterial,
   validarPeriodoLetivo,
+  validarUrlMaterial,
 } from '../../public/js/features/materiais/domain/materiaisSchema.js';
 import { enviarArquivoDrive, estaConfiguradoDrive } from '../_lib/driveClient.js';
 import { obterIpRequisicao, verificarRateLimit } from '../_lib/rateLimit.js';
@@ -73,16 +74,56 @@ export default async function handler(req, res) {
         );
       }
 
-      if (!estaConfiguradoSupabase() || !estaConfiguradoDrive()) {
+      if (!estaConfiguradoSupabase()) {
         return responderErro(
           res,
           503,
           'CONFIGURACAO_AUSENTE',
-          'Upload indisponível: configure Supabase e Google Drive API nas variáveis de ambiente do servidor.'
+          'Envio indisponível: configure o Supabase nas variáveis de ambiente do servidor.'
         );
       }
 
       const body = await lerJsonBody(req);
+      if (body.periodo_letivo) {
+        const per = validarPeriodoLetivo(body.periodo_letivo);
+        if (!per.ok) {
+          return responderErro(res, 400, 'PERIODO_INVALIDO', per.motivo);
+        }
+      }
+
+      if (body.urlLink) {
+        const validUrl = validarUrlMaterial(body.urlLink);
+        if (!validUrl.ok) {
+          return responderErro(res, 400, 'LINK_INVALIDO', validUrl.motivo);
+        }
+
+        const criadoLink = await inserirMaterial({
+          curso_slug: body.curso_slug || 'ecomp',
+          disciplina_codigo: body.disciplina_codigo,
+          periodo_letivo: body.periodo_letivo,
+          semestre_grade: body.semestre_grade ?? null,
+          categoria: body.categoria,
+          unidade: body.unidade,
+          titulo: String(body.titulo || validUrl.url).trim(),
+          drive_file_id: null,
+          url_visualizacao: validUrl.url,
+          url_download: validUrl.url,
+          mime_type: 'text/uri-list',
+          tamanho_bytes: 0,
+        });
+
+        return responderJson(res, 201, { item: criadoLink });
+      }
+
+      if (!estaConfiguradoDrive()) {
+        return responderErro(
+          res,
+          503,
+          'CONFIGURACAO_AUSENTE',
+          'Upload de PDF indisponível: configure o Google Drive API nas variáveis de ambiente do servidor.'
+        );
+      }
+
       const maxMb = Number(process.env.MATERIAIS_MAX_UPLOAD_MB || MAX_TAMANHO_ARQUIVO_MB_PADRAO);
       const buffer = Buffer.from(String(body.conteudoBase64 || ''), 'base64');
 
@@ -95,13 +136,6 @@ export default async function handler(req, res) {
       );
       if (!valid.ok) {
         return responderErro(res, 400, 'ARQUIVO_INVALIDO', valid.motivo);
-      }
-
-      if (body.periodo_letivo) {
-        const per = validarPeriodoLetivo(body.periodo_letivo);
-        if (!per.ok) {
-          return responderErro(res, 400, 'PERIODO_INVALIDO', per.motivo);
-        }
       }
 
       const sufixoUnico = Math.random().toString(36).slice(2, 6);

@@ -134,11 +134,11 @@ export async function inserirMaterial(registro) {
     categoria: registro.categoria || null,
     unidade: registro.unidade || null,
     titulo: registro.titulo,
-    drive_file_id: registro.drive_file_id,
+    drive_file_id: registro.drive_file_id ?? null,
     url_visualizacao: registro.url_visualizacao,
     url_download: registro.url_download,
     mime_type: registro.mime_type,
-    tamanho_bytes: registro.tamanho_bytes,
+    tamanho_bytes: registro.tamanho_bytes ?? 0,
     status_categorizacao: statusCategorizacao,
     status_moderacao: 'ativo',
   };
