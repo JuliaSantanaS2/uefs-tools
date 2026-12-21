@@ -8,6 +8,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ## [Não lançado]
 
 ### Adicionado
+- **graduacao**: suporte a múltiplos cursos da UEFS no Organizador da Graduação (`public/js/features/graduacao/`), exibindo **Árvore de Dependências + Planejamento por Semestres** para Engenharia da Computação e **apenas Planejamento por Semestres** para cursos sem árvore.
+  - Novo módulo puro `public/js/features/graduacao/domain/curriculoSchema.js` (`curriculoTemArvore`, `normalizarCurriculo`, `extrairMetadadosCurriculo`) com testes unitários em `tests/unit/curriculoSchema.test.js`.
+  - Isolamento de `localStorage` por curso em `public/js/shared/graduacaoStorage.js` (plano salvo e aba selecionada), preservando as chaves legadas de EComp (`ecomp-tools:graduacao:v1` e `ecomp-tools:graduacao:aba`).
+  - Exibição discreta de metadados de origem do currículo (`resolucao`, `ppc`, `ano`, `fonte`) e aviso de atualização curricular no rodapé.
+  - Suporte a `correquisitos`, `equivalencias` e `pre_requisitos` no schema normalizado e no modal da disciplina.
 - Configuração do ESLint (`eslint.config.js`) com regras de arquitetura e mensagens instrucionais:
   - Proíbe `document`, `window` e `localStorage` dentro de `public/js/features/*/domain/**/*.js`.
   - Impede `public/js/shared/**/*.js` de importar arquivos de `features/`.
