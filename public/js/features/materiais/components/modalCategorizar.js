@@ -75,7 +75,7 @@ export function abrirModalCategorizarMaterial({ item, aoSalvar }) {
           </label>
         </div>
         <p class="grad-modal__hint">
-          Status resultante: <strong>${pronto ? 'Categorizado' : 'Sem categoria (preencha todos os 4 campos)'}</strong>
+          Status resultante: <strong>${pronto ? 'Categorizado' : 'Sem categoria (preencha todos os 4 campos, ou escolha Livros)'}</strong>
         </p>
         <div class="modal__footer">
           <button type="button" class="btn btn--ghost" data-acao="fechar" ${salvando ? 'disabled' : ''}>Cancelar</button>

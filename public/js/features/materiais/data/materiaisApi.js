@@ -2,6 +2,7 @@ import {
   ROTULOS_CATEGORIAS,
   projetarMaterialPublico,
   validarArquivoMaterial,
+  validarUrlMaterial,
 } from '../domain/materiaisSchema.js';
 
 const API_BASE = '/api/materiais';
@@ -98,19 +99,33 @@ export async function buscarMateriaisBanco(filtros = {}) {
 }
 
 /**
- * Envia um único arquivo da tabela em lote para o Drive + Supabase.
+ * Envia um único item (PDF ou Link externo) da tabela em lote para o Drive + Supabase.
  */
 export async function enviarMaterialBanco(linha) {
-  const valid = validarArquivoMaterial(linha.arquivo);
-  if (!valid.ok) {
-    throw new Error(valid.motivo);
-  }
+  let bodyPayload;
 
-  const conteudoBase64 = await lerArquivoBase64(linha.arquivo);
-  const resp = await fetch(API_BASE, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  if (linha.tipo === 'link' || linha.url) {
+    const validUrl = validarUrlMaterial(linha.url);
+    if (!validUrl.ok) {
+      throw new Error(validUrl.motivo);
+    }
+    bodyPayload = {
+      curso_slug: linha.curso_slug || 'ecomp',
+      disciplina_codigo: linha.disciplina_codigo || null,
+      periodo_letivo: linha.periodo_letivo || null,
+      semestre_grade: linha.semestre_grade ?? null,
+      unidade: linha.unidade || null,
+      categoria: linha.categoria || null,
+      titulo: linha.titulo || validUrl.url,
+      urlLink: validUrl.url,
+    };
+  } else {
+    const valid = validarArquivoMaterial(linha.arquivo);
+    if (!valid.ok) {
+      throw new Error(valid.motivo);
+    }
+    const conteudoBase64 = await lerArquivoBase64(linha.arquivo);
+    bodyPayload = {
       curso_slug: linha.curso_slug || 'ecomp',
       disciplina_codigo: linha.disciplina_codigo || null,
       periodo_letivo: linha.periodo_letivo || null,
@@ -119,9 +134,15 @@ export async function enviarMaterialBanco(linha) {
       categoria: linha.categoria || null,
       titulo: linha.titulo || linha.arquivo.name,
       nomeArquivo: linha.arquivo.name,
-      mimeType: linha.arquivo.type || 'application/octet-stream',
+      mimeType: linha.arquivo.type || 'application/pdf',
       conteudoBase64,
-    }),
+    };
+  }
+
+  const resp = await fetch(API_BASE, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(bodyPayload),
   });
 
   const json = await resp.json().catch(() => ({}));
