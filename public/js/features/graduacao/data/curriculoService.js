@@ -1,39 +1,61 @@
-const URL_CURRICULO = 'data/curriculo_ecomp_073_2023.json';
-const URL_OPTATIVAS = 'data/optativas_ecomp.json';
-const URL_OFERTA = 'data/horarios/disciplinas_uefs_2027_1.json';
+import { normalizarCurriculo } from '../domain/curriculoSchema.js';
 
-let cache = null;
+const URL_CURRICULO_ECOMP = 'data/curriculo_ecomp_073_2023.json';
+const URL_OPTATIVAS_ECOMP = 'data/optativas_ecomp.json';
+const URL_OFERTA_ECOMP = 'data/horarios/disciplinas_uefs_2027_1.json';
+
+const cachePorCurso = new Map();
 
 /**
- * Carrega o currículo oficial (Resolução 073/2023) e monta o catálogo completo
- * de optativas/UCE combinando o catálogo do curso com as disciplinas ofertadas.
+ * Carrega o currículo do curso informado (normalizado para suportar cursos
+ * com árvore de dependências e cursos apenas com planejamento por semestres).
  */
-export function carregarCurriculo() {
-  if (!cache) {
-    const reqCurriculo = fetch(URL_CURRICULO).then((resp) => {
+export function carregarCurriculo(curso) {
+  const cursoId = curso?.id || 'ecomp';
+  const cfg = curso?.curriculo;
+  const urlCurriculo = cfg?.url || (cursoId === 'ecomp' ? URL_CURRICULO_ECOMP : null);
+
+  if (!urlCurriculo) {
+    return Promise.reject(new Error(`Currículo não configurado para ${curso?.nome || cursoId}.`));
+  }
+
+  const chaveCache = `${cursoId}:${urlCurriculo}`;
+  if (!cachePorCurso.has(chaveCache)) {
+    const urlOptativas = cfg?.urlOptativas ?? (cursoId === 'ecomp' ? URL_OPTATIVAS_ECOMP : null);
+    const urlOferta = cfg?.urlOferta ?? (cursoId === 'ecomp' ? URL_OFERTA_ECOMP : null);
+
+    const reqCurriculo = fetch(urlCurriculo).then((resp) => {
       if (!resp.ok) throw new Error(`Falha ao carregar currículo (HTTP ${resp.status})`);
       return resp.json();
     });
 
-    const reqOptativas = fetch(URL_OPTATIVAS)
-      .then((resp) => (resp.ok ? resp.json() : null))
-      .catch(() => null);
+    const reqOptativas = urlOptativas
+      ? fetch(urlOptativas)
+          .then((resp) => (resp.ok ? resp.json() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
 
-    const reqOferta = fetch(URL_OFERTA)
-      .then((resp) => (resp.ok ? resp.json() : null))
-      .catch(() => null);
+    const reqOferta = urlOferta
+      ? fetch(urlOferta)
+          .then((resp) => (resp.ok ? resp.json() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
 
-    cache = Promise.all([reqCurriculo, reqOptativas, reqOferta])
-      .then(([curriculo, optativasBase, oferta]) => {
+    const promessa = Promise.all([reqCurriculo, reqOptativas, reqOferta])
+      .then(([curriculoBruto, optativasBase, oferta]) => {
+        const curriculo = normalizarCurriculo(curriculoBruto, curso);
         const catalogoOptativas = montarCatalogoOptativas(optativasBase, oferta);
         return { curriculo, catalogoOptativas };
       })
       .catch((erro) => {
-        cache = null;
+        cachePorCurso.delete(chaveCache);
         throw erro;
       });
+
+    cachePorCurso.set(chaveCache, promessa);
   }
-  return cache;
+
+  return cachePorCurso.get(chaveCache);
 }
 
 export function montarCatalogoOptativas(optativasBase, oferta) {

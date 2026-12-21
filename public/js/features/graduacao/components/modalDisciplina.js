@@ -328,6 +328,26 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
                 : `<p class="grad-modal__vazio">Nenhuma disciplina depende desta (pode ficar em Pendentes se desejar).</p>`
             }
           </div>
+          ${
+            comp.correquisitos?.length
+              ? `<div>
+                  <span class="field__label">Correquisitos</span>
+                  <div class="grad-modal__chips">${comp.correquisitos
+                    .map((c) => `<span class="badge">${esc(c)}</span>`)
+                    .join('')}</div>
+                </div>`
+              : ''
+          }
+          ${
+            comp.equivalencias?.length
+              ? `<div>
+                  <span class="field__label">Equivalências</span>
+                  <div class="grad-modal__chips">${comp.equivalencias
+                    .map((eq) => `<span class="badge">${esc(eq)}</span>`)
+                    .join('')}</div>
+                </div>`
+              : ''
+          }
         </div>`
         }
       </div>
