@@ -74,7 +74,8 @@ export function salvarSelecoes(selecoes, semestreId = '2026.2') {
   }
 }
 
-export function contarSelecoesSalvas(semestreId = '2026.2') {
+export function contarSelecoesSalvas(semestreId = '2026.2', cursoId = 'ecomp') {
+  if (cursoId && cursoId !== 'ecomp') return 0;
   return carregarSelecoes(semestreId).length;
 }
 

@@ -3,6 +3,8 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../hub/cursoEmAtualizacaoView.js';
 import { carregarPlanoSalvo } from '../graduacao/data/storage.js';
 import {
   HORARIOS_DISPONIVEIS,
@@ -36,6 +38,16 @@ const CHAVE_LATERAL = 'ecomp-tools:grade:lateral-recolhida';
 const CHAVE_SYNC = 'ecomp-tools:grade:sync-graduacao';
 
 export async function montarGrade(raiz) {
+  const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'grade')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Organizador de Grade Semestral',
+      descricaoFerramenta: 'horários e turmas',
+    });
+    return;
+  }
+
   const view = document.createElement('div');
   view.className = 'grade';
   view.innerHTML = `

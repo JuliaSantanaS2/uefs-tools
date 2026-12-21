@@ -34,7 +34,8 @@ export function salvarPlano(estado) {
   }
 }
 
-export function contarDisciplinasConcluidasSalvas() {
+export function contarDisciplinasConcluidasSalvas(cursoId = 'ecomp') {
+  if (cursoId && cursoId !== 'ecomp') return 0;
   const salvo = carregarPlanoSalvo();
   if (!salvo?.status) return 0;
   return Object.values(salvo.status).filter((s) => s === 'concluida').length;
