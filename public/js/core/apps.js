@@ -30,13 +30,15 @@ export const APLICACOES = [
     descricao:
       'Visualize a árvore de dependências da Engenharia da Computação (Resolução 073/2023), planeje seus semestres arrastando disciplinas com validação de pré-requisitos e exporte em PDF.',
     descricaoGenerica: (curso) =>
-      `Visualize a árvore de dependências de ${curso.nome}, planeje seus semestres arrastando disciplinas com validação de pré-requisitos e exporte em PDF.`,
+      cursoTemRecurso(curso, 'graduacao')
+        ? `Planeje seus semestres no currículo de ${curso.nome} arrastando disciplinas com validação de pré-requisitos e exporte em PDF.`
+        : `Planeje os semestres da graduação de ${curso.nome} com validação de pré-requisitos e exporte em PDF.`,
     rota: '/graduacao',
     status: 'ativo',
     capa: 'assets/capa-graduacao.svg',
     capaEscura: 'assets/capa-graduacao-escuro.svg',
     tags: ['Fluxograma'],
-    tagsGenericas: ['Fluxograma', 'Em breve'],
+    tagsGenericas: ['Semestres', 'Em breve'],
     destaque: 'var(--brand)',
   },
   {
