@@ -2,6 +2,8 @@ import { esc, debounce, pluralizar } from '../../shared/dom.js';
 import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import {
   buscarAcervoRemoto,
   lerAcervoEmCacheLocal,
@@ -21,6 +23,16 @@ import { abrirModalPreviewMaterial } from './components/modalPreview.js';
 import { abrirModalContribuir } from './components/modalContribuir.js';
 
 export async function montarMateriais(raiz) {
+  const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'materiais')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Banco de Materiais',
+      descricaoFerramenta: 'materiais e provas antigas',
+    });
+    return;
+  }
+
   const view = document.createElement('div');
   view.className = 'mat';
   raiz.appendChild(view);

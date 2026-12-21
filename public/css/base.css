@@ -191,7 +191,7 @@ img {
 }
 
 ::selection {
-  background: rgba(0, 74, 143, 0.18);
+  background: var(--brand-soft);
 }
 
 /* Scrollbar */

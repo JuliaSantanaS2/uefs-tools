@@ -45,7 +45,10 @@ export function navegarPara(caminho) {
 }
 
 function atualizarMeta(rota) {
-  document.title = rota.titulo;
+  const titulo = typeof rota.titulo === 'function' ? rota.titulo() : rota.titulo;
+  const descricao =
+    typeof rota.descricao === 'function' ? rota.descricao() : rota.descricao;
+  document.title = titulo;
   const meta = document.querySelector('meta[name="description"]');
-  if (meta && rota.descricao) meta.setAttribute('content', rota.descricao);
+  if (meta && descricao) meta.setAttribute('content', descricao);
 }

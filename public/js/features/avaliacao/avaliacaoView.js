@@ -3,6 +3,8 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import { carregarBaseAvaliacao } from './data/avaliacaoService.js';
 import {
   carregarAbaOficialSalva,
@@ -21,6 +23,17 @@ import { abrirModalLimpar } from './components/modalLimpar.js';
  * View principal da aplicação de Avaliação em Lote (estilo planilha).
  */
 export async function montarAvaliacao(raiz) {
+  const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'avaliacao')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Avaliação de Disciplinas',
+      descricaoFerramenta: 'avaliação semestral',
+      exclusivoEcomp: true,
+    });
+    return;
+  }
+
   const view = document.createElement('div');
   view.className = 'aval';
   view.innerHTML = `

@@ -3,6 +3,8 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import { carregarCurriculo } from './data/curriculoService.js';
 import { criarStoreGraduacao } from './data/store.js';
 import { calcularProgressoCurso } from './domain/semestres.js';
@@ -16,6 +18,16 @@ import { abrirModalExportarGraduacao } from './export/pdfExporter.js';
 const CHAVE_ABA = 'ecomp-tools:graduacao:aba';
 
 export async function montarGraduacao(raiz) {
+  const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'graduacao')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Organizador da Graduação',
+      descricaoFerramenta: 'currículo e árvore de dependências',
+    });
+    return;
+  }
+
   const view = document.createElement('div');
   view.className = 'grad';
   view.innerHTML = `

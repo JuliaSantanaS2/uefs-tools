@@ -25,7 +25,16 @@ export function aplicarTema(tema, { persistir = true } = {}) {
   document.documentElement.dataset.theme = normalizado;
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', COR_META[normalizado]);
+  if (meta) {
+    if (normalizado === 'dark') {
+      meta.setAttribute('content', COR_META.dark);
+    } else {
+      const corAtual = getComputedStyle(document.documentElement)
+        .getPropertyValue('--brand')
+        .trim();
+      meta.setAttribute('content', corAtual || COR_META.light);
+    }
+  }
 
   if (persistir) {
     try {
