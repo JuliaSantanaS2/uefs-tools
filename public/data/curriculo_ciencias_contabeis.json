@@ -1,10 +1,10 @@
 {
   "curso": "Ciências Contábeis",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 572 DE 31/10/80 D.O.U. 04/11/80.",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:22)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 1976,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 1976.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 8,
   "componentes": [
@@ -540,5 +540,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 572 DE 31/10/80 D.O.U. 04/11/80.",
+  "curriculo": "1976.1",
+  "prerequisitos_incompletos": true
 }

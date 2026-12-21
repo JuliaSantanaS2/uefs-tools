@@ -1,10 +1,10 @@
 {
   "curso": "Medicina",
   "instituicao": "UEFS",
-  "resolucao": "RENOVAÇÃO DE RECONHECIMENTO: DECRETO ESTADUAL Nº 18.694 DE 08/11/2018 - D.O.E. 13/11/2018.",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:45)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2003,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2003.0). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 6,
   "componentes": [
@@ -514,5 +514,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RENOVAÇÃO DE RECONHECIMENTO: DECRETO ESTADUAL Nº 18.694 DE 08/11/2018 - D.O.E. 13/11/2018.",
+  "curriculo": "2003.0",
+  "prerequisitos_incompletos": true
 }

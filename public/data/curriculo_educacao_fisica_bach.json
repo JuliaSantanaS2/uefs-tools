@@ -2,9 +2,9 @@
   "curso": "Educação Física (Bacharelado)",
   "instituicao": "UEFS",
   "resolucao": "RESOLUÇÃO CONSEPE Nº 090 / 2026 · RESOLUÇÃO CONSU Nº 061 / 2026",
-  "fonte": "SAGRES Acadêmico (emissão 24/11/2026 11:08)",
+  "fonte": "SAGRES Acadêmico (emissão 24/11/2026)",
   "ano": 2027,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2027.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 8,
   "componentes": [
@@ -540,5 +540,7 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "curriculo": "2027.1",
+  "prerequisitos_incompletos": true
 }

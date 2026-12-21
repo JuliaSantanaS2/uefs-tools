@@ -1,10 +1,10 @@
 {
   "curso": "Farmácia",
   "instituicao": "UEFS",
-  "resolucao": "RENOVAÇÃO DE RECONHECIMENTO: DECRETO ESTADUAL Nº 18.397 DE 17/05/2018 - D.O.E. 18/05/2018",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:33)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2011,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2011.2). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 10,
   "componentes": [
@@ -661,5 +661,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RENOVAÇÃO DE RECONHECIMENTO: DECRETO ESTADUAL Nº 18.397 DE 17/05/2018 - D.O.E. 18/05/2018",
+  "curriculo": "2011.2",
+  "prerequisitos_incompletos": true
 }

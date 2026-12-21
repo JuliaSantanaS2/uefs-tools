@@ -1,70 +1,654 @@
 {
   "curso": "Administração",
   "instituicao": "UEFS",
-  "resolucao": "Resolução CONSEPE 151/2018 (Currículo 2019.1)",
+  "resolucao": "Resolução CONSEPE 151/2018",
   "ppc": "PPC Bacharelado em Administração (2018)",
   "fonte": "SAGRES Acadêmico (emissão 04/06/2022) e PPC Bacharelado em Administração (2018)",
   "ano": 2019,
-  "observacao": "ResCONSEPE1512018.pdf está escaneado sem texto extraível; pré-requisitos e equivalências foram conferidos pelo anexo da resolução no PPC (p. 180-182). EXA100 e CIS486 adotam 60h conforme SAGRES 2022 (corrigindo erro tipográfico do PPC). Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": "ResCONSEPE1512018.pdf está escaneado sem texto extraível; pré-requisitos e equivalências foram conferidos pelo anexo da resolução no PPC (p. 180-182). EXA100 e CIS486 adotam 60h conforme SAGRES 2022 (corrigindo erro tipográfico do PPC).",
   "tem_arvore": false,
   "total_semestres_padrao": 9,
   "componentes": [
-    { "id": "CHF310", "codigo": "CHF310", "nome": "Introdução à Filosofia, Ética e Lógica", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["CHF505"] },
-    { "id": "CIS381", "codigo": "CIS381", "nome": "Contabilidade Geral I", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS382", "codigo": "CIS382", "nome": "Introdução à Macroeconomia", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["CIS201"] },
-    { "id": "CIS383", "codigo": "CIS383", "nome": "Fundamentos da Administração", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA100", "codigo": "EXA100", "nome": "Matemática Aplicada à Administração", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "LET287", "codigo": "LET287", "nome": "Comunicação Empresarial", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CHF325", "codigo": "CHF325", "nome": "Psicologia Organizacional e do Trabalho", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS384", "codigo": "CIS384", "nome": "Contabilidade Geral II", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": ["CIS381"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS385", "codigo": "CIS385", "nome": "Introdução à Microeconomia", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS386", "codigo": "CIS386", "nome": "Teoria da Administração", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": ["CIS383"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS387", "codigo": "CIS387", "nome": "Estado, Governo e Sociedade", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA236", "codigo": "EXA236", "nome": "Matemática Financeira Aplicada à Administração", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CHF326", "codigo": "CHF326", "nome": "Estudos Sociológicos Aplicados à Administração", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["CHF211"] },
-    { "id": "CIS388", "codigo": "CIS388", "nome": "Economia Brasileira e Contemporânea", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["CIS382", "CIS387"], "correquisitos": [], "equivalencias": ["CIS209"] },
-    { "id": "CIS389", "codigo": "CIS389", "nome": "Sistemas, Métodos e Processos", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["CIS386"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS390", "codigo": "CIS390", "nome": "Administração de Recursos Materiais e Patrimoniais", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["CIS386", "CIS384"], "correquisitos": [], "equivalencias": ["CIS304"] },
-    { "id": "EXA237", "codigo": "EXA237", "nome": "Estatística Aplicada à Administração I", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["EXA100"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS391", "codigo": "CIS391", "nome": "Contabilidade de Custos", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["CIS384"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS392", "codigo": "CIS392", "nome": "Direito Trabalhista e Previdenciário", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["CIS387"], "correquisitos": [], "equivalencias": ["CIS111"] },
-    { "id": "CIS393", "codigo": "CIS393", "nome": "Administração de Sistemas de Informações", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["CIS389"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS394", "codigo": "CIS394", "nome": "Administração Financeira I", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["EXA236", "EXA237"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS395", "codigo": "CIS395", "nome": "Administração de Marketing I", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["CIS386"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA238", "codigo": "EXA238", "nome": "Estatística Aplicada à Administração II", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["EXA237"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS396", "codigo": "CIS396", "nome": "Administração Financeira II", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["CIS394"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS397", "codigo": "CIS397", "nome": "Gestão e Desenvolvimento de Pessoas I", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["CHF325"], "correquisitos": [], "equivalencias": ["CIS343"] },
-    { "id": "CIS398", "codigo": "CIS398", "nome": "Direito Empresarial", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["CIS387"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS400", "codigo": "CIS400", "nome": "Administração de Marketing II", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["CIS395"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS417", "codigo": "CIS417", "nome": "Administração da Produção e Operações I", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["CIS390", "EXA238"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA239", "codigo": "EXA239", "nome": "Pesquisa Operacional A", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["EXA238"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS418", "codigo": "CIS418", "nome": "Administração da Produção e Operações II", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["CIS417"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS464", "codigo": "CIS464", "nome": "Administração Logística", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["CIS417"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS465", "codigo": "CIS465", "nome": "Gestão e Desenvolvimento de Pessoas II", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["CIS397"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS466", "codigo": "CIS466", "nome": "Gestão Orçamentária Empresarial", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["CIS396"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS467", "codigo": "CIS467", "nome": "Direito Administrativo", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["CIS387"], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_1", "codigo": null, "nome": "Componente Optativo I", "nome_curto": "Optativa I", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS468", "codigo": "CIS468", "nome": "Administração de Projetos", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["CIS418"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS469", "codigo": "CIS469", "nome": "Políticas Públicas e Gestão Governamental", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["CIS388"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS473", "codigo": "CIS473", "nome": "Direito Tributário", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["CIS467"], "correquisitos": [], "equivalencias": ["CIS109"] },
-    { "id": "CIS474", "codigo": "CIS474", "nome": "Técnicas e Métodos de Pesquisa em Administração", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["CIS339"] },
-    { "id": "OPT_2", "codigo": null, "nome": "Componente Optativo II", "nome_curto": "Optativa II", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS475", "codigo": "CIS475", "nome": "Gestão da Inovação e Tecnologia", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["CIS393"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS476", "codigo": "CIS476", "nome": "Orçamento e Finanças Públicas", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["CIS396", "CIS473"], "correquisitos": [], "equivalencias": ["CIS340"] },
-    { "id": "CIS477", "codigo": "CIS477", "nome": "Processos e Análise de Decisão", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["CIS386", "EXA239"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS478", "codigo": "CIS478", "nome": "Trabalho de Curso I", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["CIS474"], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_3", "codigo": null, "nome": "Componente Optativo III", "nome_curto": "Optativa III", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "CIS479", "codigo": "CIS479", "nome": "Estudos Organizacionais", "carga_horaria": 60, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["CIS389"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS485", "codigo": "CIS485", "nome": "Gestão Estratégica", "carga_horaria": 60, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["CIS386"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS486", "codigo": "CIS486", "nome": "Empreendedorismo", "carga_horaria": 60, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["CIS388", "CIS398"], "correquisitos": [], "equivalencias": [] },
-    { "id": "CIS487", "codigo": "CIS487", "nome": "Trabalho de Curso II", "carga_horaria": 120, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["CIS478"], "correquisitos": [], "equivalencias": [] }
-  ]
+    {
+      "id": "CHF310",
+      "codigo": "CHF310",
+      "nome": "Introdução à Filosofia, Ética e Lógica",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "CHF505"
+      ]
+    },
+    {
+      "id": "CIS381",
+      "codigo": "CIS381",
+      "nome": "Contabilidade Geral I",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS382",
+      "codigo": "CIS382",
+      "nome": "Introdução à Macroeconomia",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS201"
+      ]
+    },
+    {
+      "id": "CIS383",
+      "codigo": "CIS383",
+      "nome": "Fundamentos da Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA100",
+      "codigo": "EXA100",
+      "nome": "Matemática Aplicada à Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET287",
+      "codigo": "LET287",
+      "nome": "Comunicação Empresarial",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF325",
+      "codigo": "CHF325",
+      "nome": "Psicologia Organizacional e do Trabalho",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS384",
+      "codigo": "CIS384",
+      "nome": "Contabilidade Geral II",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS381"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS385",
+      "codigo": "CIS385",
+      "nome": "Introdução à Microeconomia",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS386",
+      "codigo": "CIS386",
+      "nome": "Teoria da Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS383"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS387",
+      "codigo": "CIS387",
+      "nome": "Estado, Governo e Sociedade",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA236",
+      "codigo": "EXA236",
+      "nome": "Matemática Financeira Aplicada à Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF326",
+      "codigo": "CHF326",
+      "nome": "Estudos Sociológicos Aplicados à Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "CHF211"
+      ]
+    },
+    {
+      "id": "CIS388",
+      "codigo": "CIS388",
+      "nome": "Economia Brasileira e Contemporânea",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS382",
+        "CIS387"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS209"
+      ]
+    },
+    {
+      "id": "CIS389",
+      "codigo": "CIS389",
+      "nome": "Sistemas, Métodos e Processos",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS386"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS390",
+      "codigo": "CIS390",
+      "nome": "Administração de Recursos Materiais e Patrimoniais",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS386",
+        "CIS384"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS304"
+      ]
+    },
+    {
+      "id": "EXA237",
+      "codigo": "EXA237",
+      "nome": "Estatística Aplicada à Administração I",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA100"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS391",
+      "codigo": "CIS391",
+      "nome": "Contabilidade de Custos",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS384"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS392",
+      "codigo": "CIS392",
+      "nome": "Direito Trabalhista e Previdenciário",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS387"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS111"
+      ]
+    },
+    {
+      "id": "CIS393",
+      "codigo": "CIS393",
+      "nome": "Administração de Sistemas de Informações",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS389"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS394",
+      "codigo": "CIS394",
+      "nome": "Administração Financeira I",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA236",
+        "EXA237"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS395",
+      "codigo": "CIS395",
+      "nome": "Administração de Marketing I",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS386"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA238",
+      "codigo": "EXA238",
+      "nome": "Estatística Aplicada à Administração II",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA237"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS396",
+      "codigo": "CIS396",
+      "nome": "Administração Financeira II",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS394"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS397",
+      "codigo": "CIS397",
+      "nome": "Gestão e Desenvolvimento de Pessoas I",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CHF325"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS343"
+      ]
+    },
+    {
+      "id": "CIS398",
+      "codigo": "CIS398",
+      "nome": "Direito Empresarial",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS387"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS400",
+      "codigo": "CIS400",
+      "nome": "Administração de Marketing II",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS395"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS417",
+      "codigo": "CIS417",
+      "nome": "Administração da Produção e Operações I",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS390",
+        "EXA238"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA239",
+      "codigo": "EXA239",
+      "nome": "Pesquisa Operacional A",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA238"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS418",
+      "codigo": "CIS418",
+      "nome": "Administração da Produção e Operações II",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS417"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS464",
+      "codigo": "CIS464",
+      "nome": "Administração Logística",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS417"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS465",
+      "codigo": "CIS465",
+      "nome": "Gestão e Desenvolvimento de Pessoas II",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS397"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS466",
+      "codigo": "CIS466",
+      "nome": "Gestão Orçamentária Empresarial",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS396"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS467",
+      "codigo": "CIS467",
+      "nome": "Direito Administrativo",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS387"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_1",
+      "codigo": null,
+      "nome": "Componente Optativo I",
+      "nome_curto": "Optativa I",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS468",
+      "codigo": "CIS468",
+      "nome": "Administração de Projetos",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS418"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS469",
+      "codigo": "CIS469",
+      "nome": "Políticas Públicas e Gestão Governamental",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS388"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS473",
+      "codigo": "CIS473",
+      "nome": "Direito Tributário",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS467"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS109"
+      ]
+    },
+    {
+      "id": "CIS474",
+      "codigo": "CIS474",
+      "nome": "Técnicas e Métodos de Pesquisa em Administração",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS339"
+      ]
+    },
+    {
+      "id": "OPT_2",
+      "codigo": null,
+      "nome": "Componente Optativo II",
+      "nome_curto": "Optativa II",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS475",
+      "codigo": "CIS475",
+      "nome": "Gestão da Inovação e Tecnologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS393"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS476",
+      "codigo": "CIS476",
+      "nome": "Orçamento e Finanças Públicas",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS396",
+        "CIS473"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "CIS340"
+      ]
+    },
+    {
+      "id": "CIS477",
+      "codigo": "CIS477",
+      "nome": "Processos e Análise de Decisão",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS386",
+        "EXA239"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS478",
+      "codigo": "CIS478",
+      "nome": "Trabalho de Curso I",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS474"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_3",
+      "codigo": null,
+      "nome": "Componente Optativo III",
+      "nome_curto": "Optativa III",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS479",
+      "codigo": "CIS479",
+      "nome": "Estudos Organizacionais",
+      "carga_horaria": 60,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS389"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS485",
+      "codigo": "CIS485",
+      "nome": "Gestão Estratégica",
+      "carga_horaria": 60,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS386"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS486",
+      "codigo": "CIS486",
+      "nome": "Empreendedorismo",
+      "carga_horaria": 60,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS388",
+        "CIS398"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS487",
+      "codigo": "CIS487",
+      "nome": "Trabalho de Curso II",
+      "carga_horaria": 120,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "CIS478"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    }
+  ],
+  "curriculo": "2019.1"
 }

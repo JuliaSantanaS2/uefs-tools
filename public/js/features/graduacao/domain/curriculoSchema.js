@@ -84,8 +84,10 @@ export function normalizarCurriculo(bruto, curso = null) {
     instituicao: String(bruto?.instituicao ?? 'UEFS').trim(),
     resolucao: bruto?.resolucao ? String(bruto.resolucao).trim() : '',
     ppc: bruto?.ppc ? String(bruto.ppc).trim() : '',
+    curriculo: bruto?.curriculo ? String(bruto.curriculo).trim() : '',
     fonte: bruto?.fonte ? String(bruto.fonte).trim() : '',
     ano: bruto?.ano != null && String(bruto.ano).trim() !== '' ? String(bruto.ano).trim() : '',
+    prerequisitos_incompletos: Boolean(bruto?.prerequisitos_incompletos),
     observacao: bruto?.observacao ? String(bruto.observacao).trim() : '',
     tem_arvore: temArvore,
     total_semestres_padrao: totalSemestresPadrao,
@@ -93,21 +95,59 @@ export function normalizarCurriculo(bruto, curso = null) {
   };
 }
 
+function limparHorarioEmissao(fonte) {
+  return String(fonte ?? '')
+    .replace(/(\d{2}\/\d{2}\/\d{4})\s+\d{2}:\d{2}/g, '$1')
+    .trim();
+}
+
+function garantirPontoFinal(texto) {
+  const limpo = String(texto ?? '').trim();
+  if (!limpo) return '';
+  return /[.!?]$/.test(limpo) ? limpo : `${limpo}.`;
+}
+
 /**
- * Extrai metadados de origem do currículo para exibição discreta na UI e PDF.
+ * Extrai metadados de origem do currículo para exibição discreta na UI e PDF,
+ * evitando repetição de ano/fonte, horários de emissão e pontuação duplicada.
  */
 export function extrairMetadadosCurriculo(curriculo) {
   const partes = [];
-  if (curriculo?.resolucao) partes.push(curriculo.resolucao);
-  if (curriculo?.ppc && curriculo.ppc !== curriculo.resolucao) partes.push(curriculo.ppc);
-  if (curriculo?.ano) partes.push(`Ano ${curriculo.ano}`);
-  if (curriculo?.fonte) partes.push(`Fonte: ${curriculo.fonte}`);
+  const resolucao = String(curriculo?.resolucao ?? '').trim();
+  const ppc = String(curriculo?.ppc ?? '').trim();
+  const idCurriculo = String(curriculo?.curriculo ?? '').trim();
+  const ano = curriculo?.ano != null ? String(curriculo.ano).trim() : '';
+  const fonte = limparHorarioEmissao(curriculo?.fonte);
+
+  if (resolucao) partes.push(resolucao);
+  if (ppc && ppc !== resolucao) partes.push(ppc);
+  if (idCurriculo && !resolucao.includes(idCurriculo)) {
+    partes.push(`Currículo ${idCurriculo}`);
+  }
+  if (ano && !resolucao.includes(ano) && !idCurriculo.includes(ano) && !ppc.includes(ano)) {
+    partes.push(`Ano ${ano}`);
+  }
+  if (fonte) {
+    partes.push(`Fonte: ${fonte}`);
+  }
+
+  const resumo = partes.join(' · ');
+  let aviso;
+  if (curriculo?.prerequisitos_incompletos) {
+    aviso =
+      'Pré-requisitos e correquisitos podem estar incompletos nessa listagem; dados sujeitos a atualizações curriculares posteriores.';
+  } else if (curriculo?.observacao) {
+    aviso = `${garantirPontoFinal(curriculo.observacao)} Dados sujeitos a atualizações curriculares posteriores.`;
+  } else {
+    aviso = 'Dados curriculares sujeitos a alterações e atualizações posteriores.';
+  }
+
+  const linhaRodape = resumo ? `${garantirPontoFinal(resumo)} ${aviso}` : aviso;
 
   return {
     partes,
-    resumo: partes.join(' · '),
-    aviso:
-      curriculo?.observacao ||
-      'Dados curriculares sujeitos a alterações e atualizações posteriores.',
+    resumo,
+    aviso,
+    linhaRodape,
   };
 }

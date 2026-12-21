@@ -1,83 +1,764 @@
 {
   "curso": "Ciências Biológicas (Licenciatura)",
   "instituicao": "UEFS",
-  "resolucao": "Portaria Ministerial nº 346/1994 (Currículo 2021.2)",
+  "resolucao": null,
   "ppc": "PPC Licenciatura em Ciências Biológicas (2018)",
   "fonte": "SAGRES Acadêmico (emissão 04/06/2022) e PPC Licenciatura em Ciências Biológicas (2018)",
   "ano": 2021,
-  "observacao": "Códigos oficiais e semestralização seguem o SAGRES 2022 (Currículo 2021.2), refletindo atualizações de código frente ao PPC 2018 (BIO164, BIO165, BIO166, BIO172, EDU651, BIO167, BIO168, BIO169, BIO170, BIO544, BIO171, BIO285). Optativas (120h) estão em Pendentes por não terem semestre fixo no PPC. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": "Códigos oficiais e semestralização seguem o SAGRES 2022 (Currículo 2021.2), refletindo atualizações de código frente ao PPC 2018 (BIO164, BIO165, BIO166, BIO172, EDU651, BIO167, BIO168, BIO169, BIO170, BIO544, BIO171, BIO285). Optativas (120h) estão em Pendentes por não terem semestre fixo no PPC.",
   "tem_arvore": false,
   "total_semestres_padrao": 9,
   "componentes": [
-    { "id": "BIO706", "codigo": "BIO706", "nome": "Introdução à Sistemática - A", "carga_horaria": 30, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO723", "codigo": "BIO723", "nome": "Biologia de Campo Aplicada ao Ensino de Ciências e Biologia", "carga_horaria": 45, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU416", "codigo": "EDU416", "nome": "Filosofia da Educação", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU650", "codigo": "EDU650", "nome": "Teorias da Educação", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA418", "codigo": "EXA418", "nome": "Química Aplicada à Biologia", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA531", "codigo": "EXA531", "nome": "Matemática Aplicada à Biologia", "carga_horaria": 45, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "LET106", "codigo": "LET106", "nome": "Língua Portuguesa VI", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO164", "codigo": "BIO164", "nome": "Anatomia Humana - A", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO275"] },
-    { "id": "BIO726", "codigo": "BIO726", "nome": "Biologia Celular", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO727", "codigo": "BIO727", "nome": "Bioquímica Estrutural", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": ["EXA418"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU184", "codigo": "EDU184", "nome": "Prática Educativa II: Imagens da Natureza no Ensino de Ciências", "carga_horaria": 45, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU612", "codigo": "EDU612", "nome": "Psicologia da Educação", "carga_horaria": 75, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA369", "codigo": "EXA369", "nome": "Geociências para o Ensino", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "LET289", "codigo": "LET289", "nome": "LIBRAS", "carga_horaria": 45, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO165", "codigo": "BIO165", "nome": "Genética Básica - A", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["BIO726"], "correquisitos": [], "equivalencias": ["BIO152"] },
-    { "id": "BIO166", "codigo": "BIO166", "nome": "Embriologia e Histologia Animal Comparada - A", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO369"] },
-    { "id": "BIO172", "codigo": "BIO172", "nome": "Protistas Heterótrofos - A", "carga_horaria": 30, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO366"] },
-    { "id": "BIO728", "codigo": "BIO728", "nome": "Bioquímica Metabólica", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["BIO727"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU651", "codigo": "EDU651", "nome": "Didática", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["EDU612"], "correquisitos": [], "equivalencias": ["EDU201"] },
-    { "id": "EXA370", "codigo": "EXA370", "nome": "Pedologia para o Ensino", "carga_horaria": 30, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["EXA369"], "correquisitos": [], "equivalencias": [] },
-    { "id": "FIS916", "codigo": "FIS916", "nome": "Física Aplicada à Biologia", "carga_horaria": 45, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["EXA531"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO167", "codigo": "BIO167", "nome": "Biofísica - A", "carga_horaria": 45, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["FIS916"], "correquisitos": [], "equivalencias": ["BIO154"] },
-    { "id": "BIO168", "codigo": "BIO168", "nome": "Biologia e Sistemática de Algas", "carga_horaria": 30, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO268"] },
-    { "id": "BIO572", "codigo": "BIO572", "nome": "Ecologia Geral", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO729", "codigo": "BIO729", "nome": "Micologia - A", "carga_horaria": 30, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO730", "codigo": "BIO730", "nome": "Metazoários I", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["BIO166"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO731", "codigo": "BIO731", "nome": "Biologia Molecular", "carga_horaria": 30, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["BIO726"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU185", "codigo": "EDU185", "nome": "Prática Educativa III: Pluralidade Cultural no Ensino de Ciências e Biologia", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU186", "codigo": "EDU186", "nome": "Prática Educativa IV: Conhecimento Escolar e Ensino de Evolução", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO169", "codigo": "BIO169", "nome": "Genética Evolutiva", "carga_horaria": 45, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO726"], "correquisitos": [], "equivalencias": ["BIO153"] },
-    { "id": "BIO247", "codigo": "BIO247", "nome": "Morfologia Vegetal - Embriófitas", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO466", "codigo": "BIO466", "nome": "Microbiologia - B", "carga_horaria": 45, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO728"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO467", "codigo": "BIO467", "nome": "Biologia, Saúde e Educação", "carga_horaria": 45, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO619", "codigo": "BIO619", "nome": "Sexualidade e Educação - B", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO732", "codigo": "BIO732", "nome": "Metazoários II", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO730"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU183", "codigo": "EDU183", "nome": "Metodologia do Ensino de Ciências e Biologia", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["EDU651"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU311", "codigo": "EDU311", "nome": "Relações Étnico-Raciais na Escola", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO248", "codigo": "BIO248", "nome": "Sistemática Vegetal - Embriófitas", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO247"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO733", "codigo": "BIO733", "nome": "Metazoários III", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO730"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO734", "codigo": "BIO734", "nome": "Parasitologia Humana", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO172", "BIO732"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU187", "codigo": "EDU187", "nome": "Estágio Curricular em Ensino de Ciências e Biologia I", "carga_horaria": 105, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["EDU183"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU282", "codigo": "EDU282", "nome": "Avaliação no Contexto Educacional", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU565", "codigo": "EDU565", "nome": "Metodologia da Pesquisa em Ensino de Ciências e Biologia I", "carga_horaria": 45, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO274", "codigo": "BIO274", "nome": "Fisiologia Vegetal - B", "carga_horaria": 75, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["BIO728"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO735", "codigo": "BIO735", "nome": "Metazoários IV", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["BIO733"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU113", "codigo": "EDU113", "nome": "Educação Especial e Políticas Educacionais Inclusivas", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["EDU183"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU115", "codigo": "EDU115", "nome": "Política e Gestão Educacional", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU188", "codigo": "EDU188", "nome": "Estágio Curricular em Ensino de Ciências e Biologia II", "carga_horaria": 105, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU566", "codigo": "EDU566", "nome": "Metodologia da Pesquisa em Ensino de Ciências e Biologia II", "carga_horaria": 45, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["EDU565"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO170", "codigo": "BIO170", "nome": "Biologia da Conservação", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO546"] },
-    { "id": "BIO277", "codigo": "BIO277", "nome": "Fisiologia Humana - B", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["BIO164", "BIO728"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO544", "codigo": "BIO544", "nome": "Ecologia Evolutiva", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["BIO572"], "correquisitos": [], "equivalencias": ["BIO555"] },
-    { "id": "BIO620", "codigo": "BIO620", "nome": "Educação Ambiental - B", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU189", "codigo": "EDU189", "nome": "Estágio Curricular em Ensino de Ciências e Biologia III", "carga_horaria": 105, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA542", "codigo": "EXA542", "nome": "Paleontologia e Paleoecologia Aplicado à Biologia", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO171", "codigo": "BIO171", "nome": "Etnobiologia - A", "carga_horaria": 45, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO547"] },
-    { "id": "BIO285", "codigo": "BIO285", "nome": "Trabalho de Conclusão de Curso", "carga_horaria": 30, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["EDU566"], "correquisitos": [], "equivalencias": ["EDU567"] },
-    { "id": "EDU190", "codigo": "EDU190", "nome": "Estágio Curricular em Ensino de Ciências e Biologia IV", "carga_horaria": 90, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EDU191", "codigo": "EDU191", "nome": "Prática Educativa V: Diversidade Biológica", "carga_horaria": 45, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "OPT_1", "codigo": null, "nome": "Componente Optativo I", "nome_curto": "Optativa I", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_2", "codigo": null, "nome": "Componente Optativo II", "nome_curto": "Optativa II", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] }
-  ]
+    {
+      "id": "BIO706",
+      "codigo": "BIO706",
+      "nome": "Introdução à Sistemática - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO723",
+      "codigo": "BIO723",
+      "nome": "Biologia de Campo Aplicada ao Ensino de Ciências e Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU416",
+      "codigo": "EDU416",
+      "nome": "Filosofia da Educação",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU650",
+      "codigo": "EDU650",
+      "nome": "Teorias da Educação",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA418",
+      "codigo": "EXA418",
+      "nome": "Química Aplicada à Biologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA531",
+      "codigo": "EXA531",
+      "nome": "Matemática Aplicada à Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET106",
+      "codigo": "LET106",
+      "nome": "Língua Portuguesa VI",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO164",
+      "codigo": "BIO164",
+      "nome": "Anatomia Humana - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO275"
+      ]
+    },
+    {
+      "id": "BIO726",
+      "codigo": "BIO726",
+      "nome": "Biologia Celular",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO727",
+      "codigo": "BIO727",
+      "nome": "Bioquímica Estrutural",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA418"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU184",
+      "codigo": "EDU184",
+      "nome": "Prática Educativa II: Imagens da Natureza no Ensino de Ciências",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU612",
+      "codigo": "EDU612",
+      "nome": "Psicologia da Educação",
+      "carga_horaria": 75,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA369",
+      "codigo": "EXA369",
+      "nome": "Geociências para o Ensino",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET289",
+      "codigo": "LET289",
+      "nome": "LIBRAS",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO165",
+      "codigo": "BIO165",
+      "nome": "Genética Básica - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO726"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO152"
+      ]
+    },
+    {
+      "id": "BIO166",
+      "codigo": "BIO166",
+      "nome": "Embriologia e Histologia Animal Comparada - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO369"
+      ]
+    },
+    {
+      "id": "BIO172",
+      "codigo": "BIO172",
+      "nome": "Protistas Heterótrofos - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO366"
+      ]
+    },
+    {
+      "id": "BIO728",
+      "codigo": "BIO728",
+      "nome": "Bioquímica Metabólica",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO727"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU651",
+      "codigo": "EDU651",
+      "nome": "Didática",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU612"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "EDU201"
+      ]
+    },
+    {
+      "id": "EXA370",
+      "codigo": "EXA370",
+      "nome": "Pedologia para o Ensino",
+      "carga_horaria": 30,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA369"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "FIS916",
+      "codigo": "FIS916",
+      "nome": "Física Aplicada à Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA531"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO167",
+      "codigo": "BIO167",
+      "nome": "Biofísica - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "FIS916"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO154"
+      ]
+    },
+    {
+      "id": "BIO168",
+      "codigo": "BIO168",
+      "nome": "Biologia e Sistemática de Algas",
+      "carga_horaria": 30,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO268"
+      ]
+    },
+    {
+      "id": "BIO572",
+      "codigo": "BIO572",
+      "nome": "Ecologia Geral",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO729",
+      "codigo": "BIO729",
+      "nome": "Micologia - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO730",
+      "codigo": "BIO730",
+      "nome": "Metazoários I",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO166"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO731",
+      "codigo": "BIO731",
+      "nome": "Biologia Molecular",
+      "carga_horaria": 30,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO726"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU185",
+      "codigo": "EDU185",
+      "nome": "Prática Educativa III: Pluralidade Cultural no Ensino de Ciências e Biologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU186",
+      "codigo": "EDU186",
+      "nome": "Prática Educativa IV: Conhecimento Escolar e Ensino de Evolução",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO169",
+      "codigo": "BIO169",
+      "nome": "Genética Evolutiva",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO726"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO153"
+      ]
+    },
+    {
+      "id": "BIO247",
+      "codigo": "BIO247",
+      "nome": "Morfologia Vegetal - Embriófitas",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO466",
+      "codigo": "BIO466",
+      "nome": "Microbiologia - B",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO728"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO467",
+      "codigo": "BIO467",
+      "nome": "Biologia, Saúde e Educação",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO619",
+      "codigo": "BIO619",
+      "nome": "Sexualidade e Educação - B",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO732",
+      "codigo": "BIO732",
+      "nome": "Metazoários II",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO730"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU183",
+      "codigo": "EDU183",
+      "nome": "Metodologia do Ensino de Ciências e Biologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU651"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU311",
+      "codigo": "EDU311",
+      "nome": "Relações Étnico-Raciais na Escola",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO248",
+      "codigo": "BIO248",
+      "nome": "Sistemática Vegetal - Embriófitas",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO247"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO733",
+      "codigo": "BIO733",
+      "nome": "Metazoários III",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO730"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO734",
+      "codigo": "BIO734",
+      "nome": "Parasitologia Humana",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO172",
+        "BIO732"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU187",
+      "codigo": "EDU187",
+      "nome": "Estágio Curricular em Ensino de Ciências e Biologia I",
+      "carga_horaria": 105,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU183"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU282",
+      "codigo": "EDU282",
+      "nome": "Avaliação no Contexto Educacional",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU565",
+      "codigo": "EDU565",
+      "nome": "Metodologia da Pesquisa em Ensino de Ciências e Biologia I",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO274",
+      "codigo": "BIO274",
+      "nome": "Fisiologia Vegetal - B",
+      "carga_horaria": 75,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO728"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO735",
+      "codigo": "BIO735",
+      "nome": "Metazoários IV",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO733"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU113",
+      "codigo": "EDU113",
+      "nome": "Educação Especial e Políticas Educacionais Inclusivas",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU183"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU115",
+      "codigo": "EDU115",
+      "nome": "Política e Gestão Educacional",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU188",
+      "codigo": "EDU188",
+      "nome": "Estágio Curricular em Ensino de Ciências e Biologia II",
+      "carga_horaria": 105,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU566",
+      "codigo": "EDU566",
+      "nome": "Metodologia da Pesquisa em Ensino de Ciências e Biologia II",
+      "carga_horaria": 45,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU565"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO170",
+      "codigo": "BIO170",
+      "nome": "Biologia da Conservação",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO546"
+      ]
+    },
+    {
+      "id": "BIO277",
+      "codigo": "BIO277",
+      "nome": "Fisiologia Humana - B",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO164",
+        "BIO728"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO544",
+      "codigo": "BIO544",
+      "nome": "Ecologia Evolutiva",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO572"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO555"
+      ]
+    },
+    {
+      "id": "BIO620",
+      "codigo": "BIO620",
+      "nome": "Educação Ambiental - B",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU189",
+      "codigo": "EDU189",
+      "nome": "Estágio Curricular em Ensino de Ciências e Biologia III",
+      "carga_horaria": 105,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA542",
+      "codigo": "EXA542",
+      "nome": "Paleontologia e Paleoecologia Aplicado à Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO171",
+      "codigo": "BIO171",
+      "nome": "Etnobiologia - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO547"
+      ]
+    },
+    {
+      "id": "BIO285",
+      "codigo": "BIO285",
+      "nome": "Trabalho de Conclusão de Curso",
+      "carga_horaria": 30,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EDU566"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "EDU567"
+      ]
+    },
+    {
+      "id": "EDU190",
+      "codigo": "EDU190",
+      "nome": "Estágio Curricular em Ensino de Ciências e Biologia IV",
+      "carga_horaria": 90,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EDU191",
+      "codigo": "EDU191",
+      "nome": "Prática Educativa V: Diversidade Biológica",
+      "carga_horaria": 45,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_1",
+      "codigo": null,
+      "nome": "Componente Optativo I",
+      "nome_curto": "Optativa I",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_2",
+      "codigo": null,
+      "nome": "Componente Optativo II",
+      "nome_curto": "Optativa II",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    }
+  ],
+  "reconhecimento": "Portaria Ministerial nº 346/1994 (Currículo 2021.2)",
+  "curriculo": "2021.2"
 }
