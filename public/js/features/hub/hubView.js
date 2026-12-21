@@ -2,6 +2,7 @@ import { obterAplicacoesDoCurso } from '../../core/apps.js';
 import {
   CURSO_PADRAO_ID,
   aoMudarCurso,
+  cursoTemRecurso,
   obterCursoAtivo,
   obterNomeMarca,
   obterTituloCompletoMarca,
@@ -54,7 +55,7 @@ export function montarHub(raiz) {
         plur: 'disciplinas na grade',
       },
       graduacao: {
-        qtd: ehEcomp ? contarDisciplinasConcluidasSalvas(curso.id) : 0,
+        qtd: cursoTemRecurso(curso, 'graduacao') ? contarDisciplinasConcluidasSalvas(curso.id) : 0,
         sing: 'disciplina concluída',
         plur: 'disciplinas concluídas',
       },
