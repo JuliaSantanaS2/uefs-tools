@@ -3,24 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ecomp Tools — UEFS</title>
+    <title>UEFS Tools — Ferramentas Acadêmicas</title>
     <meta
       name="description"
-      content="Ferramentas acadêmicas de Engenharia de Computação da UEFS. Monte sua grade semestral, detecte conflitos de horário e encontre turmas para horários vagos."
+      content="Ferramentas acadêmicas para estudantes da UEFS. Monte sua grade semestral, planeje sua graduação e explore materiais de estudo."
     />
     <meta name="theme-color" content="#004a8f" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
+    <style id="curso-tema-css"></style>
     <script>
       (function () {
         try {
           var t = localStorage.getItem('ecomp-uefs:tema');
           var tema = t === 'dark' ? 'dark' : 'light';
           document.documentElement.dataset.theme = tema;
-          if (tema === 'dark') {
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#0f172a');
+
+          var rawCurso = localStorage.getItem('uefs-tools:curso-tema:v1');
+          var corMeta = tema === 'dark' ? '#0f172a' : '#004a8f';
+          if (rawCurso) {
+            var dados = JSON.parse(rawCurso);
+            if (dados && dados.id && dados.id !== 'ecomp' && dados.light && dados.dark) {
+              var cssBloco = function (tok) {
+                return (
+                  '--brand:' + tok.brand +
+                  ';--brand-hover:' + tok.hover +
+                  ';--brand-soft:' + tok.soft +
+                  ';--brand-border:' + tok.border +
+                  ';--brand-text:' + tok.text +
+                  ';--accent:' + tok.accent +
+                  ';--accent-soft:' + tok.accentSoft
+                );
+              };
+              var styleEl = document.getElementById('curso-tema-css');
+              if (styleEl) {
+                styleEl.textContent =
+                  ':root{' + cssBloco(dados.light) + '}' +
+                  "html[data-theme='dark']{" + cssBloco(dados.dark) + '}';
+              }
+              document.documentElement.dataset.curso = dados.id;
+              if (tema !== 'dark' && dados.light.brand) corMeta = dados.light.brand;
+            }
           }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', corMeta);
         } catch (e) {
           document.documentElement.dataset.theme = 'light';
         }
