@@ -1,10 +1,10 @@
 {
   "curso": "Direito",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: DECRETO ESTADUAL Nº 13.208 DE 22/08/2011, D.O.E. 23/08/2011. RENOVADO PELO DECRETO",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:25)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 1998,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 1998.2). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 10,
   "componentes": [
@@ -777,5 +777,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: DECRETO ESTADUAL Nº 13.208 DE 22/08/2011, D.O.E. 23/08/2011. RENOVADO PELO DECRETO",
+  "curriculo": "1998.2",
+  "prerequisitos_incompletos": true
 }

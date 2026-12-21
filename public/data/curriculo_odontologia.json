@@ -1,10 +1,10 @@
 {
   "curso": "Odontologia",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 348 DE 03/03/94 D.O.U. 07/03/94",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:48)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 1986,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 1986.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 10,
   "componentes": [
@@ -562,5 +562,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 348 DE 03/03/94 D.O.U. 07/03/94",
+  "curriculo": "1986.1",
+  "prerequisitos_incompletos": true
 }

@@ -2,9 +2,9 @@
   "curso": "Design",
   "instituicao": "UEFS",
   "resolucao": "RESOLUÇÃO CONSU Nº 112 / 2025 · RESOLUÇÃO CONSEPE Nº 091 / 2025",
-  "fonte": "SAGRES Acadêmico (emissão 24/11/2026 11:07)",
+  "fonte": "SAGRES Acadêmico (emissão 24/11/2026)",
   "ano": 2027,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2027.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 7,
   "componentes": [
@@ -509,5 +509,7 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "curriculo": "2027.1",
+  "prerequisitos_incompletos": true
 }

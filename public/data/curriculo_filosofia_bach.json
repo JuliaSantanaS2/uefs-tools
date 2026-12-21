@@ -1,10 +1,10 @@
 {
   "curso": "Filosofia (Bacharelado)",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: DECRETO ESTADUAL Nº 16.550 DE 25/01/2016 - D.O.E. 26/01/2016.",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:20)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2019,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2019.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 7,
   "componentes": [
@@ -379,5 +379,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: DECRETO ESTADUAL Nº 16.550 DE 25/01/2016 - D.O.E. 26/01/2016.",
+  "curriculo": "2019.1",
+  "prerequisitos_incompletos": true
 }

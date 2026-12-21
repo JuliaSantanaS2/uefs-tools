@@ -1,84 +1,760 @@
 {
   "curso": "Ciências Biológicas (Bacharelado)",
   "instituicao": "UEFS",
-  "resolucao": "Decreto Estadual nº 18.514/2018 (Currículo 2020.1)",
+  "resolucao": null,
   "ppc": "PPC Bacharelado em Ciências Biológicas (2019)",
   "fonte": "SAGRES Acadêmico (emissão 04/06/2022) e PPC Bacharelado em Ciências Biológicas (2019)",
   "ano": 2020,
-  "observacao": "Códigos oficiais e semestralização seguem o SAGRES 2022 (Currículo 2020.1), substituindo códigos provisórios do PPC 2019 (BIOXXX/EXAXXX) e atualizações de código (EXA268, BIO376, BIO176, BIO177, BIO178, BIO179, EXA269, BIO180, BIO181, EXA270, SAU293, BIO377). Optativas (240h) estão em Pendentes por não terem semestre fixo no PPC. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": "Códigos oficiais e semestralização seguem o SAGRES 2022 (Currículo 2020.1), substituindo códigos provisórios do PPC 2019 (BIOXXX/EXAXXX) e atualizações de código (EXA268, BIO376, BIO176, BIO177, BIO178, BIO179, EXA269, BIO180, BIO181, EXA270, SAU293, BIO377). Optativas (240h) estão em Pendentes por não terem semestre fixo no PPC.",
   "tem_arvore": false,
   "total_semestres_padrao": 9,
   "componentes": [
-    { "id": "BIO132", "codigo": "BIO132", "nome": "Bioética", "carga_horaria": 30, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO155", "codigo": "BIO155", "nome": "Evolução - A", "carga_horaria": 45, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO918", "codigo": "BIO918", "nome": "Biologia de Campo - A", "carga_horaria": 45, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "CHF568", "codigo": "CHF568", "nome": "Evolução do Pensamento Filosófico-Científico - A", "carga_horaria": 30, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA418", "codigo": "EXA418", "nome": "Química Aplicada à Biologia", "carga_horaria": 60, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO703", "codigo": "BIO703", "nome": "Metodologia da Pesquisa Biológica", "carga_horaria": 45, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO712", "codigo": "BIO712", "nome": "Biossegurança - A", "carga_horaria": 30, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "LET318", "codigo": "LET318", "nome": "Laboratório de Pesquisa e Produção de Texto", "carga_horaria": 30, "semestre_padrao": 1, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO156", "codigo": "BIO156", "nome": "Biologia Celular e Molecular - A", "carga_horaria": 90, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO366", "codigo": "BIO366", "nome": "Protistas Heterótrofos - A", "carga_horaria": 45, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO727", "codigo": "BIO727", "nome": "Bioquímica Estrutural", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA268", "codigo": "EXA268", "nome": "Geologia Aplicada à Biologia", "carga_horaria": 60, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA531", "codigo": "EXA531", "nome": "Matemática Aplicada à Biologia", "carga_horaria": 45, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "FIS916", "codigo": "FIS916", "nome": "Física Aplicada à Biologia", "carga_horaria": 45, "semestre_padrao": 2, "grupo": "OBR", "prerequisitos": ["EXA531"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO154", "codigo": "BIO154", "nome": "Biofísica - A", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["FIS916"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO220", "codigo": "BIO220", "nome": "Organografia de Fanerógamas", "carga_horaria": 45, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO246", "codigo": "BIO246", "nome": "Micologia A", "carga_horaria": 30, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO268", "codigo": "BIO268", "nome": "Biologia e Sistemática de Algas", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO369", "codigo": "BIO369", "nome": "Embriologia e Histologia Animal Comparada - A", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO372", "codigo": "BIO372", "nome": "Metazoários I: Porífera a Annelida", "carga_horaria": 75, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": [], "correquisitos": ["BIO369"], "equivalencias": [] },
-    { "id": "BIO728", "codigo": "BIO728", "nome": "Bioquímica Metabólica", "carga_horaria": 60, "semestre_padrao": 3, "grupo": "OBR", "prerequisitos": ["BIO727"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO152", "codigo": "BIO152", "nome": "Genética Básica - A", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["BIO156"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO251", "codigo": "BIO251", "nome": "Anatomia de Fanerógamas", "carga_horaria": 45, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO267", "codigo": "BIO267", "nome": "Biologia e Sistemática de Briófitas e Pteridófitas", "carga_horaria": 45, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO373", "codigo": "BIO373", "nome": "Metazoários II: Arthropoda e Nematoda", "carga_horaria": 75, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["BIO369", "BIO372"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO376", "codigo": "BIO376", "nome": "Ecologia Evolutiva", "carga_horaria": 30, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["BIO544"] },
-    { "id": "BIO919", "codigo": "BIO919", "nome": "Bioestatística - A", "carga_horaria": 60, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["EXA531"], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA532", "codigo": "EXA532", "nome": "Fundamentos de Ciências do Solo", "carga_horaria": 30, "semestre_padrao": 4, "grupo": "OBR", "prerequisitos": ["EXA268"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO153", "codigo": "BIO153", "nome": "Genética Evolutiva", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO152"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO266", "codigo": "BIO266", "nome": "Sistemática de Fanerógamas - A", "carga_horaria": 90, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO220"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO275", "codigo": "BIO275", "nome": "Anatomia Humana - A", "carga_horaria": 45, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO374", "codigo": "BIO374", "nome": "Metazoários III: Deuterostômios Anamniotas", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": ["BIO369", "BIO372"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO461", "codigo": "BIO461", "nome": "Microbiologia - A", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO714", "codigo": "BIO714", "nome": "Seminários: Legislação do Profissional Biólogo", "carga_horaria": 30, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO176", "codigo": "BIO176", "nome": "Educação Ambiental", "carga_horaria": 60, "semestre_padrao": 5, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO160", "codigo": "BIO160", "nome": "Genética Molecular - A", "carga_horaria": 45, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO156"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO177", "codigo": "BIO177", "nome": "Etnobiologia", "carga_horaria": 45, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO274", "codigo": "BIO274", "nome": "Fisiologia Vegetal - B", "carga_horaria": 75, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO251", "BIO728"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO276", "codigo": "BIO276", "nome": "Fisiologia Humana - A", "carga_horaria": 45, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO275"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO375", "codigo": "BIO375", "nome": "Metazoários IV: Amniotas", "carga_horaria": 60, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": ["BIO369", "BIO374"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO462", "codigo": "BIO462", "nome": "Fundamentos de Imunologia A", "carga_horaria": 45, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO923", "codigo": "BIO923", "nome": "Biologia do Desenvolvimento", "carga_horaria": 30, "semestre_padrao": 6, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO178", "codigo": "BIO178", "nome": "Fisiologia Animal Comparativa", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": ["BIO375"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO179", "codigo": "BIO179", "nome": "Parasitologia Social", "carga_horaria": 60, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO549", "codigo": "BIO549", "nome": "Ecologia de Populações e Comunidades", "carga_horaria": 45, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "CHF570", "codigo": "CHF570", "nome": "Aspectos Sociológicos e Antropológicos", "carga_horaria": 30, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA269", "codigo": "EXA269", "nome": "Fundamentos de Paleontologia e Paleoecologia", "carga_horaria": 30, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO546", "codigo": "BIO546", "nome": "Biologia da Conservação", "carga_horaria": 30, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO616", "codigo": "BIO616", "nome": "Trabalho de Conclusão de Curso I - A", "carga_horaria": 30, "semestre_padrao": 7, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "BIO724", "codigo": "BIO724", "nome": "Estágio Curricular I", "carga_horaria": 180, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["BIO132", "BIO712", "BIO714"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO180", "codigo": "BIO180", "nome": "Gestão de Socioecossistemas e Bens Comuns", "carga_horaria": 60, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO181", "codigo": "BIO181", "nome": "Botânica Econômica", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO545", "codigo": "BIO545", "nome": "Ecologia de Ecossistemas e Paisagens", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "EXA270", "codigo": "EXA270", "nome": "Geo-Hidro-Biosfera: Interação Sistêmica e o Homem", "carga_horaria": 45, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": ["EXA268", "EXA532"], "correquisitos": [], "equivalencias": [] },
-    { "id": "SAU293", "codigo": "SAU293", "nome": "Saúde Coletiva", "carga_horaria": 90, "semestre_padrao": 8, "grupo": "OBR", "prerequisitos": [], "correquisitos": [], "equivalencias": ["SAU271"] },
-
-    { "id": "BIO725", "codigo": "BIO725", "nome": "Estágio Curricular II", "carga_horaria": 180, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["BIO724"], "correquisitos": [], "equivalencias": [] },
-    { "id": "BIO377", "codigo": "BIO377", "nome": "Biogeografia - B", "carga_horaria": 45, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["BIO376"], "correquisitos": [], "equivalencias": ["BIO548"] },
-    { "id": "BIO617", "codigo": "BIO617", "nome": "Trabalho de Conclusão de Curso II - A", "carga_horaria": 30, "semestre_padrao": 9, "grupo": "OBR", "prerequisitos": ["BIO616"], "correquisitos": [], "equivalencias": [] },
-
-    { "id": "OPT_1", "codigo": null, "nome": "Componente Optativo I", "nome_curto": "Optativa I", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_2", "codigo": null, "nome": "Componente Optativo II", "nome_curto": "Optativa II", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_3", "codigo": null, "nome": "Componente Optativo III", "nome_curto": "Optativa III", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] },
-    { "id": "OPT_4", "codigo": null, "nome": "Componente Optativo IV", "nome_curto": "Optativa IV", "carga_horaria": 60, "semestre_padrao": null, "grupo": "OPT", "editavel": true, "prerequisitos": [], "correquisitos": [], "equivalencias": [] }
-  ]
+    {
+      "id": "BIO132",
+      "codigo": "BIO132",
+      "nome": "Bioética",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO155",
+      "codigo": "BIO155",
+      "nome": "Evolução - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO918",
+      "codigo": "BIO918",
+      "nome": "Biologia de Campo - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF568",
+      "codigo": "CHF568",
+      "nome": "Evolução do Pensamento Filosófico-Científico - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA418",
+      "codigo": "EXA418",
+      "nome": "Química Aplicada à Biologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO703",
+      "codigo": "BIO703",
+      "nome": "Metodologia da Pesquisa Biológica",
+      "carga_horaria": 45,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO712",
+      "codigo": "BIO712",
+      "nome": "Biossegurança - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET318",
+      "codigo": "LET318",
+      "nome": "Laboratório de Pesquisa e Produção de Texto",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO156",
+      "codigo": "BIO156",
+      "nome": "Biologia Celular e Molecular - A",
+      "carga_horaria": 90,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO366",
+      "codigo": "BIO366",
+      "nome": "Protistas Heterótrofos - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO727",
+      "codigo": "BIO727",
+      "nome": "Bioquímica Estrutural",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA268",
+      "codigo": "EXA268",
+      "nome": "Geologia Aplicada à Biologia",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA531",
+      "codigo": "EXA531",
+      "nome": "Matemática Aplicada à Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "FIS916",
+      "codigo": "FIS916",
+      "nome": "Física Aplicada à Biologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA531"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO154",
+      "codigo": "BIO154",
+      "nome": "Biofísica - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "FIS916"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO220",
+      "codigo": "BIO220",
+      "nome": "Organografia de Fanerógamas",
+      "carga_horaria": 45,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO246",
+      "codigo": "BIO246",
+      "nome": "Micologia A",
+      "carga_horaria": 30,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO268",
+      "codigo": "BIO268",
+      "nome": "Biologia e Sistemática de Algas",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO369",
+      "codigo": "BIO369",
+      "nome": "Embriologia e Histologia Animal Comparada - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO372",
+      "codigo": "BIO372",
+      "nome": "Metazoários I: Porífera a Annelida",
+      "carga_horaria": 75,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [
+        "BIO369"
+      ],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO728",
+      "codigo": "BIO728",
+      "nome": "Bioquímica Metabólica",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO727"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO152",
+      "codigo": "BIO152",
+      "nome": "Genética Básica - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO156"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO251",
+      "codigo": "BIO251",
+      "nome": "Anatomia de Fanerógamas",
+      "carga_horaria": 45,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO267",
+      "codigo": "BIO267",
+      "nome": "Biologia e Sistemática de Briófitas e Pteridófitas",
+      "carga_horaria": 45,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO373",
+      "codigo": "BIO373",
+      "nome": "Metazoários II: Arthropoda e Nematoda",
+      "carga_horaria": 75,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO369",
+        "BIO372"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO376",
+      "codigo": "BIO376",
+      "nome": "Ecologia Evolutiva",
+      "carga_horaria": 30,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO544"
+      ]
+    },
+    {
+      "id": "BIO919",
+      "codigo": "BIO919",
+      "nome": "Bioestatística - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA531"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA532",
+      "codigo": "EXA532",
+      "nome": "Fundamentos de Ciências do Solo",
+      "carga_horaria": 30,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA268"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO153",
+      "codigo": "BIO153",
+      "nome": "Genética Evolutiva",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO152"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO266",
+      "codigo": "BIO266",
+      "nome": "Sistemática de Fanerógamas - A",
+      "carga_horaria": 90,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO220"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO275",
+      "codigo": "BIO275",
+      "nome": "Anatomia Humana - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO374",
+      "codigo": "BIO374",
+      "nome": "Metazoários III: Deuterostômios Anamniotas",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO369",
+        "BIO372"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO461",
+      "codigo": "BIO461",
+      "nome": "Microbiologia - A",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO714",
+      "codigo": "BIO714",
+      "nome": "Seminários: Legislação do Profissional Biólogo",
+      "carga_horaria": 30,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO176",
+      "codigo": "BIO176",
+      "nome": "Educação Ambiental",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO160",
+      "codigo": "BIO160",
+      "nome": "Genética Molecular - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO156"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO177",
+      "codigo": "BIO177",
+      "nome": "Etnobiologia",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO274",
+      "codigo": "BIO274",
+      "nome": "Fisiologia Vegetal - B",
+      "carga_horaria": 75,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO251",
+        "BIO728"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO276",
+      "codigo": "BIO276",
+      "nome": "Fisiologia Humana - A",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO275"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO375",
+      "codigo": "BIO375",
+      "nome": "Metazoários IV: Amniotas",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO369",
+        "BIO374"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO462",
+      "codigo": "BIO462",
+      "nome": "Fundamentos de Imunologia A",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO923",
+      "codigo": "BIO923",
+      "nome": "Biologia do Desenvolvimento",
+      "carga_horaria": 30,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO178",
+      "codigo": "BIO178",
+      "nome": "Fisiologia Animal Comparativa",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO375"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO179",
+      "codigo": "BIO179",
+      "nome": "Parasitologia Social",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO549",
+      "codigo": "BIO549",
+      "nome": "Ecologia de Populações e Comunidades",
+      "carga_horaria": 45,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF570",
+      "codigo": "CHF570",
+      "nome": "Aspectos Sociológicos e Antropológicos",
+      "carga_horaria": 30,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA269",
+      "codigo": "EXA269",
+      "nome": "Fundamentos de Paleontologia e Paleoecologia",
+      "carga_horaria": 30,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO546",
+      "codigo": "BIO546",
+      "nome": "Biologia da Conservação",
+      "carga_horaria": 30,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO616",
+      "codigo": "BIO616",
+      "nome": "Trabalho de Conclusão de Curso I - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO724",
+      "codigo": "BIO724",
+      "nome": "Estágio Curricular I",
+      "carga_horaria": 180,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO132",
+        "BIO712",
+        "BIO714"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO180",
+      "codigo": "BIO180",
+      "nome": "Gestão de Socioecossistemas e Bens Comuns",
+      "carga_horaria": 60,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO181",
+      "codigo": "BIO181",
+      "nome": "Botânica Econômica",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO545",
+      "codigo": "BIO545",
+      "nome": "Ecologia de Ecossistemas e Paisagens",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA270",
+      "codigo": "EXA270",
+      "nome": "Geo-Hidro-Biosfera: Interação Sistêmica e o Homem",
+      "carga_horaria": 45,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "EXA268",
+        "EXA532"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "SAU293",
+      "codigo": "SAU293",
+      "nome": "Saúde Coletiva",
+      "carga_horaria": 90,
+      "semestre_padrao": 8,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": [
+        "SAU271"
+      ]
+    },
+    {
+      "id": "BIO725",
+      "codigo": "BIO725",
+      "nome": "Estágio Curricular II",
+      "carga_horaria": 180,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO724"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "BIO377",
+      "codigo": "BIO377",
+      "nome": "Biogeografia - B",
+      "carga_horaria": 45,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO376"
+      ],
+      "correquisitos": [],
+      "equivalencias": [
+        "BIO548"
+      ]
+    },
+    {
+      "id": "BIO617",
+      "codigo": "BIO617",
+      "nome": "Trabalho de Conclusão de Curso II - A",
+      "carga_horaria": 30,
+      "semestre_padrao": 9,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "BIO616"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_1",
+      "codigo": null,
+      "nome": "Componente Optativo I",
+      "nome_curto": "Optativa I",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_2",
+      "codigo": null,
+      "nome": "Componente Optativo II",
+      "nome_curto": "Optativa II",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_3",
+      "codigo": null,
+      "nome": "Componente Optativo III",
+      "nome_curto": "Optativa III",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_4",
+      "codigo": null,
+      "nome": "Componente Optativo IV",
+      "nome_curto": "Optativa IV",
+      "carga_horaria": 60,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    }
+  ],
+  "reconhecimento": "Decreto Estadual nº 18.514/2018 (Currículo 2020.1)",
+  "curriculo": "2020.1"
 }

@@ -1,10 +1,10 @@
 {
   "curso": "Enfermagem",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 080 16/01/81 D.O.U 20/01/81",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:27)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2004,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2004.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 10,
   "componentes": [
@@ -463,5 +463,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 080 16/01/81 D.O.U 20/01/81",
+  "curriculo": "2004.1",
+  "prerequisitos_incompletos": true
 }

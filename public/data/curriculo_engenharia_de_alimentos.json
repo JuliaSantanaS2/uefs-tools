@@ -1,10 +1,10 @@
 {
   "curso": "Engenharia de Alimentos",
   "instituicao": "UEFS",
-  "resolucao": "RENOVAÇÃO DO RECONHECIMENTO: DECRETO ESTADUAL Nº 15.297 DE 25/07/2014 - D.O.E. 25/07/2014.",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:31)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 1999,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 1999.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 10,
   "componentes": [
@@ -696,5 +696,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RENOVAÇÃO DO RECONHECIMENTO: DECRETO ESTADUAL Nº 15.297 DE 25/07/2014 - D.O.E. 25/07/2014.",
+  "curriculo": "1999.1",
+  "prerequisitos_incompletos": true
 }

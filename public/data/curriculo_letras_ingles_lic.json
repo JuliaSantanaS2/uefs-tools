@@ -1,10 +1,10 @@
 {
   "curso": "Letras c/ Inglês (Licenciatura)",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: DECRETO PRESIDENCIAL Nº 78.371 DE 03/09/76 DOU 06/09/76",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:42)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2020,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2020.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 8,
   "componentes": [
@@ -628,5 +628,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: DECRETO PRESIDENCIAL Nº 78.371 DE 03/09/76 DOU 06/09/76",
+  "curriculo": "2020.1",
+  "prerequisitos_incompletos": true
 }

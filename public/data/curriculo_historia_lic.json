@@ -1,10 +1,10 @@
 {
   "curso": "História (Licenciatura)",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 1.210 DE 13/08/92 D.O.U. 14/08/92",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:38)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 2004,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2004.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 8,
   "componentes": [
@@ -575,5 +575,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 1.210 DE 13/08/92 D.O.U. 14/08/92",
+  "curriculo": "2004.1",
+  "prerequisitos_incompletos": true
 }

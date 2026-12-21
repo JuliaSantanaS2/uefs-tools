@@ -1,10 +1,10 @@
 {
   "curso": "Pedagogia (Licenciatura)",
   "instituicao": "UEFS",
-  "resolucao": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 661 DE 05/05/94 D.O.U. 06/05/94",
-  "fonte": "SAGRES Acadêmico (emissão 04/06/2022 10:43)",
+  "resolucao": null,
+  "fonte": "SAGRES Acadêmico (emissão 04/06/2022)",
   "ano": 1984,
-  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 1984.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "observacao": null,
   "tem_arvore": false,
   "total_semestres_padrao": 8,
   "componentes": [
@@ -595,5 +595,8 @@
       "correquisitos": [],
       "equivalencias": []
     }
-  ]
+  ],
+  "reconhecimento": "RECONHECIMENTO: PORTARIA MINISTERIAL Nº 661 DE 05/05/94 D.O.U. 06/05/94",
+  "curriculo": "1984.1",
+  "prerequisitos_incompletos": true
 }
