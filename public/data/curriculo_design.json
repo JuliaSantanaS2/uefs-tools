@@ -1,0 +1,513 @@
+{
+  "curso": "Design",
+  "instituicao": "UEFS",
+  "resolucao": "RESOLUÇÃO CONSU Nº 112 / 2025 · RESOLUÇÃO CONSEPE Nº 091 / 2025",
+  "fonte": "SAGRES Acadêmico (emissão 24/11/2026 11:07)",
+  "ano": 2027,
+  "observacao": "Matriz semestral extraída do SAGRES Acadêmico (currículo 2027.1). Pré-requisitos e correquisitos não constam completos na listagem resumida do SAGRES. Dados sujeitos a atualizações curriculares posteriores.",
+  "tem_arvore": false,
+  "total_semestres_padrao": 7,
+  "componentes": [
+    {
+      "id": "CHF258",
+      "codigo": "CHF258",
+      "nome": "Estética, Filosofia da Arte e Coletividade",
+      "carga_horaria": 75,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA392",
+      "codigo": "DLA392",
+      "nome": "Teoria da Cor",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA393",
+      "codigo": "DLA393",
+      "nome": "Metodologia de Projeto de Design",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA394",
+      "codigo": "DLA394",
+      "nome": "Processos Criativos",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA395",
+      "codigo": "DLA395",
+      "nome": "Teorias Contemporâneas da Comunicação",
+      "carga_horaria": 30,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET502",
+      "codigo": "LET502",
+      "nome": "História Geral da Arte",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET612",
+      "codigo": "LET612",
+      "nome": "Desenho Artístico",
+      "carga_horaria": 60,
+      "semestre_padrao": 1,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF215",
+      "codigo": "CHF215",
+      "nome": "Introdução à Sociologia - e",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA396",
+      "codigo": "DLA396",
+      "nome": "História e Teoria do Design",
+      "carga_horaria": 30,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "LET502"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA397",
+      "codigo": "DLA397",
+      "nome": "Projeto de Design I",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA398",
+      "codigo": "DLA398",
+      "nome": "Materiais e Processos de Produção I",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA399",
+      "codigo": "DLA399",
+      "nome": "Morfologia Geometrica",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA400",
+      "codigo": "DLA400",
+      "nome": "Desing, Ambiente e Sustentabilidade",
+      "carga_horaria": 45,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "EXA170",
+      "codigo": "EXA170",
+      "nome": "Int. a Cienc. da Computação",
+      "carga_horaria": 60,
+      "semestre_padrao": 2,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CIS486",
+      "codigo": "CIS486",
+      "nome": "Empreendedorismo",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA401",
+      "codigo": "DLA401",
+      "nome": "Teorias da Imagem",
+      "carga_horaria": 30,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA402",
+      "codigo": "DLA402",
+      "nome": "Design e Consumo",
+      "carga_horaria": 30,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA403",
+      "codigo": "DLA403",
+      "nome": "Projeto de Design II",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA397"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA404",
+      "codigo": "DLA404",
+      "nome": "Materiais e Processos de Produção II",
+      "carga_horaria": 60,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA398"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA405",
+      "codigo": "DLA405",
+      "nome": "Segurança no Trabalho",
+      "carga_horaria": 45,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "LET602",
+      "codigo": "LET602",
+      "nome": "Sist. Geométrico de Representação",
+      "carga_horaria": 75,
+      "semestre_padrao": 3,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA399"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA406",
+      "codigo": "DLA406",
+      "nome": "Tipografia",
+      "carga_horaria": 45,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA407",
+      "codigo": "DLA407",
+      "nome": "Modelos e Protótipo em Design",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA408",
+      "codigo": "DLA408",
+      "nome": "Projeto de Design III",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA403"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA409",
+      "codigo": "DLA409",
+      "nome": "Ateliê da Moda",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA410",
+      "codigo": "DLA410",
+      "nome": "Desenho Técnico para Design",
+      "carga_horaria": 60,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "LET602"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA411",
+      "codigo": "DLA411",
+      "nome": "Ergonomia I",
+      "carga_horaria": 45,
+      "semestre_padrao": 4,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA405"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA412",
+      "codigo": "DLA412",
+      "nome": "Fotografia",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA413",
+      "codigo": "DLA413",
+      "nome": "Produção Gráfica",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA414",
+      "codigo": "DLA414",
+      "nome": "Projeto Visual",
+      "carga_horaria": 75,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA415",
+      "codigo": "DLA415",
+      "nome": "Ateliê de Animação",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA416",
+      "codigo": "DLA416",
+      "nome": "Design de Produto",
+      "carga_horaria": 60,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA410"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA417",
+      "codigo": "DLA417",
+      "nome": "Ergonomia II",
+      "carga_horaria": 45,
+      "semestre_padrao": 5,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA411"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA418",
+      "codigo": "DLA418",
+      "nome": "Estágio Supervisionado",
+      "carga_horaria": 120,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "CHF801",
+      "codigo": "CHF801",
+      "nome": "Metodologia do Trabalho Científico",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA419",
+      "codigo": "DLA419",
+      "nome": "Ateliê de Produto",
+      "carga_horaria": 60,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA420",
+      "codigo": "DLA420",
+      "nome": "Design de Serviço",
+      "carga_horaria": 45,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA416"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA421",
+      "codigo": "DLA421",
+      "nome": "Desenho Universal e Tecnologia Assistivas",
+      "carga_horaria": 30,
+      "semestre_padrao": 6,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA422",
+      "codigo": "DLA422",
+      "nome": "Trabalho de Conclusão de Curso",
+      "carga_horaria": 180,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "DLA423",
+      "codigo": "DLA423",
+      "nome": "Produção Integrada",
+      "carga_horaria": 60,
+      "semestre_padrao": 7,
+      "grupo": "OBR",
+      "prerequisitos": [
+        "DLA420"
+      ],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_1",
+      "codigo": null,
+      "nome": "Componente Optativo 1",
+      "nome_curto": "Optativa 1",
+      "carga_horaria": 45,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_2",
+      "codigo": null,
+      "nome": "Componente Optativo 2",
+      "nome_curto": "Optativa 2",
+      "carga_horaria": 45,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    },
+    {
+      "id": "OPT_3",
+      "codigo": null,
+      "nome": "Componente Optativo 3",
+      "nome_curto": "Optativa 3",
+      "carga_horaria": 45,
+      "semestre_padrao": null,
+      "grupo": "OPT",
+      "editavel": true,
+      "prerequisitos": [],
+      "correquisitos": [],
+      "equivalencias": []
+    }
+  ]
+}
