@@ -364,9 +364,7 @@ function templateBase(curriculo, { suportaArvore = true } = {}) {
                 Juliana Pinto (julipinto/ECOMP_dependecy_tree) ${icone('externo')}
               </a>
             </span>`
-          : `<span>
-              ${meta.resumo ? `${esc(meta.resumo)} · ` : ''}${esc(meta.aviso)}
-            </span>`
+          : `<span>${esc(meta.linhaRodape)}</span>`
       }
     </footer>
   `;
