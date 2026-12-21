@@ -165,6 +165,11 @@ export function abrirModalDisciplina({ id, store, catalogoOptativas }) {
       <div class="modal__body grad-modal__body">
         ${mensagemErro ? `<p class="grad-modal__erro" role="alert">${icone('alerta')} <span>${esc(mensagemErro)}</span></p>` : ''}
         ${
+          comp.temPrerequisitoPendente
+            ? `<p class="grad-modal__aviso" role="alert">${icone('alerta')} <span><strong>Pré-requisito pendente:</strong> ${esc(comp.prerequisitosPendentes.map((p) => p.codigo).join(', '))}. Aloque ou conclua antes de cursar esta disciplina.</span></p>`
+            : ''
+        }
+        ${
           !mensagemErro && comp.situacaoVisual === 'bloqueada' && comp.motivoBloqueio
             ? `<p class="grad-modal__bloqueio">${icone('cadeado')} <span><strong>Não pode pegar ainda:</strong> ${esc(comp.motivoBloqueio)}</span></p>`
             : ''

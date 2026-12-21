@@ -634,6 +634,47 @@ html[data-theme='dark'] .grad-stat--extra {
 .col-card.is-arrastando {
   opacity: 0.45;
 }
+.col-card--alerta-prereq {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+}
+.col-card__alerta-prereq {
+  margin-top: 0.25rem;
+  display: inline-block;
+  padding: 0.16rem 0.42rem;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #b45309;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+html[data-theme='dark'] .col-card__alerta-prereq {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #fcd34d;
+}
+.grad-modal__aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #b45309;
+  font-size: 0.82rem;
+}
+html[data-theme='dark'] .grad-modal__aviso {
+  color: #fcd34d;
+}
+.grad-modal__aviso svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
 .col-card.is-concluida {
   background: var(--card-concluida-bg);
   border-color: var(--card-concluida-border);
