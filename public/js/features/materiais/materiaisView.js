@@ -3,7 +3,7 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
-import { montarRecursoIndisponivel } from '../hub/cursoEmAtualizacaoView.js';
+import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import {
   buscarAcervoRemoto,
   lerAcervoEmCacheLocal,

@@ -12,6 +12,7 @@ import {
  * Toda alteração é persistida no localStorage e notifica os assinantes.
  */
 export function criarStore(dados) {
+  const cursoId = dados.cursoId || 'ecomp';
   const semestreId = dados.semestreId || dados.meta?.periodo || '2026.2';
   const selecao = new Map();
   const assinantes = new Set();
@@ -32,7 +33,7 @@ export function criarStore(dados) {
     }
   }
 
-  for (const bruta of carregarDisciplinasExternas(semestreId)) {
+  for (const bruta of carregarDisciplinasExternas(semestreId, cursoId)) {
     const norm = normalizarDisciplinaExterna(bruta);
     if (!norm || dados.disciplinasPorCodigo.has(norm.codigo)) continue;
     externasBrutas.set(norm.codigo, {
@@ -52,7 +53,7 @@ export function criarStore(dados) {
   }
   reindexarExternas();
 
-  for (const { codigo, numero } of carregarSelecoes(semestreId)) {
+  for (const { codigo, numero } of carregarSelecoes(semestreId, cursoId)) {
     const disciplina =
       externasPorCodigo.get(codigo) ?? dados.disciplinasPorCodigo.get(codigo);
     const turma = disciplina?.turmas.find((t) => t.numero === numero) ?? (disciplina?.externa ? disciplina.turmas[0] : null);
@@ -61,11 +62,12 @@ export function criarStore(dados) {
 
   function persistirENotificar({ salvarExt = false } = {}) {
     if (salvarExt) {
-      salvarDisciplinasExternas([...externasBrutas.values()], semestreId);
+      salvarDisciplinasExternas([...externasBrutas.values()], semestreId, cursoId);
     }
     salvarSelecoes(
       [...selecao.values()].map((t) => ({ codigo: t.disciplina.codigo, numero: t.numero })),
-      semestreId
+      semestreId,
+      cursoId
     );
     assinantes.forEach((fn) => fn());
   }

@@ -9,17 +9,18 @@ export const APLICACOES = [
   {
     id: 'grade-semestral',
     recurso: 'grade',
+    sempreDisponivel: true,
     titulo: 'Organizador de Grade Semestral',
     descricao:
       'Monte sua grade de Engenharia da Computação (UEFS 2026.2 e 2027.1), visualize a semana, detecte choques de horário, encontre turmas para horários vagos e exporte em PDF ou Google Agenda.',
     descricaoGenerica: (curso) =>
-      `Monte sua grade de ${curso.nome}, visualize a semana, detecte choques de horário, encontre turmas para horários vagos e exporte em PDF ou Google Agenda.`,
+      `Monte sua grade de ${curso.nome}, importe ou cadastre o horário do semestre, detecte choques, encontre turmas vagas e exporte em PDF ou Google Agenda.`,
     rota: '/grade',
     status: 'ativo',
     capa: 'assets/capa-grade-semestral.svg',
     capaEscura: 'assets/capa-grade-semestral-escuro.svg',
     tags: ['Grade', '2026.2 · 2027.1'],
-    tagsGenericas: ['Grade', 'Em breve'],
+    tagsGenericas: ['Grade', 'Colaborativo'],
     destaque: 'var(--brand)',
   },
   {
@@ -82,16 +83,17 @@ export function obterAplicacoesDoCurso(curso) {
     }
     return true;
   }).map((app) => {
-    const disponivel = cursoTemRecurso(curso, app.recurso);
+    const temDadosOficiais = cursoTemRecurso(curso, app.recurso);
+    const disponivel = temDadosOficiais || Boolean(app.sempreDisponivel);
     return {
       ...app,
       disponivel,
       emAtualizacao: !disponivel,
       descricao:
-        disponivel || !app.descricaoGenerica
+        temDadosOficiais || !app.descricaoGenerica
           ? app.descricao
           : app.descricaoGenerica(curso),
-      tags: disponivel || !app.tagsGenericas ? app.tags : app.tagsGenericas,
+      tags: temDadosOficiais || !app.tagsGenericas ? app.tags : app.tagsGenericas,
     };
   });
 }

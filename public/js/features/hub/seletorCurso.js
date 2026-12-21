@@ -1,6 +1,5 @@
 import {
   CURSOS_UEFS,
-  CURSO_PADRAO_ID,
   filtrarCursos,
   salvarCursoAtivo,
 } from '../../core/cursos.js';
@@ -88,10 +87,6 @@ export function montarSeletorCurso(container, cursoAtual, { aoSelecionar } = {})
       .map((curso, idx) => {
         const selecionado = curso.id === cursoAtual.id;
         const destacado = idx === indiceDestacado;
-        const badgeDisponivel =
-          curso.id === CURSO_PADRAO_ID
-            ? `<span class="curso-seletor__tag">4 ferramentas</span>`
-            : '';
 
         return `
           <li
@@ -104,7 +99,6 @@ export function montarSeletorCurso(container, cursoAtual, { aoSelecionar } = {})
             <span class="curso-seletor__dot" style="background:${esc(curso.tema.dot)}" aria-hidden="true"></span>
             <span class="curso-seletor__texto">
               <span class="curso-seletor__opcao-nome">${esc(curso.nome)}</span>
-              ${badgeDisponivel}
             </span>
             ${selecionado ? `<span class="curso-seletor__check" aria-hidden="true">${icone('check')}</span>` : ''}
           </li>`;

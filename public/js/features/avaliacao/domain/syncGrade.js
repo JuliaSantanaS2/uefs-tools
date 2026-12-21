@@ -1,4 +1,4 @@
-import { carregarDisciplinasExternas, carregarSelecoes } from '../../grade/data/storage.js';
+import { carregarDisciplinasExternas, carregarSelecoes } from '../../../shared/gradeStorage.js';
 
 const EQUIVALENCIA_CURRICULO = {
   FIS110: 'FIS155',

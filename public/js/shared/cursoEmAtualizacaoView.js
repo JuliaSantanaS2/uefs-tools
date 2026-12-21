@@ -1,7 +1,7 @@
-import { CURSO_PADRAO_ID, obterCursoPorId, salvarCursoAtivo } from '../../core/cursos.js';
-import { esc } from '../../shared/dom.js';
-import { icone } from '../../shared/icons.js';
-import { botaoTemaHtml } from '../../shared/theme.js';
+import { CURSO_PADRAO_ID, obterCursoPorId, salvarCursoAtivo } from '../core/cursos.js';
+import { esc } from './dom.js';
+import { icone } from './icons.js';
+import { botaoTemaHtml } from './theme.js';
 
 /**
  * Tela exibida quando o curso selecionado ainda não possui dados carregados

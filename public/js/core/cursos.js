@@ -41,9 +41,9 @@ function hslParaRgb(h, s, l) {
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = l - c / 2;
-  let r = 0;
-  let g = 0;
-  let b = 0;
+  let r;
+  let g;
+  let b;
   if (h < 60) [r, g, b] = [c, x, 0];
   else if (h < 120) [r, g, b] = [x, c, 0];
   else if (h < 180) [r, g, b] = [0, c, x];
@@ -287,31 +287,58 @@ export const CURSOS_UEFS = [
     aliases: ['farm', 'farma'],
   }),
   definirCurso({
-    id: 'filosofia',
-    nome: 'Filosofia (Lic. e Bacharelado)',
-    nomeCompleto: 'Lic. e Bacharelado em Filosofia',
+    id: 'filosofia-bach',
+    nome: 'Filosofia (Bacharelado)',
+    nomeCompleto: 'Bacharelado em Filosofia',
     url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=44',
     matiz: 276,
     saturacao: 48,
-    aliases: ['filo', 'licenciatura', 'bacharelado'],
+    aliases: ['filo', 'filosofia', 'bacharelado'],
   }),
   definirCurso({
-    id: 'fisica',
-    nome: 'Física (Lic. e Bacharelado)',
-    nomeCompleto: 'Lic. e Bacharelado em Física',
+    id: 'filosofia-lic',
+    nome: 'Filosofia (Licenciatura)',
+    nomeCompleto: 'Licenciatura em Filosofia',
+    url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=44',
+    matiz: 286,
+    saturacao: 46,
+    aliases: ['filo', 'filosofia', 'licenciatura'],
+  }),
+  definirCurso({
+    id: 'fisica-bach',
+    nome: 'Física (Bacharelado)',
+    nomeCompleto: 'Bacharelado em Física',
     url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=22',
     matiz: 238,
     saturacao: 60,
-    aliases: ['fis', 'licenciatura', 'bacharelado'],
+    aliases: ['fis', 'fisica', 'bacharelado'],
   }),
   definirCurso({
-    id: 'geografia',
-    nome: 'Geografia (Lic. e Bacharelado)',
-    nomeCompleto: 'Lic. e Bacharelado em Geografia',
+    id: 'fisica-lic',
+    nome: 'Física (Licenciatura)',
+    nomeCompleto: 'Licenciatura em Física',
+    url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=22',
+    matiz: 224,
+    saturacao: 58,
+    aliases: ['fis', 'fisica', 'licenciatura'],
+  }),
+  definirCurso({
+    id: 'geografia-bach',
+    nome: 'Geografia (Bacharelado)',
+    nomeCompleto: 'Bacharelado em Geografia',
     url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=46',
     matiz: 76,
     saturacao: 46,
-    aliases: ['geo', 'licenciatura', 'bacharelado'],
+    aliases: ['geo', 'geografia', 'bacharelado'],
+  }),
+  definirCurso({
+    id: 'geografia-lic',
+    nome: 'Geografia (Licenciatura)',
+    nomeCompleto: 'Licenciatura em Geografia',
+    url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=46',
+    matiz: 88,
+    saturacao: 44,
+    aliases: ['geo', 'geografia', 'licenciatura'],
   }),
   definirCurso({
     id: 'historia',
