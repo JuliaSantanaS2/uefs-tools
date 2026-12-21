@@ -1,0 +1,40 @@
+# Changelog
+
+Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
+
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
+e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+### Adicionado
+- Configuração do ESLint (`eslint.config.js`) com regras de arquitetura e mensagens instrucionais:
+  - Proíbe `document`, `window` e `localStorage` dentro de `public/js/features/*/domain/**/*.js`.
+  - Impede `public/js/shared/**/*.js` de importar arquivos de `features/`.
+  - Impede imports cruzados entre features em `public/js/features/<nome>/`.
+- Dependências de desenvolvimento `eslint`, `@eslint/js` e `globals`.
+- Script de validação de dados em Node puro (`scripts/validate-data.js`) para verificar sintaxe JSON, campos obrigatórios e códigos/IDs/`entryId` duplicados em todos os arquivos de `public/data/`.
+- Scripts npm `validate:data`, `lint` (`eslint public/js --max-warnings 0`) e `verify` (`npm run validate:data && npm run lint`).
+- Regras permanentes para agentes em `.agent/rules/verificacao.md` e `.agent/rules/git.md`.
+- Módulos compartilhados extraídos para `public/js/shared/` (`cursoEmAtualizacaoView.js`, `gradeStorage.js`, `graduacaoStorage.js`, `ofertaNormalizer.js`, `time.js`, `curriculoSemestres.js` e `curriculoGraph.js`) para eliminar acoplamento direto entre features.
+
+### Corrigido
+- **core**: removidas atribuições iniciais não utilizadas (`r`, `g`, `b`) em `public/js/core/cursos.js` (`no-useless-assignment`).
+- **avaliacao**:
+  - removidas atribuições iniciais não utilizadas (`badgeHtml`, `rodapeHtml`) em `public/js/features/avaliacao/components/modalConfirmarEnvio.js` (`no-useless-assignment`).
+  - eliminados imports cruzados em `avaliacaoView.js` (passou a importar `shared/cursoEmAtualizacaoView.js`), `data/avaliacaoService.js` (passou a importar `shared/ofertaNormalizer.js`) e `domain/syncGrade.js` (passou a importar `shared/gradeStorage.js`).
+- **grade**:
+  - removidas atribuições iniciais não utilizadas (`json` em `data/dataService.js` e `semestresDisponiveis` em `gradeView.js`) (`no-useless-assignment`).
+  - eliminados imports cruzados em `domain/graduacaoSync.js` (passou a importar `shared/curriculoGraph.js`) e `gradeView.js` (passou a importar `shared/graduacaoStorage.js`).
+  - `data/storage.js`, `data/normalizer.js` e `domain/time.js` convertidos em re-exports dos módulos compartilhados em `public/js/shared/`.
+- **graduacao**:
+  - eliminado import cruzado em `graduacaoView.js` (passou a importar `shared/cursoEmAtualizacaoView.js`).
+  - `data/storage.js`, `domain/graph.js` e `domain/semestres.js` convertidos em re-exports dos módulos compartilhados em `public/js/shared/`.
+- **hub**:
+  - eliminados imports cruzados em `hubView.js` (passou a importar `shared/gradeStorage.js` e `shared/graduacaoStorage.js`).
+  - movido `cursoEmAtualizacaoView.js` para `public/js/shared/cursoEmAtualizacaoView.js`.
+- **materiais**:
+  - eliminado import cruzado em `materiaisView.js` (passou a importar `shared/cursoEmAtualizacaoView.js`).
+
+### Removido
+- Arquivo duplicado `disciplinas_uefs_2026_2.json` da raiz do repositório (mantido apenas em `public/data/horarios/disciplinas_uefs_2026_2.json`).
