@@ -7,6 +7,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Alterado
+- **materiais**: envio de materiais restrito a **PDF ou link externo**, categoria **Livros** dispensada de período/unidade/disciplina obrigatórios (`supabase/migrations/002_materiais_livros_e_links.sql`), e corrigido o tamanho do ícone de **Prévia** na tabela de envio.
+
 ### Adicionado
 - **materiais**: liberado o Banco de Materiais para todos os cursos da UEFS (`public/js/core/cursos.js`) e adicionado filtro multi-curso com checkboxes (`materiaisView.js`, `domain/filters.js`, `materiaisApi.js`, `api/_lib/supabaseAdmin.js`) permitindo consultar materiais de vários cursos simultaneamente.
 - **materiais**: interface de envio múltiplo em lote (`modalContribuir.js`), categorização colaborativa (`modalCategorizar.js`), filtro/aba "Sem categoria (ajude a classificar)", filtros combinados por curso/disciplina/período/unidade/categoria (sem professor) e reporte/solicitação de remoção (`materiaisView.js`, `public/css/materiais.css`).
