@@ -36,13 +36,10 @@
 - **4. Linguagem simples no texto do PR (evite jargão técnico):**
   - No título e no corpo do PR, explique as mudanças de um jeito fácil de entender para quem usa o aplicativo.
   - Evite termos técnicos pesados (como *endpoint*, *payload*, *refatoração de domínio*, *regex*, *state*, *middleware*, *migration*) no resumo. Quando um nome técnico for indispensável (ex.: arquivo SQL ou variável de ambiente), coloque uma explicação curta do que ele faz na prática.
-  - Use sempre esta estrutura no `--body` do PR:
-    - `## O que mudou (em palavras simples)`: 2 a 4 linhas diretas explicando o que passa a funcionar ou o que foi corrigido.
+  - Use sempre esta estrutura enxuta no `--body` do PR:
+    - `## O que mudou`: 2 a 4 linhas diretas explicando o que passa a funcionar ou o que foi corrigido.
     - `## Resumo por partes`: tópicos curtos sobre o efeito prático de cada alteração (sem narrar detalhe de código).
-    - `## Como conferir`: passos simples do tipo "abra tal tela, clique em X e veja se Y acontece".
-    - `## Arquivos mexidos`: lista curta apenas com os caminhos, para consulta rápida.
-    - `## Testes feitos`: diga em uma frase se as verificações automáticas (`npm run verify`) passaram e o que foi testado na tela.
-    - `## Ordem / Dependência`: `Independente` ou `Depende do PR #<numero> — aceite o #<numero> antes deste`.
+    - Inclua `## Ordem / Dependência` apenas quando houver 2 ou mais PRs dependentes entre si.
 - **5. Resposta final no chat:**
   - Depois de abrir o(s) PR(s), pare e mande o link de cada um com um resumo curto em linguagem simples.
   - Se houver 2 ou mais PRs, informe claramente a **ordem exata em que devo clicar em Merge**.
