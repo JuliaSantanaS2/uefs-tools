@@ -1,5 +1,6 @@
 import {
   construirGrafo,
+  obterPrerequisitosPendentes,
   validarMovimentacao,
   validarRemocaoSemestre,
   validarStatus,
@@ -101,6 +102,16 @@ export function criarStoreGraduacao(curriculo, cursoId = 'ecomp') {
             ? 'disponivel'
             : 'bloqueada';
 
+    const prerequisitosPendentes =
+      semId != null
+        ? obterPrerequisitosPendentes({
+            id: comp.id,
+            alocacoes: estado.alocacoes,
+            statusMap: estado.status,
+            grafo,
+          })
+        : [];
+
     return {
       ...comp,
       codigoExibicao: codigo,
@@ -113,6 +124,8 @@ export function criarStoreGraduacao(curriculo, cursoId = 'ecomp') {
       statusAtual,
       situacaoVisual,
       motivoBloqueio: disponibilidade.motivo,
+      prerequisitosPendentes,
+      temPrerequisitoPendente: prerequisitosPendentes.length > 0,
       peso: grafo.peso(comp.id),
     };
   }

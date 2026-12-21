@@ -107,21 +107,9 @@ export function validarMovimentacao({
   const porSemId = new Map(semestres.map((s) => [s.id, s]));
   const simulado = { ...alocacoes, [id]: destino };
 
-  // 1. Movendo para "Disciplinas Pendentes" (null): só permite se nenhuma disciplina alocada depender dela
+  // 1. Movendo para "Disciplinas Pendentes" (null): sempre permitido;
+  // dependentes alocados permanecem onde estão e recebem alerta visual.
   if (destino === null) {
-    const dependentesAlocados = [...grafo.todosDescendentes(id)].filter((depId) => alocacoes[depId] != null);
-    if (dependentesAlocados.length) {
-      const lista = dependentesAlocados
-        .slice(0, 3)
-        .map((d) => `${grafo.porId.get(d)?.codigo ?? d} (${nomeSemestre(porSemId, alocacoes[d])})`)
-        .join(', ');
-      const extra = dependentesAlocados.length > 3 ? ` e +${dependentesAlocados.length - 3}` : '';
-      return {
-        ok: false,
-        motivo: `Não é possível deixar ${comp.codigo ?? comp.nome} como pendente: ela é pré-requisito de ${lista}${extra}.`,
-      };
-    }
-
     const falhaPct = verificarImpactoPercentual(componentes, simulado, personalizacoes, semestres, porSemId);
     if (falhaPct) return { ok: false, motivo: falhaPct };
 
@@ -380,4 +368,30 @@ export function validarStatus({ id, novoStatus, componentes, statusMap, personal
   }
 
   return { ok: true };
+}
+
+
+/**
+ * Retorna os pré-requisitos diretos de uma disciplina alocada que estão
+ * atualmente em "Disciplinas pendentes" (sem semestre alocado e não concluídos).
+ */
+export function obterPrerequisitosPendentes({ id, alocacoes, statusMap = {}, grafo }) {
+  if (!alocacoes || alocacoes[id] == null) return [];
+  const prereqs = grafo.prerequisitosDiretos.get(id) ?? [];
+  const pendentes = [];
+
+  for (const preId of prereqs) {
+    const estaPendente = alocacoes[preId] == null;
+    const jaConcluida = statusMap[preId] === 'concluida';
+    if (estaPendente && !jaConcluida) {
+      const preComp = grafo.porId.get(preId);
+      pendentes.push({
+        id: preId,
+        codigo: preComp?.codigo ?? preId,
+        nome: preComp?.nome ?? preId,
+      });
+    }
+  }
+
+  return pendentes;
 }

@@ -25,6 +25,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Módulos compartilhados extraídos para `public/js/shared/` (`cursoEmAtualizacaoView.js`, `gradeStorage.js`, `graduacaoStorage.js`, `ofertaNormalizer.js`, `time.js`, `curriculoSemestres.js` e `curriculoGraph.js`) para eliminar acoplamento direto entre features.
 
 ### Alterado
+- **graduacao**: removida a trava que impedia mover uma disciplina para "Disciplinas pendentes" quando havia dependentes alocados (`public/js/shared/curriculoGraph.js`). Agora as dependentes permanecem no semestre planejado e exibem alerta visual com o(s) código(s) do(s) pré-requisito(s) pendente(s) nas colunas, no modal e na exportação em PDF (`tests/unit/pendentesPrereq.test.js`).
 - **core**: separados os cursos `Filosofia`, `Física` e `Geografia` em entradas distintas de **Bacharelado** e **Licenciatura** em `public/js/core/cursos.js` (`filosofia-bach`, `filosofia-lic`, `fisica-bach`, `fisica-lic`, `geografia-bach`, `geografia-lic`), totalizando 31 cursos.
 - **hub**: removida a tag `4 ferramentas` exibida ao lado de Engenharia da Computação no seletor pesquisável de cursos (`public/js/features/hub/seletorCurso.js`).
 

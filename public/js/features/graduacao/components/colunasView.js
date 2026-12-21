@@ -44,6 +44,13 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
       const bEdit = b.editavel ? 1 : 0;
       if (aEdit !== bEdit) return aEdit - bEdit;
 
+      const cmpCodigo = String(a.codigoExibicao ?? '').localeCompare(
+        String(b.codigoExibicao ?? ''),
+        'pt-BR',
+        { numeric: true, sensitivity: 'base' }
+      );
+      if (cmpCodigo !== 0) return cmpCodigo;
+
       return (ordemOriginal.get(a.id) ?? 0) - (ordemOriginal.get(b.id) ?? 0);
     });
   }
@@ -108,7 +115,7 @@ export function gerarMarkupColunas(store, { interativo = true } = {}) {
         <header class="pendentes-box__topo">
           <div>
             <h3 class="pendentes-box__titulo">Disciplinas pendentes</h3>
-            <p class="pendentes-box__sub">Arraste para cá disciplinas que você pretende pegar depois (permitido apenas se nenhuma disciplina alocada depender delas).</p>
+            <p class="pendentes-box__sub">Arraste para cá disciplinas que você pretende pegar depois. Disciplinas alocadas que dependem delas ficarão marcadas com alerta de pré-requisito pendente.</p>
           </div>
           <span class="badge">${pendentes.length} · ${totais.pendentes}h</span>
         </header>
@@ -165,10 +172,12 @@ function htmlCardColuna(c, { interativo }) {
   const tag = interativo ? 'article' : 'div';
   const dragAttr = interativo ? 'draggable="true" tabindex="0" role="button"' : '';
   const slotNaoEscolhido = !ehExterna && c.editavel && !c.personalizada;
+  const codigosPrereqPendentes = (c.prerequisitosPendentes ?? []).map((p) => p.codigo).join(', ');
 
   const dica = [
     `${c.codigoExibicao} — ${c.nomeExibicao} (${c.cargaExibicao}h).`,
     ehExterna ? `Outro curso${c.cursoOrigem ? `: ${c.cursoOrigem}` : ''}.` : '',
+    codigosPrereqPendentes ? `Pré-requisito pendente: ${codigosPrereqPendentes}.` : '',
     c.motivoBloqueio ? `Bloqueada: ${c.motivoBloqueio}` : '',
     'Clique para editar ou arraste para outro semestre.',
   ]
@@ -191,13 +200,18 @@ function htmlCardColuna(c, { interativo }) {
       : '';
 
   return `
-    <${tag} class="col-card is-${c.situacaoVisual} ${slotNaoEscolhido ? 'is-editavel-vazio' : ''} ${ehExterna ? 'col-card--externa' : ''}"
+    <${tag} class="col-card is-${c.situacaoVisual} ${slotNaoEscolhido ? 'is-editavel-vazio' : ''} ${ehExterna ? 'col-card--externa' : ''} ${c.temPrerequisitoPendente ? 'col-card--alerta-prereq' : ''}"
             data-comp-id="${esc(c.id)}" ${dragAttr}
             title="${esc(dica)}">
       <span class="col-card__sem-badge ${ehExterna ? 'col-card__sem-badge--ext' : ''}" style="background:${corPadrao.cor};color:${corPadrao.texto}" title="${esc(tituloSemBadge)}">${esc(rotuloSemBadge)}</span>
       <span class="col-card__ch">${c.cargaExibicao}h</span>
       <strong class="col-card__codigo">${esc(c.codigoExibicao)}</strong>
       <span class="col-card__nome">${esc(c.nomeCurtoExibicao)}</span>
+      ${
+        codigosPrereqPendentes
+          ? `<span class="col-card__alerta-prereq">Pré-requisito pendente: ${esc(codigosPrereqPendentes)}</span>`
+          : ''
+      }
       ${hintTexto ? `<span class="col-card__edit-hint">${esc(hintTexto)}</span>` : ''}
     </${tag}>`;
 }
