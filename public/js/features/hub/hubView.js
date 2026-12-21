@@ -9,8 +9,8 @@ import {
 import { esc } from '../../shared/dom.js';
 import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
-import { contarSelecoesSalvas } from '../grade/data/storage.js';
-import { contarDisciplinasConcluidasSalvas } from '../graduacao/data/storage.js';
+import { contarSelecoesSalvas } from '../../shared/gradeStorage.js';
+import { contarDisciplinasConcluidasSalvas } from '../../shared/graduacaoStorage.js';
 import { montarSeletorCurso } from './seletorCurso.js';
 
 export function montarHub(raiz) {
