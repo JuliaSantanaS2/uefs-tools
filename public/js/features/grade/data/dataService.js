@@ -195,7 +195,7 @@ export async function carregarDadosDoCurso(curso, semestreItem) {
   const locais = carregarHorariosLocais(curso.id);
   const local = locais[semestreItem.id];
 
-  let json = null;
+  let json;
   let metaExtra = {
     periodo: semestreItem.id,
     fonte: semestreItem.fonte,

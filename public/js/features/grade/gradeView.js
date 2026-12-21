@@ -3,17 +3,17 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
-import { obterCursoAtivo } from '../../core/cursos.js';
-import { carregarPlanoSalvo } from '../graduacao/data/storage.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../hub/cursoEmAtualizacaoView.js';
+import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { montarRecursoIndisponivel } from '../hub/cursoEmAtualizacaoView.js';
+import { carregarPlanoSalvo } from '../../shared/graduacaoStorage.js';
 import {
-  carregarDadosDoCurso,
-  escolherSemestreInicial,
-  listarSemestresDoCurso,
+  HORARIOS_DISPONIVEIS,
+  carregarDados,
+  obterSemestreAtivoGrade,
 } from './data/dataService.js';
-import {
-  removerHorarioLocal,
-  salvarSemestreSessao,
-} from './data/storage.js';
+import { salvarSemestreAtivo } from './data/storage.js';
 import { criarStore } from './data/store.js';
 import { TIPOS, NOME_TIPO } from './data/normalizer.js';
 import { TURNOS, NOME_DIA } from './domain/time.js';
@@ -33,7 +33,6 @@ import { renderPainelSelecionadas } from './components/painelSelecionadas.js';
 import { abrirModalSugestoes } from './components/modalSugestoes.js';
 import { abrirModalDetalheEvento } from './components/modalDetalheEvento.js';
 import { abrirModalOutroCurso } from './components/modalOutroCurso.js';
-import { abrirModalAtualizarHorario } from './components/modalAtualizarHorario.js';
 import { abrirModalExportar } from './export/modalExportar.js';
 
 const CHAVE_PAINEL = 'hub-apps:grade-semestral:painel-aberto';
@@ -42,17 +41,36 @@ const CHAVE_SYNC = 'ecomp-tools:grade:sync-graduacao';
 
 export async function montarGrade(raiz) {
   const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'grade')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Organizador de Grade Semestral',
+      descricaoFerramenta: 'horários e turmas',
+    });
+    return;
+  }
+
+  const curso = obterCursoAtivo();
+  if (!cursoTemRecurso(curso, 'grade')) {
+    montarRecursoIndisponivel(raiz, {
+      curso,
+      tituloFerramenta: 'Organizador de Grade Semestral',
+      descricaoFerramenta: 'horários e turmas',
+    });
+    return;
+  }
+
   const view = document.createElement('div');
   view.className = 'grade';
   view.innerHTML = `
     <div class="grade-carregando">
       <div class="spinner"></div>
-      <p>Carregando horários de ${esc(curso.nome)}…</p>
+      <p>Carregando disciplinas…</p>
     </div>`;
   raiz.appendChild(view);
 
   let fecharModal = null;
-  let semestresDisponiveis = [];
+  let semestresDisponiveis;
   try {
     semestresDisponiveis = await listarSemestresDoCurso(curso);
   } catch {
@@ -91,7 +109,7 @@ export async function montarGrade(raiz) {
 
   let dados;
   try {
-    dados = await carregarDadosDoCurso(curso, semestreItem);
+    dados = await carregarDados(semestreAtivo);
   } catch (erro) {
     view.innerHTML = `
       <div class="grade-carregando">
@@ -120,8 +138,9 @@ export async function montarGrade(raiz) {
     syncAtivo: localStorage.getItem(CHAVE_SYNC) !== '0',
     abaMobile: 'agenda',
   };
+  let fecharModal = null;
 
-  view.innerHTML = templateBase(dados, semestreItem.id, semestresDisponiveis, curso);
+  view.innerHTML = templateBase(dados, semestreAtivo);
   view.dataset.aba = estado.abaMobile;
   view.classList.toggle('is-lateral-recolhida', estado.lateralRecolhida);
 
@@ -422,24 +441,12 @@ export async function montarGrade(raiz) {
 
   /* -------------------------------- Eventos -------------------------------- */
 
-  view.addEventListener('change', (e) => {
-    const selSem = e.target.closest('[data-semestre-select]');
-    if (selSem && view.contains(selSem)) {
-      const novo = selSem.value;
-      if (novo && novo !== semestreItem.id) {
-        salvarSemestreSessao(curso.id, novo);
-        toast(`Horário alterado para ${novo}`, 'info', 2500);
-        window.dispatchEvent(new HashChangeEvent('hashchange'));
-      }
-    }
-  });
-
   view.addEventListener('click', (e) => {
     const btnSemestre = e.target.closest('[data-semestre-troca]');
     if (btnSemestre && view.contains(btnSemestre)) {
       const novo = btnSemestre.dataset.semestreTroca;
-      if (novo && novo !== semestreItem.id) {
-        salvarSemestreSessao(curso.id, novo);
+      if (novo && novo !== semestreAtivo) {
+        salvarSemestreAtivo(novo);
         toast(`Horário alterado para ${novo}`, 'info', 2500);
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       }
@@ -514,30 +521,6 @@ export async function montarGrade(raiz) {
       case 'add-outro-curso':
         abrirOutroCurso();
         break;
-      case 'atualizar-horario':
-        if (fecharModal) fecharModal();
-        fecharModal = abrirModalAtualizarHorario({
-          curso,
-          modoInicial: 'ia',
-          aoPublicar: (periodo) => recarregarComSemestre(periodo),
-        });
-        break;
-      case 'editar-horario':
-        if (fecharModal) fecharModal();
-        fecharModal = abrirModalAtualizarHorario({
-          curso,
-          periodoInicial: semestreItem.id,
-          payloadInicial: dados.rawPayload,
-          modoInicial: 'manual',
-          podeRestaurarOficial: dados.meta.temOficial && dados.meta.fonte !== 'oficial',
-          aoPublicar: (periodo) => recarregarComSemestre(periodo),
-          aoRestaurarOficial: (periodo) => {
-            removerHorarioLocal(curso.id, periodo);
-            toast(`Horário oficial ${periodo} restaurado`, 'info', 2600);
-            recarregarComSemestre(periodo);
-          },
-        });
-        break;
       case 'editar-externa':
         e.stopPropagation();
         abrirOutroCurso(codigo);
@@ -597,7 +580,6 @@ export async function montarGrade(raiz) {
       e.key &&
       (e.key.startsWith('hub-apps:grade-semestral:') ||
         e.key.startsWith('ecomp-tools:grade:externas:') ||
-        e.key.startsWith(`uefs-tools:grade:${curso.id}:`) ||
         e.key === 'ecomp-tools:grade:semestre:v1')
     ) {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -622,97 +604,7 @@ export async function montarGrade(raiz) {
 
 /* ------------------------------- Templates ------------------------------- */
 
-function renderSeletorSemestres(semestresDisponiveis, semestreAtivo) {
-  if (semestresDisponiveis.length <= 3) {
-    return `
-      <div class="grade-semestre-ctrl" role="group" aria-label="Alternar horário do semestre">
-        <span class="grade-semestre-ctrl__label ocultar-mobile">Horário</span>
-        ${semestresDisponiveis
-          .map(
-            (h) => `
-              <button type="button"
-                      class="grade-semestre-btn ${h.id === semestreAtivo ? 'is-ativo' : ''}"
-                      data-semestre-troca="${esc(h.id)}"
-                      aria-pressed="${h.id === semestreAtivo}">
-                ${esc(h.rotulo)}
-              </button>`
-          )
-          .join('')}
-      </div>`;
-  }
-
-  return `
-    <label class="grade-semestre-select-wrap" aria-label="Alternar horário do semestre">
-      <span class="grade-semestre-ctrl__label ocultar-mobile">Horário</span>
-      <select class="select select--sm grade-semestre-select" data-semestre-select>
-        ${semestresDisponiveis
-          .map(
-            (h) => `<option value="${esc(h.id)}" ${h.id === semestreAtivo ? 'selected' : ''}>${esc(h.rotulo)}</option>`
-          )
-          .join('')}
-      </select>
-    </label>`;
-}
-
-function renderSeloFonte(meta) {
-  if (!meta || meta.fonte === 'oficial') return '';
-  const texto =
-    meta.fonte === 'comunidade'
-      ? `Enviado por aluno · v${meta.versao || 1}`
-      : `Salvo neste navegador · v${meta.versao || 1}`;
-  const titulo = meta.nota
-    ? `${texto} — ${meta.nota}`
-    : `${texto}. Clique em Editar para corrigir se encontrar algum erro.`;
-  return `<span class="badge badge--gold grade-fonte-badge" title="${esc(titulo)}">${esc(texto)}</span>`;
-}
-
-function templateSemHorario(curso) {
-  return `
-    <header class="grade-topo">
-      <div class="grade-topo__esq">
-        <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
-        <div>
-          <h1 class="grade-topo__titulo">Organizador de Grade Semestral</h1>
-          <p class="grade-topo__sub">${esc(curso.nome)} · UEFS</p>
-        </div>
-      </div>
-      <div class="grade-topo__dir">
-        ${botaoTemaHtml({ compacto: true })}
-        <button type="button" class="btn btn--primary" data-acao="atualizar-horario-ia">
-          ${icone('upload')} <span>Atualizar horário</span>
-        </button>
-      </div>
-    </header>
-
-    <section class="grade-sem-dados-wrap container">
-      <div class="grade-sem-dados glass">
-        <span class="em-atualizacao__dot-curso" style="--cor-curso:${esc(curso.tema.dot)}" aria-hidden="true"></span>
-        <span class="badge badge--violet">${icone('calendario')} Colaborativo</span>
-        <h2>Nenhum horário publicado para ${esc(curso.nome)} ainda</h2>
-        <p>
-          Você pode inaugurar o horário deste semestre em menos de 1 minuto — copiando o prompt pronto para uma IA (ChatGPT, Gemini ou Claude) com a foto/PDF do curso, ou inserindo manualmente.
-        </p>
-        <div class="grade-sem-dados__acoes">
-          <button type="button" class="btn btn--primary" data-acao="atualizar-horario-ia">
-            ${icone('copiar')} Importar com IA / JSON
-          </button>
-          <button type="button" class="btn" data-acao="atualizar-horario-manual">
-            ${icone('editar')} Inserir manualmente
-          </button>
-          ${
-            curso.url
-              ? `<a href="${esc(curso.url)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
-                  ${icone('externo')} Página do curso na UEFS
-                </a>`
-              : ''
-          }
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function templateBase(dados, semestreAtivo, semestresDisponiveis, curso) {
+function templateBase(dados, semestreAtivo) {
   const { meta, disciplinas } = dados;
   const semestres = opcoesDeSemestre(disciplinas);
   const porTipo = contarPorTipo(disciplinas);
@@ -723,20 +615,22 @@ function templateBase(dados, semestreAtivo, semestresDisponiveis, curso) {
         <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
         <div>
           <h1 class="grade-topo__titulo">Organizador de Grade Semestral</h1>
-          <p class="grade-topo__sub">
-            ${esc(curso?.nome || meta.curso)} · ${esc(meta.instituicao || 'UEFS')} · ${esc(meta.periodo)}
-            ${renderSeloFonte(meta)}
-          </p>
+          <p class="grade-topo__sub">${esc(meta.curso)} · ${esc(meta.instituicao)} · ${esc(meta.periodo)}</p>
         </div>
       </div>
       <div class="grade-topo__dir">
-        ${renderSeletorSemestres(semestresDisponiveis, semestreAtivo)}
-        <button type="button" class="btn btn--sm btn--ghost grade-btn-editar-hor" data-acao="editar-horario" title="Corrigir ou editar este horário">
-          ${icone('editar')} <span class="ocultar-mobile">Editar</span>
-        </button>
-        <button type="button" class="btn btn--sm btn--outline-brand" data-acao="atualizar-horario" title="Enviar ou atualizar horário de um semestre">
-          ${icone('upload')} <span class="ocultar-mobile">Horário</span>
-        </button>
+        <div class="grade-semestre-ctrl" role="group" aria-label="Alternar horário do semestre">
+          <span class="grade-semestre-ctrl__label ocultar-mobile">Horário</span>
+          ${HORARIOS_DISPONIVEIS.map(
+    (h) => `
+              <button type="button"
+                      class="grade-semestre-btn ${h.id === semestreAtivo ? 'is-ativo' : ''}"
+                      data-semestre-troca="${esc(h.id)}"
+                      aria-pressed="${h.id === semestreAtivo}">
+                ${esc(h.rotulo)}
+              </button>`
+  ).join('')}
+        </div>
         ${botaoTemaHtml({ compacto: true })}
         <button type="button" class="btn" id="btn-exportar" data-acao="exportar" disabled>
           ${icone('exportar')} <span>Exportar</span>
@@ -792,8 +686,8 @@ function templateBase(dados, semestreAtivo, semestresDisponiveis, curso) {
               <select id="filtro-tipo" class="select">
                 <option value="">Todos</option>
                 ${TIPOS.filter((t) => porTipo[t.id] > 0)
-                  .map((t) => `<option value="${t.id}">${esc(NOME_TIPO[t.id])} (${porTipo[t.id]})</option>`)
-                  .join('')}
+      .map((t) => `<option value="${t.id}">${esc(NOME_TIPO[t.id])} (${porTipo[t.id]})</option>`)
+      .join('')}
               </select>
             </label>
           </div>
@@ -865,8 +759,8 @@ function renderAlertaConflitos(container, conflitos) {
         <strong>${pluralizar(conflitos.length, 'conflito de horário detectado', 'conflitos de horário detectados')}</strong>
         <ul>
           ${conflitos
-            .map(
-              (c) => `<li>
+      .map(
+        (c) => `<li>
                 <button type="button" class="link-disc" data-acao="focar" data-codigo="${esc(c.a.disciplina.codigo)}">${esc(c.a.disciplina.codigo)} ${esc(c.a.numero)}</button>
                 <span class="alerta-conflitos__nome">${esc(c.a.disciplina.nome)}</span>
                 <span class="alerta-conflitos__x">×</span>
@@ -874,8 +768,8 @@ function renderAlertaConflitos(container, conflitos) {
                 <span class="alerta-conflitos__nome">${esc(c.b.disciplina.nome)}</span>
                 <span class="badge badge--danger">${esc(NOME_DIA[c.dia])} ${esc(c.inicio)}–${esc(c.fim)}</span>
               </li>`
-            )
-            .join('')}
+      )
+      .join('')}
         </ul>
       </div>
     </div>`;

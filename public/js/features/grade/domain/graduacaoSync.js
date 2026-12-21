@@ -1,4 +1,4 @@
-import { construirGrafo, verificarDisponibilidade } from '../../graduacao/domain/graph.js';
+import { construirGrafo, verificarDisponibilidade } from '../../../shared/curriculoGraph.js';
 
 /**
  * Equivalências entre os códigos da oferta semestral (SAGRES) e os componentes
