@@ -3,19 +3,19 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
-import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { aoMudarCurso, cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
 import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
+import { lerAbaGraduacao, salvarAbaGraduacao } from '../../shared/graduacaoStorage.js';
 import { carregarCurriculo } from './data/curriculoService.js';
 import { criarStoreGraduacao } from './data/store.js';
+import { curriculoTemArvore, extrairMetadadosCurriculo } from './domain/curriculoSchema.js';
 import { calcularProgressoCurso } from './domain/semestres.js';
 import { ARVORE_W, renderArvoreView } from './components/arvoreView.js';
 import { renderColunasView } from './components/colunasView.js';
 import { abrirModalDisciplina } from './components/modalDisciplina.js';
 import { abrirModalNovoSemestre } from './components/modalNovoSemestre.js';
 import { abrirModalOutroCursoGrad } from './components/modalOutroCursoGrad.js';
-import { abrirModalExportarGraduacao } from './export/pdfExporter.js';
-
-const CHAVE_ABA = 'ecomp-tools:graduacao:aba';
+import { abrirModalExportarGraduacao, exportarGraduacaoPdf } from './export/pdfExporter.js';
 
 export async function montarGraduacao(raiz) {
   const curso = obterCursoAtivo();
@@ -23,7 +23,7 @@ export async function montarGraduacao(raiz) {
     montarRecursoIndisponivel(raiz, {
       curso,
       tituloFerramenta: 'Organizador da Graduação',
-      descricaoFerramenta: 'currículo e árvore de dependências',
+      descricaoFerramenta: 'currículo e planejamento por semestres',
     });
     return;
   }
@@ -33,14 +33,25 @@ export async function montarGraduacao(raiz) {
   view.innerHTML = `
     <div class="grade-carregando">
       <div class="spinner"></div>
-      <p>Carregando currículo de Engenharia de Computação…</p>
+      <p>Carregando currículo de ${esc(curso.nome)}…</p>
     </div>`;
   raiz.appendChild(view);
 
+  let desmontado = false;
+  let fecharModal = null;
+  let cancelarAssinatura = null;
+
+  const cancelarTrocaCurso = aoMudarCurso(() => {
+    if (!desmontado) {
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+  });
+
   let dados;
   try {
-    dados = await carregarCurriculo();
+    dados = await carregarCurriculo(curso);
   } catch (erro) {
+    if (desmontado) return () => cancelarTrocaCurso();
     view.innerHTML = `
       <div class="grade-carregando">
         ${icone('alerta')}
@@ -54,15 +65,23 @@ export async function montarGraduacao(raiz) {
     view.querySelector('#btn-tentar-grad')?.addEventListener('click', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
+    return () => {
+      desmontado = true;
+      cancelarTrocaCurso();
+    };
+  }
+
+  if (desmontado) {
+    cancelarTrocaCurso();
     return;
   }
 
-  const store = criarStoreGraduacao(dados.curriculo);
-  let abaAtual = localStorage.getItem(CHAVE_ABA) === 'colunas' ? 'colunas' : 'arvore';
+  const suportaArvore = curriculoTemArvore(dados.curriculo);
+  const store = criarStoreGraduacao(dados.curriculo, curso.id);
+  let abaAtual = suportaArvore ? lerAbaGraduacao(curso.id) : 'colunas';
   let zoomArvore = calcularZoomAjustado();
-  let fecharModal = null;
 
-  view.innerHTML = templateBase(dados.curriculo);
+  view.innerHTML = templateBase(dados.curriculo, { suportaArvore });
 
   const el = {
     conteudo: view.querySelector('#grad-conteudo'),
@@ -79,6 +98,12 @@ export async function montarGraduacao(raiz) {
   }
 
   function atualizarAbas() {
+    if (!suportaArvore) {
+      abaAtual = 'colunas';
+      el.controlesArvore.hidden = true;
+      el.controlesColunas.hidden = false;
+      return;
+    }
     view.querySelectorAll('[data-aba-grad]').forEach((btn) => {
       const ativa = btn.dataset.abaGrad === abaAtual;
       btn.classList.toggle('is-ativa', ativa);
@@ -100,9 +125,13 @@ export async function montarGraduacao(raiz) {
         <i class="grad-stat__dot"></i>
         <strong>${p.chCursando}h</strong> cursando
       </span>
-      <span class="grad-stat">
-        MI+MO+DO: <strong>${p.pctMiMoDo}%</strong>
-      </span>
+      ${
+        p.totalMiMoDo > 0
+          ? `<span class="grad-stat">
+              MI+MO+DO: <strong>${p.pctMiMoDo}%</strong>
+            </span>`
+          : ''
+      }
       <span class="grad-stat grad-stat--muted">
         ${p.concluidas}/${p.totalComponentes} componentes
       </span>
@@ -120,7 +149,7 @@ export async function montarGraduacao(raiz) {
     renderProgresso();
     el.zoomLabel.textContent = `${Math.round(zoomArvore * 100)}%`;
 
-    if (abaAtual === 'arvore') {
+    if (suportaArvore && abaAtual === 'arvore') {
       renderArvoreView(el.conteudo, store, {
         zoom: zoomArvore,
         aoSelecionarCard: abrirEditor,
@@ -198,9 +227,10 @@ export async function montarGraduacao(raiz) {
   }
 
   async function restaurarTudo() {
+    const refCurriculo = dados.curriculo.resolucao || dados.curriculo.ppc || 'currículo padrão do curso';
     const ok = await confirmar({
       titulo: 'Restaurar fluxograma padrão?',
-      mensagem: 'Todas as movimentações de semestres, status, optativas escolhidas e disciplinas de outro curso serão removidas, voltando ao padrão da Resolução 073/2023.',
+      mensagem: `Todas as movimentações de semestres, status, optativas escolhidas e disciplinas de outro curso serão removidas, voltando ao padrão (${refCurriculo}).`,
       textoConfirmar: 'Restaurar padrão',
       perigo: true,
     });
@@ -212,9 +242,9 @@ export async function montarGraduacao(raiz) {
 
   view.addEventListener('click', (e) => {
     const btnAba = e.target.closest('[data-aba-grad]');
-    if (btnAba) {
+    if (btnAba && suportaArvore) {
       abaAtual = btnAba.dataset.abaGrad;
-      localStorage.setItem(CHAVE_ABA, abaAtual);
+      salvarAbaGraduacao(abaAtual, curso.id);
       renderCorpo();
       return;
     }
@@ -246,28 +276,39 @@ export async function montarGraduacao(raiz) {
         break;
       case 'exportar-pdf':
         if (fecharModal) fecharModal();
-        fecharModal = abrirModalExportarGraduacao({ store, abaAtual });
+        if (!suportaArvore) {
+          exportarGraduacaoPdf(store, 'colunas');
+        } else {
+          fecharModal = abrirModalExportarGraduacao({ store, abaAtual });
+        }
         break;
     }
   });
 
-  const cancelarAssinatura = store.assinar(renderCorpo);
+  cancelarAssinatura = store.assinar(renderCorpo);
   renderCorpo();
 
   return () => {
-    cancelarAssinatura();
+    desmontado = true;
+    cancelarTrocaCurso();
+    cancelarAssinatura?.();
     if (fecharModal) fecharModal();
   };
 }
 
-function templateBase(curriculo) {
+function templateBase(curriculo, { suportaArvore = true } = {}) {
+  const meta = extrairMetadadosCurriculo(curriculo);
+  const subtitulo = [curriculo.curso, curriculo.instituicao, curriculo.resolucao || curriculo.ppc]
+    .filter(Boolean)
+    .join(' · ');
+
   return `
     <header class="grade-topo">
       <div class="grade-topo__esq">
         <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
         <div>
           <h1 class="grade-topo__titulo">Organizador da Graduação</h1>
-          <p class="grade-topo__sub">${esc(curriculo.curso)} · ${esc(curriculo.instituicao)} · ${esc(curriculo.resolucao)}</p>
+          <p class="grade-topo__sub">${esc(subtitulo)}</p>
         </div>
       </div>
       <div class="grade-topo__dir">
@@ -279,19 +320,23 @@ function templateBase(curriculo) {
     </header>
 
     <div class="grad-barra">
-      <div class="grad-tabs" role="tablist" aria-label="Modo de visualização">
-        <button type="button" role="tab" class="grad-tab is-ativa" data-aba-grad="arvore" aria-selected="true">
-          ${icone('arvore')} Árvore de Dependências
-        </button>
-        <button type="button" role="tab" class="grad-tab" data-aba-grad="colunas" aria-selected="false">
-          ${icone('colunas')} Planejamento por Semestres
-        </button>
-      </div>
+      ${
+        suportaArvore
+          ? `<div class="grad-tabs" role="tablist" aria-label="Modo de visualização">
+              <button type="button" role="tab" class="grad-tab is-ativa" data-aba-grad="arvore" aria-selected="true">
+                ${icone('arvore')} Árvore de Dependências
+              </button>
+              <button type="button" role="tab" class="grad-tab" data-aba-grad="colunas" aria-selected="false">
+                ${icone('colunas')} Planejamento por Semestres
+              </button>
+            </div>`
+          : ''
+      }
 
       <div class="grad-progresso" id="grad-progresso"></div>
 
       <div class="grad-ferramentas">
-        <div class="grad-zoom" id="grad-controles-arvore">
+        <div class="grad-zoom" id="grad-controles-arvore" ${suportaArvore ? '' : 'hidden'}>
           <button type="button" class="btn btn--sm btn--icon" data-acao="zoom-menos" title="Diminuir zoom">−</button>
           <button type="button" class="btn btn--sm" data-acao="zoom-ajustar" id="grad-zoom-label" title="Ajustar à tela">100%</button>
           <button type="button" class="btn btn--sm btn--icon" data-acao="zoom-mais" title="Aumentar zoom">+</button>
@@ -299,7 +344,7 @@ function templateBase(curriculo) {
         <button type="button" class="btn btn--sm btn--outline-brand" data-acao="add-outro-curso-grad" title="Adicionar disciplina cursada em outro curso">
           ${icone('mais')} <span>Outro curso</span>
         </button>
-        <div class="grad-col-acoes" id="grad-controles-colunas" hidden>
+        <div class="grad-col-acoes" id="grad-controles-colunas" ${suportaArvore ? 'hidden' : ''}>
           <button type="button" class="btn btn--sm" data-acao="add-semestre">${icone('mais')} Semestre</button>
         </div>
         <button type="button" class="btn btn--sm btn--ghost" data-acao="restaurar" title="Restaurar plano padrão do fluxograma">
@@ -311,12 +356,18 @@ function templateBase(curriculo) {
     <div class="grad-conteudo" id="grad-conteudo"></div>
 
     <footer class="grad-rodape">
-      <span>
-        Árvore de dependências baseada no projeto de
-        <a href="https://github.com/julipinto/ECOMP_dependecy_tree" target="_blank" rel="noopener noreferrer">
-          Juliana Pinto (julipinto/ECOMP_dependecy_tree) ${icone('externo')}
-        </a>
-      </span>
+      ${
+        suportaArvore
+          ? `<span>
+              Árvore de dependências baseada no projeto de
+              <a href="https://github.com/julipinto/ECOMP_dependecy_tree" target="_blank" rel="noopener noreferrer">
+                Juliana Pinto (julipinto/ECOMP_dependecy_tree) ${icone('externo')}
+              </a>
+            </span>`
+          : `<span>
+              ${meta.resumo ? `${esc(meta.resumo)} · ` : ''}${esc(meta.aviso)}
+            </span>`
+      }
     </footer>
   `;
 }

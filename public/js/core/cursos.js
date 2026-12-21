@@ -157,8 +157,15 @@ function definirCurso({
   tema,
   aliases = [],
   marca = 'UEFS',
+  curriculo = null,
   recursos = RECURSOS_VAZIOS,
 }) {
+  const recursosFinais = {
+    ...RECURSOS_VAZIOS,
+    ...recursos,
+    ...(curriculo?.url && recursos.graduacao === undefined ? { graduacao: true } : {}),
+  };
+
   return {
     id,
     nome,
@@ -166,7 +173,8 @@ function definirCurso({
     url,
     marca,
     aliases,
-    recursos: { ...RECURSOS_VAZIOS, ...recursos },
+    curriculo,
+    recursos: recursosFinais,
     tema: tema ?? gerarTemaCurso(matiz, saturacao),
   };
 }
@@ -263,6 +271,12 @@ export const CURSOS_UEFS = [
     tema: TEMA_ECOMP,
     marca: 'Ecomp',
     aliases: ['ecomp', 'computacao', 'engenharia de computacao', 'eng computacao'],
+    curriculo: {
+      url: 'data/curriculo_ecomp_073_2023.json',
+      temArvore: true,
+      urlOptativas: 'data/optativas_ecomp.json',
+      urlOferta: 'data/horarios/disciplinas_uefs_2027_1.json',
+    },
     recursos: {
       grade: true,
       graduacao: true,

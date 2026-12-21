@@ -40,12 +40,12 @@ function montarComponenteExterno(bruto) {
  * com suporte a semestres regulares extras, semestres de férias (ex.: 2026.2E)
  * e disciplinas extras cursadas em outro curso.
  */
-export function criarStoreGraduacao(curriculo) {
+export function criarStoreGraduacao(curriculo, cursoId = 'ecomp') {
   const componentesOficiais = curriculo.componentes;
   const semestresPadrao = curriculo.total_semestres_padrao ?? 10;
   const assinantes = new Set();
 
-  const estado = criarEstadoInicial(componentesOficiais, semestresPadrao, carregarPlanoSalvo());
+  const estado = criarEstadoInicial(componentesOficiais, semestresPadrao, carregarPlanoSalvo(cursoId));
   let todosComponentes = [...componentesOficiais, ...estado.extras];
   let grafo = construirGrafo(todosComponentes);
 
@@ -55,7 +55,7 @@ export function criarStoreGraduacao(curriculo) {
   }
 
   function persistirENotificar() {
-    salvarPlano(estado);
+    salvarPlano(estado, cursoId);
     assinantes.forEach((fn) => fn());
   }
 

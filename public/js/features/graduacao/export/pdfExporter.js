@@ -87,16 +87,24 @@ export function montarHtmlImpressaoGraduacao(store, modo = 'ambos') {
   const prog = calcularProgressoCurso(store.componentes, status, personalizacoes);
   const geradoEm = new Date().toLocaleDateString('pt-BR');
 
+  const subtituloCurso = [
+    store.curriculo.curso,
+    store.curriculo.instituicao,
+    store.curriculo.resolucao || store.curriculo.ppc,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   const cabecalho = (subtitulo) => `
     <header class="print-topo">
       <div>
         <h1 class="print-topo__titulo">Organizador da Graduação — ${esc(subtitulo)}</h1>
-        <p class="print-topo__sub">${esc(store.curriculo.curso)} · ${esc(store.curriculo.instituicao)} · ${esc(store.curriculo.resolucao)}</p>
+        <p class="print-topo__sub">${esc(subtituloCurso)}</p>
       </div>
       <div class="print-topo__meta">
         <span>Concluídas: ${prog.chConcluida}h (${prog.pctTotal}%)</span>
         <span>Cursando: ${prog.chCursando}h</span>
-        <span>MI+MO+DO: ${prog.pctMiMoDo}%</span>
+        ${prog.totalMiMoDo > 0 ? `<span>MI+MO+DO: ${prog.pctMiMoDo}%</span>` : ''}
         ${prog.extrasTotal ? `<span>Outro curso: ${prog.extrasTotal} (${prog.chExtrasTotal}h)</span>` : ''}
         <span>Gerado em ${esc(geradoEm)}</span>
       </div>
