@@ -4,7 +4,7 @@ import { CATEGORIAS_MATERIAL } from './classifier.js';
 export function criarFiltrosMateriais(cursoSlug = '') {
   return {
     busca: '',
-    curso_slug: cursoSlug,
+    cursos: cursoSlug ? [cursoSlug] : [],
     semestre: '',
     disciplina: '',
     periodo_letivo: '',
@@ -17,6 +17,7 @@ export function criarFiltrosMateriais(cursoSlug = '') {
 export function haFiltrosMateriaisAtivos(f) {
   return Boolean(
     f.busca.trim() ||
+      (Array.isArray(f.cursos) && f.cursos.length > 0) ||
       f.semestre ||
       f.disciplina ||
       f.periodo_letivo ||
@@ -27,6 +28,9 @@ export function haFiltrosMateriaisAtivos(f) {
 }
 
 export function itemPassaSemCategoria(item, f) {
+  if (Array.isArray(f.cursos) && f.cursos.length > 0 && item.curso_slug) {
+    if (!f.cursos.includes(item.curso_slug)) return false;
+  }
   if (f.semestre && item.semestre !== f.semestre) return false;
   if (f.disciplina && item.disciplina !== f.disciplina && item.disciplina_codigo !== f.disciplina) {
     return false;

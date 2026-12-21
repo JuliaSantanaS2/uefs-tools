@@ -143,7 +143,7 @@ function gerarTemaCurso(h, s) {
 const RECURSOS_VAZIOS = {
   grade: false,
   graduacao: false,
-  materiais: false,
+  materiais: true,
   avaliacao: false,
 };
 

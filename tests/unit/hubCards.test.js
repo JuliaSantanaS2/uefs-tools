@@ -98,8 +98,17 @@ describe('Hub cards por tipo de curso', () => {
     assert.deepEqual(dirGrad.tags, ['Fluxograma']);
     assert.ok(dirGrad.descricao.includes('Direito'));
 
-    assert.equal(dirMat.emAtualizacao, true);
-    assert.ok(dirMat.tags.includes('Em breve'));
+    assert.equal(dirMat.emAtualizacao, false);
+    assert.deepEqual(dirMat.tags, ['Materiais', 'Colaborativo']);
     assert.ok(dirMat.descricao.includes('Direito'));
+
+    const cursoSemRecurso = {
+      id: 'teste-indisponivel',
+      nome: 'Curso Teste',
+      recursos: { grade: false, graduacao: false, materiais: false, avaliacao: false },
+    };
+    const gradIndisp = obterAplicacoesDoCurso(cursoSemRecurso).find((a) => a.id === 'graduacao');
+    assert.equal(gradIndisp.emAtualizacao, true);
+    assert.ok(gradIndisp.tags.includes('Em breve'));
   });
 });

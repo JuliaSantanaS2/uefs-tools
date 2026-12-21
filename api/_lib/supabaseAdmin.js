@@ -70,7 +70,19 @@ export async function listarMateriais(filtros = {}) {
   params.set('status_moderacao', 'neq.removido');
   params.set('order', 'criado_em.desc');
 
-  if (filtros.curso_slug) params.set('curso_slug', `eq.${filtros.curso_slug}`);
+  if (filtros.cursos) {
+    const lista = String(filtros.cursos)
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (lista.length === 1) {
+      params.set('curso_slug', `eq.${lista[0]}`);
+    } else if (lista.length > 1) {
+      params.set('curso_slug', `in.(${lista.join(',')})`);
+    }
+  } else if (filtros.curso_slug) {
+    params.set('curso_slug', `eq.${filtros.curso_slug}`);
+  }
   if (filtros.disciplina_codigo) {
     params.set('disciplina_codigo', `eq.${normalizarCodigoDisciplina(filtros.disciplina_codigo)}`);
   }

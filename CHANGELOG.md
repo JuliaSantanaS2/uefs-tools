@@ -8,6 +8,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ## [Não lançado]
 
 ### Adicionado
+- **materiais**: liberado o Banco de Materiais para todos os cursos da UEFS (`public/js/core/cursos.js`) e adicionado filtro multi-curso com checkboxes (`materiaisView.js`, `domain/filters.js`, `materiaisApi.js`, `api/_lib/supabaseAdmin.js`) permitindo consultar materiais de vários cursos simultaneamente.
 - **materiais**: interface de envio múltiplo em lote (`modalContribuir.js`), categorização colaborativa (`modalCategorizar.js`), filtro/aba "Sem categoria (ajude a classificar)", filtros combinados por curso/disciplina/período/unidade/categoria (sem professor) e reporte/solicitação de remoção (`materiaisView.js`, `public/css/materiais.css`).
 - **materiais**: camada serverless (`api/materiais/index.js`, `api/materiais/[id].js`, `api/_lib/supabaseAdmin.js`, `api/_lib/driveClient.js`, `api/_lib/rateLimit.js`), roteamento local em `server.js` e adaptador frontend `public/js/features/materiais/data/materiaisApi.js` com testes em `tests/unit/materiaisApi.test.js`.
 - **materiais**: arquitetura híbrida Google Drive + PostgreSQL (Supabase) com migration SQL (`supabase/migrations/001_materiais.sql`), `.env.example`, documentação (`docs/materiais-drive-supabase.md`), regras puras em `public/js/features/materiais/domain/materiaisSchema.js` (`EXIBIR_PROFESSOR = false`, hierarquia do Drive, validação de arquivos/período, lote) e testes unitários em `tests/unit/materiaisSchema.test.js` integrados ao `npm run verify`.

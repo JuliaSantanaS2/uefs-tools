@@ -3,7 +3,7 @@ import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
 import { confirmar } from '../../shared/confirm.js';
-import { CURSOS_UEFS, cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { CURSOS_UEFS, CURSO_PADRAO_ID, cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
 import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import {
   buscarAcervoRemoto,
@@ -69,7 +69,7 @@ export async function montarMateriais(raiz) {
 
     try {
       const resBanco = await buscarMateriaisBanco({
-        curso_slug: filtros.curso_slug || undefined,
+        cursos: filtros.cursos,
       });
 
       if (desmontado) return;
@@ -91,13 +91,25 @@ export async function montarMateriais(raiz) {
         return;
       }
 
-      // Fallback para o modo legado (Drive/Apps Script) quando Supabase ainda não está configurado
+      // Fallback para o modo legado (Drive/Apps Script) apenas em EComp quando banco ainda não está configurado
       modoBanco = false;
       avisoConfig = resBanco.mensagem || '';
     } catch (err) {
       if (desmontado) return;
       modoBanco = false;
       avisoConfig = err.message || '';
+    }
+
+    if (curso.id !== CURSO_PADRAO_ID) {
+      atualizandoEmFundo = false;
+      aplicarAcervo({
+        itens: [],
+        pastaRaiz: { nome: `Acervo · ${curso.nome}`, url: obterUrlPastaDrive() },
+      });
+      if (!view.querySelector('#mat-conteudo')) montarEstrutura();
+      else atualizarOpcoesFiltros();
+      renderLista();
+      return;
     }
 
     try {
@@ -208,15 +220,32 @@ export async function montarMateriais(raiz) {
                      value="${esc(filtros.busca)}" autocomplete="off" />
             </label>
 
-            <label class="field">
-              <span class="field__label">Curso</span>
-              <select id="mat-curso" class="select">
-                <option value="">Todos os cursos</option>
-                ${CURSOS_UEFS.map(
-                  (c) => `<option value="${esc(c.id)}" ${filtros.curso_slug === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`
-                ).join('')}
-              </select>
-            </label>
+            <div class="field">
+              <span class="field__label">Cursos</span>
+              <div class="mat-cursos-multi" id="mat-cursos-multi">
+                <button type="button" class="select mat-cursos-multi__btn" id="mat-cursos-btn" aria-expanded="false">
+                  <span id="mat-cursos-resumo"></span>
+                </button>
+                <div class="mat-cursos-multi__painel" id="mat-cursos-painel" hidden>
+                  <div class="mat-cursos-multi__topo">
+                    <input type="search" id="mat-cursos-busca" class="input input--sm" placeholder="Filtrar cursos…" autocomplete="off" />
+                    <div class="mat-cursos-multi__atalhos">
+                      <button type="button" class="btn btn--sm btn--ghost" data-acao="cursos-apenas-atual">Só ${esc(curso.nome)}</button>
+                      <button type="button" class="btn btn--sm btn--ghost" data-acao="cursos-todos">Todos</button>
+                    </div>
+                  </div>
+                  <div class="mat-cursos-multi__lista" id="mat-cursos-lista">
+                    ${CURSOS_UEFS.map(
+                      (c) => `
+                        <label class="mat-cursos-multi__item" data-curso-nome="${esc(c.nome.toLowerCase())}">
+                          <input type="checkbox" class="mat-curso-check" value="${esc(c.id)}" ${filtros.cursos.includes(c.id) ? 'checked' : ''} />
+                          <span>${esc(c.nome)}</span>
+                        </label>`
+                    ).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <label class="field">
               <span class="field__label">Disciplina</span>
@@ -276,16 +305,80 @@ export async function montarMateriais(raiz) {
       }, 150)
     );
 
-    const selCurso = view.querySelector('#mat-curso');
-    selCurso?.addEventListener('change', () => {
-      filtros.curso_slug = selCurso.value;
+    const btnCursos = view.querySelector('#mat-cursos-btn');
+    const painelCursos = view.querySelector('#mat-cursos-painel');
+    const buscaCursos = view.querySelector('#mat-cursos-busca');
+
+    function atualizarResumoCursos() {
+      const elResumo = view.querySelector('#mat-cursos-resumo');
+      if (!elResumo) return;
+      if (!filtros.cursos.length) {
+        elResumo.textContent = 'Todos os cursos';
+      } else if (filtros.cursos.length === 1) {
+        const achado = CURSOS_UEFS.find((c) => c.id === filtros.cursos[0]);
+        elResumo.textContent = achado ? achado.nome : filtros.cursos[0];
+      } else {
+        elResumo.textContent = `${filtros.cursos.length} cursos selecionados`;
+      }
+      view.querySelectorAll('.mat-curso-check').forEach((chk) => {
+        chk.checked = filtros.cursos.includes(chk.value);
+      });
+    }
+
+    function aplicarSelecaoCursos() {
+      atualizarResumoCursos();
       filtros.disciplina = '';
       if (modoBanco) carregar({ forcar: false });
       else {
         renderSelectDisciplinas();
         renderLista();
       }
+    }
+
+    btnCursos?.addEventListener('click', () => {
+      if (!painelCursos) return;
+      const abrir = painelCursos.hidden;
+      painelCursos.hidden = !abrir;
+      btnCursos.setAttribute('aria-expanded', String(abrir));
+      if (abrir) buscaCursos?.focus();
     });
+
+    buscaCursos?.addEventListener('input', () => {
+      const q = buscaCursos.value.trim().toLowerCase();
+      view.querySelectorAll('.mat-cursos-multi__item').forEach((itemEl) => {
+        const nome = itemEl.dataset.cursoNome || '';
+        itemEl.hidden = Boolean(q && !nome.includes(q));
+      });
+    });
+
+    painelCursos?.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('mat-curso-check')) return;
+      const selecionados = [...view.querySelectorAll('.mat-curso-check:checked')].map((c) => c.value);
+      filtros.cursos = selecionados;
+      aplicarSelecaoCursos();
+    });
+
+    painelCursos?.addEventListener('click', (e) => {
+      const acao = e.target.closest('[data-acao]')?.dataset.acao;
+      if (acao === 'cursos-apenas-atual') {
+        filtros.cursos = [curso.id];
+        aplicarSelecaoCursos();
+      } else if (acao === 'cursos-todos') {
+        filtros.cursos = [];
+        aplicarSelecaoCursos();
+      }
+    });
+
+    const aoClicarForaCursos = (e) => {
+      const multi = view.querySelector('#mat-cursos-multi');
+      if (painelCursos && !painelCursos.hidden && multi && !multi.contains(e.target)) {
+        painelCursos.hidden = true;
+        btnCursos?.setAttribute('aria-expanded', 'false');
+      }
+    };
+    document.addEventListener('click', aoClicarForaCursos);
+
+    atualizarResumoCursos();
 
     const selDisc = view.querySelector('#mat-disciplina');
     selDisc?.addEventListener('change', () => {
@@ -564,8 +657,16 @@ export async function montarMateriais(raiz) {
         if (input) input.value = '';
         if (inputPer) inputPer.value = '';
         if (selUn) selUn.value = '';
-        renderSelectDisciplinas();
-        renderLista();
+        view.querySelectorAll('.mat-curso-check').forEach((chk) => {
+          chk.checked = filtros.cursos.includes(chk.value);
+        });
+        const elResumo = view.querySelector('#mat-cursos-resumo');
+        if (elResumo) elResumo.textContent = curso.nome;
+        if (modoBanco) carregar({ forcar: false });
+        else {
+          renderSelectDisciplinas();
+          renderLista();
+        }
         break;
       }
     }

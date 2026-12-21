@@ -48,7 +48,9 @@ function normalizarItemBanco(raw) {
 export async function buscarMateriaisBanco(filtros = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(filtros)) {
-    if (v !== undefined && v !== null && String(v).trim() !== '' && v !== 'todos') {
+    if (Array.isArray(v)) {
+      if (v.length > 0) params.set(k, v.join(','));
+    } else if (v !== undefined && v !== null && String(v).trim() !== '' && v !== 'todos') {
       params.set(k, String(v).trim());
     }
   }

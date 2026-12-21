@@ -777,3 +777,63 @@ html[data-theme='dark'] .mat-cat--gabarito {
     grid-template-columns: 1fr;
   }
 }
+
+/* Seletor multi-curso com checkboxes */
+.mat-cursos-multi {
+  position: relative;
+}
+.mat-cursos-multi__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+.mat-cursos-multi__btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mat-cursos-multi__painel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 40;
+  width: min(320px, 90vw);
+  padding: 0.6rem;
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.mat-cursos-multi__topo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.mat-cursos-multi__atalhos {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.mat-cursos-multi__lista {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.mat-cursos-multi__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.mat-cursos-multi__item:hover {
+  background: var(--surface-2);
+}
