@@ -237,6 +237,10 @@ export const CURSOS_UEFS = [
     matiz: 204,
     saturacao: 56,
     aliases: ['contabilidade', 'cc'],
+    curriculo: {
+      url: 'data/curriculo_ciencias_contabeis.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'economicas',
@@ -245,6 +249,23 @@ export const CURSOS_UEFS = [
     matiz: 196,
     saturacao: 54,
     aliases: ['economia', 'eco'],
+    curriculo: {
+      url: 'data/curriculo_ciencias_economicas.json',
+      temArvore: false,
+    },
+  }),
+  definirCurso({
+    id: 'design',
+    nome: 'Design',
+    nomeCompleto: 'Bacharelado em Design',
+    url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=1',
+    matiz: 312,
+    saturacao: 56,
+    aliases: ['des', 'design grafico', 'produto'],
+    curriculo: {
+      url: 'data/curriculo_design.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'direito',
@@ -253,6 +274,23 @@ export const CURSOS_UEFS = [
     matiz: 346,
     saturacao: 56,
     aliases: ['dir', 'juridico'],
+    curriculo: {
+      url: 'data/curriculo_direito.json',
+      temArvore: false,
+    },
+  }),
+  definirCurso({
+    id: 'educacao-fisica-bach',
+    nome: 'Educação Física (Bacharelado)',
+    nomeCompleto: 'Bacharelado em Educação Física',
+    url: 'https://www.uefs.br/modules/conteudo/conteudo.php?conteudo=24',
+    matiz: 162,
+    saturacao: 54,
+    aliases: ['ed fisica', 'edf', 'bacharelado'],
+    curriculo: {
+      url: 'data/curriculo_educacao_fisica_bach.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'educacao-fisica',
@@ -262,6 +300,10 @@ export const CURSOS_UEFS = [
     matiz: 14,
     saturacao: 62,
     aliases: ['ed fisica', 'edf', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_educacao_fisica_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'enfermagem',
@@ -270,6 +312,10 @@ export const CURSOS_UEFS = [
     matiz: 176,
     saturacao: 58,
     aliases: ['enf', 'saude'],
+    curriculo: {
+      url: 'data/curriculo_enfermagem.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'eng-civil',
@@ -278,6 +324,10 @@ export const CURSOS_UEFS = [
     matiz: 215,
     saturacao: 46,
     aliases: ['civil', 'eng civil', 'daec'],
+    curriculo: {
+      url: 'data/curriculo_engenharia_civil.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'ecomp',
@@ -307,6 +357,10 @@ export const CURSOS_UEFS = [
     matiz: 30,
     saturacao: 60,
     aliases: ['alimentos', 'eng alimentos'],
+    curriculo: {
+      url: 'data/curriculo_engenharia_de_alimentos.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'farmacia',
@@ -315,6 +369,10 @@ export const CURSOS_UEFS = [
     matiz: 184,
     saturacao: 56,
     aliases: ['farm', 'farma'],
+    curriculo: {
+      url: 'data/curriculo_farmacia.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'filosofia-bach',
@@ -324,6 +382,10 @@ export const CURSOS_UEFS = [
     matiz: 276,
     saturacao: 48,
     aliases: ['filo', 'filosofia', 'bacharelado'],
+    curriculo: {
+      url: 'data/curriculo_filosofia_bach.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'filosofia-lic',
@@ -333,6 +395,10 @@ export const CURSOS_UEFS = [
     matiz: 286,
     saturacao: 46,
     aliases: ['filo', 'filosofia', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_filosofia_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'fisica-bach',
@@ -342,6 +408,10 @@ export const CURSOS_UEFS = [
     matiz: 238,
     saturacao: 60,
     aliases: ['fis', 'fisica', 'bacharelado'],
+    curriculo: {
+      url: 'data/curriculo_fisica_bach.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'fisica-lic',
@@ -351,6 +421,10 @@ export const CURSOS_UEFS = [
     matiz: 224,
     saturacao: 58,
     aliases: ['fis', 'fisica', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_fisica_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'geografia-bach',
@@ -360,6 +434,10 @@ export const CURSOS_UEFS = [
     matiz: 76,
     saturacao: 46,
     aliases: ['geo', 'geografia', 'bacharelado'],
+    curriculo: {
+      url: 'data/curriculo_geografia_bach.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'geografia-lic',
@@ -369,6 +447,10 @@ export const CURSOS_UEFS = [
     matiz: 88,
     saturacao: 44,
     aliases: ['geo', 'geografia', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_geografia_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'historia',
@@ -378,6 +460,10 @@ export const CURSOS_UEFS = [
     matiz: 24,
     saturacao: 50,
     aliases: ['hist', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_historia_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'letras-espanhol',
@@ -387,6 +473,10 @@ export const CURSOS_UEFS = [
     matiz: 354,
     saturacao: 50,
     aliases: ['letras', 'espanhol', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_letras_espanhol_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'letras-frances',
@@ -396,6 +486,10 @@ export const CURSOS_UEFS = [
     matiz: 250,
     saturacao: 54,
     aliases: ['letras', 'frances', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_letras_frances_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'letras-ingles',
@@ -405,6 +499,10 @@ export const CURSOS_UEFS = [
     matiz: 326,
     saturacao: 52,
     aliases: ['letras', 'ingles', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_letras_ingles_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'letras-vernaculas',
@@ -414,6 +512,10 @@ export const CURSOS_UEFS = [
     matiz: 312,
     saturacao: 46,
     aliases: ['letras', 'vernaculas', 'portugues', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_letras_portuguesa_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'matematica',
@@ -423,6 +525,10 @@ export const CURSOS_UEFS = [
     matiz: 228,
     saturacao: 68,
     aliases: ['mat', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_matematica_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'medicina',
@@ -431,6 +537,10 @@ export const CURSOS_UEFS = [
     matiz: 168,
     saturacao: 54,
     aliases: ['med', 'saude'],
+    curriculo: {
+      url: 'data/curriculo_medicina.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'musica',
@@ -440,6 +550,10 @@ export const CURSOS_UEFS = [
     matiz: 288,
     saturacao: 54,
     aliases: ['mus', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_musica_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'odontologia',
@@ -448,6 +562,10 @@ export const CURSOS_UEFS = [
     matiz: 192,
     saturacao: 60,
     aliases: ['odonto', 'saude'],
+    curriculo: {
+      url: 'data/curriculo_odontologia.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'pedagogia',
@@ -457,6 +575,10 @@ export const CURSOS_UEFS = [
     matiz: 336,
     saturacao: 52,
     aliases: ['ped', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_pedagogia_lic.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'psicologia',
@@ -465,6 +587,10 @@ export const CURSOS_UEFS = [
     matiz: 262,
     saturacao: 52,
     aliases: ['psico', 'psi'],
+    curriculo: {
+      url: 'data/curriculo_psicologia.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'quimica',
@@ -474,6 +600,10 @@ export const CURSOS_UEFS = [
     matiz: 300,
     saturacao: 46,
     aliases: ['qui', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_quimica_lic.json',
+      temArvore: false,
+    },
   }),
 ].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 
