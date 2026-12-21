@@ -148,10 +148,13 @@ export function montarHub(raiz) {
 function cardAplicacao(app, infoProgresso) {
   const ativo = app.status === 'ativo';
   const emAtualizacao = Boolean(app.emAtualizacao);
+  const emManutencao = Boolean(app.emManutencao);
 
   let statusBadge = '';
   if (!ativo) {
     statusBadge = `<div class="app-card__status"><span class="badge badge--gold">${icone('cadeado')} Em breve</span></div>`;
+  } else if (emManutencao) {
+    statusBadge = `<div class="app-card__status"><span class="badge badge--gold">${icone('alerta')} Em manutenção</span></div>`;
   } else if (emAtualizacao) {
     statusBadge = `<div class="app-card__status"><span class="badge badge--gold">${icone('relogio')} Em atualização</span></div>`;
   }
