@@ -55,18 +55,31 @@ describe('curriculoSchema', () => {
     assert.equal(norm.componentes[1].arvore, null);
   });
 
-  it('extrai metadados discretos de origem do curriculo', () => {
+  it('formata metadados do SAGRES sem termos de reconhecimento, horario ou repeticoes', () => {
     const meta = extrairMetadadosCurriculo({
-      resolucao: 'Resolução CONSEPE 073/2023',
-      ppc: 'PPC 2023',
-      ano: '2023',
-      fonte: 'Colegiado',
+      resolucao: null,
+      curriculo: '2019.1',
+      ano: '2019',
+      fonte: 'SAGRES Acadêmico (emissão 04/06/2022 10:20)',
+      prerequisitos_incompletos: true,
     });
 
-    assert.ok(meta.resumo.includes('Resolução CONSEPE 073/2023'));
-    assert.ok(meta.resumo.includes('PPC 2023'));
-    assert.ok(meta.resumo.includes('Ano 2023'));
-    assert.ok(meta.resumo.includes('Fonte: Colegiado'));
-    assert.ok(meta.aviso.length > 0);
+    assert.equal(
+      meta.linhaRodape,
+      'Currículo 2019.1 · Fonte: SAGRES Acadêmico (emissão 04/06/2022). Pré-requisitos e correquisitos podem estar incompletos nessa listagem; dados sujeitos a atualizações curriculares posteriores.'
+    );
+    assert.doesNotMatch(meta.linhaRodape, /RECONHECIMENTO|DECRETO|10:20|\. ·|· ·/);
+  });
+
+  it('mantem resolucao curricular de EComp sem duplicacoes', () => {
+    const meta = extrairMetadadosCurriculo({
+      resolucao: 'Resolução CONSEPE 073/2023',
+      ppc: '',
+      ano: '',
+      fonte: '',
+    });
+
+    assert.ok(meta.resumo.includes('073/2023'));
+    assert.doesNotMatch(meta.linhaRodape, /\. ·|· ·/);
   });
 });
