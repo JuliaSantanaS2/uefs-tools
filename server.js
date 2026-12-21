@@ -1,6 +1,8 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import materiaisIndexHandler from './api/materiais/index.js';
+import materiaisIdHandler from './api/materiais/[id].js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -9,6 +11,13 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 
 app.disable('x-powered-by');
+app.use('/api/materiais', express.json({ limit: '30mb' }));
+
+app.all('/api/materiais', (req, res) => materiaisIndexHandler(req, res));
+app.all('/api/materiais/:id', (req, res) => {
+  req.query = { ...req.query, id: req.params.id };
+  return materiaisIdHandler(req, res);
+});
 
 app.use(
   express.static(PUBLIC_DIR, {

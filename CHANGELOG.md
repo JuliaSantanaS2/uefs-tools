@@ -8,6 +8,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ## [Não lançado]
 
 ### Adicionado
+- **materiais**: camada serverless (`api/materiais/index.js`, `api/materiais/[id].js`, `api/_lib/supabaseAdmin.js`, `api/_lib/driveClient.js`, `api/_lib/rateLimit.js`), roteamento local em `server.js` e adaptador frontend `public/js/features/materiais/data/materiaisApi.js` com testes em `tests/unit/materiaisApi.test.js`.
 - **materiais**: arquitetura híbrida Google Drive + PostgreSQL (Supabase) com migration SQL (`supabase/migrations/001_materiais.sql`), `.env.example`, documentação (`docs/materiais-drive-supabase.md`), regras puras em `public/js/features/materiais/domain/materiaisSchema.js` (`EXIBIR_PROFESSOR = false`, hierarquia do Drive, validação de arquivos/período, lote) e testes unitários em `tests/unit/materiaisSchema.test.js` integrados ao `npm run verify`.
 - **graduacao**: suporte a múltiplos cursos da UEFS no Organizador da Graduação (`public/js/features/graduacao/`), exibindo **Árvore de Dependências + Planejamento por Semestres** para Engenharia da Computação e **apenas Planejamento por Semestres** para cursos sem árvore.
   - Adicionados currículos sem árvore (`tem_arvore: false`) para todos os 32 cursos restantes da UEFS em `public/data/` (18 Bacharelados e 14 Licenciaturas), além do cadastro de `Design` e `Educação Física (Bacharelado)` em `public/js/core/cursos.js` (totalizando 33 cursos com EComp).
