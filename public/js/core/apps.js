@@ -19,7 +19,10 @@ export const APLICACOES = [
     status: 'ativo',
     capa: 'assets/capa-grade-semestral.svg',
     capaEscura: 'assets/capa-grade-semestral-escuro.svg',
+    capaGenerica: 'assets/capa-grade-semestral-generica.svg',
+    capaGenericaEscura: 'assets/capa-grade-semestral-generica-escuro.svg',
     tags: ['Grade', '2026.2 · 2027.1'],
+    tagsDisponivelGenerica: ['Grade', 'Colaborativo'],
     tagsGenericas: ['Grade', 'Colaborativo'],
     destaque: 'var(--brand)',
   },
@@ -37,7 +40,10 @@ export const APLICACOES = [
     status: 'ativo',
     capa: 'assets/capa-graduacao.svg',
     capaEscura: 'assets/capa-graduacao-escuro.svg',
+    capaGenerica: 'assets/capa-graduacao-generica.svg',
+    capaGenericaEscura: 'assets/capa-graduacao-generica-escuro.svg',
     tags: ['Fluxograma'],
+    tagsDisponivelGenerica: ['Fluxograma'],
     tagsGenericas: ['Semestres', 'Em breve'],
     destaque: 'var(--brand)',
   },
@@ -85,17 +91,31 @@ export function obterAplicacoesDoCurso(curso) {
     }
     return true;
   }).map((app) => {
+    const ehCursoPadrao = curso.id === CURSO_PADRAO_ID;
     const temDadosOficiais = cursoTemRecurso(curso, app.recurso);
     const disponivel = temDadosOficiais || Boolean(app.sempreDisponivel);
+
+    let tags = app.tags;
+    if (!ehCursoPadrao) {
+      if (disponivel) {
+        tags = app.tagsDisponivelGenerica ?? app.tags;
+      } else {
+        tags = app.tagsGenericas ?? app.tags;
+      }
+    }
+
     return {
       ...app,
+      capa: !ehCursoPadrao && app.capaGenerica ? app.capaGenerica : app.capa,
+      capaEscura:
+        !ehCursoPadrao && app.capaGenericaEscura ? app.capaGenericaEscura : app.capaEscura,
       disponivel,
       emAtualizacao: !disponivel,
       descricao:
-        temDadosOficiais || !app.descricaoGenerica
+        ehCursoPadrao || !app.descricaoGenerica
           ? app.descricao
           : app.descricaoGenerica(curso),
-      tags: temDadosOficiais || !app.tagsGenericas ? app.tags : app.tagsGenericas,
+      tags,
     };
   });
 }

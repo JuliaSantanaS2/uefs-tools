@@ -158,7 +158,7 @@ function definirCurso({
   aliases = [],
   marca = 'UEFS',
   curriculo = null,
-  recursos = RECURSOS_VAZIOS,
+  recursos = {},
 }) {
   const recursosFinais = {
     ...RECURSOS_VAZIOS,
@@ -187,6 +187,10 @@ export const CURSOS_UEFS = [
     matiz: 222,
     saturacao: 58,
     aliases: ['adm', 'gestao'],
+    curriculo: {
+      url: 'data/curriculo_administracao_2019_1.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'agronomia',
@@ -195,6 +199,10 @@ export const CURSOS_UEFS = [
     matiz: 94,
     saturacao: 48,
     aliases: ['agro', 'engenharia agronomica'],
+    curriculo: {
+      url: 'data/curriculo_agronomia_2019_1.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'biologia-bach',
@@ -204,6 +212,10 @@ export const CURSOS_UEFS = [
     matiz: 138,
     saturacao: 44,
     aliases: ['bio', 'biologia', 'bacharelado'],
+    curriculo: {
+      url: 'data/curriculo_ciencias_biologicas_bach_2020_1.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'biologia-lic',
@@ -213,6 +225,10 @@ export const CURSOS_UEFS = [
     matiz: 116,
     saturacao: 42,
     aliases: ['bio', 'biologia', 'licenciatura'],
+    curriculo: {
+      url: 'data/curriculo_ciencias_biologicas_lic_2021_2.json',
+      temArvore: false,
+    },
   }),
   definirCurso({
     id: 'contabeis',
