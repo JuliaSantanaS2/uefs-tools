@@ -95,6 +95,20 @@ function validateCurriculo(relPath, data) {
   if (data.curso !== undefined && !isNonEmptyString(data.curso)) {
     addError(relPath, 'O campo "curso" deve ser uma string não vazia.');
   }
+  if (data.resolucao !== undefined && data.resolucao !== null) {
+    if (!isNonEmptyString(data.resolucao)) {
+      addError(relPath, 'O campo "resolucao" deve ser uma string não vazia ou null.');
+    } else if (
+      /(RECONHECIMENTO|RENOVA[ÇC][ÃA]O|DECRETO\s+(ESTADUAL|FEDERAL|PRESIDENCIAL)|PORTARIA\s+MINISTERIAL|RECREDENCIAD[AO]|D\.O\.[EU]\.)/i.test(
+        data.resolucao
+      )
+    ) {
+      addError(
+        relPath,
+        'O campo "resolucao" não deve conter termos de reconhecimento/recredenciamento (mova para "reconhecimento" ou use null).'
+      );
+    }
+  }
   if (data.total_semestres_padrao !== undefined) {
     if (
       !Number.isInteger(data.total_semestres_padrao) ||
