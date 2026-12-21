@@ -623,3 +623,157 @@ html[data-theme='dark'] .mat-cat--gabarito {
     justify-content: flex-end;
   }
 }
+
+
+/* ==========================================================================
+   Envio em lote, filtros multi-curso e fila "Sem categoria"
+   ========================================================================== */
+.modal--contribuir-lote {
+  width: min(1040px, 100% - 1.5rem);
+}
+.contrib-lote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.contrib-dropzone {
+  padding: 1.15rem 1rem;
+  border-radius: var(--radius);
+  border: 1.5px dashed var(--border-strong);
+  background: var(--bg-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.contrib-dropzone.is-over {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.contrib-dropzone__texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.contrib-dropzone__texto svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brand-text);
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--brand-text);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.contrib-lote-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.contrib-lote-barra__campos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(110px, 1fr));
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 260px;
+}
+.contrib-lote-barra__acoes {
+  display: inline-flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.contrib-tabela-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.contrib-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.contrib-tabela th,
+.contrib-tabela td {
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.contrib-tabela th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.contrib-tabela__arq {
+  min-width: 210px;
+}
+.contrib-tabela__meta {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+.contrib-tabela__erro {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--danger);
+  font-size: 0.74rem;
+}
+.contrib-lote-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.contrib-lote-footer__dir {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mat-filtros__linha--multi {
+  grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(120px, 1fr));
+}
+.mat-filtros__abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.mat-aviso-colab {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.mat-aviso-colab svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+@media (max-width: 820px) {
+  .contrib-lote-barra__campos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mat-filtros__linha--multi {
+    grid-template-columns: 1fr;
+  }
+}

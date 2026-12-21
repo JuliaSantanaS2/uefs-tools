@@ -1,30 +1,57 @@
 import { normalizarTexto } from '../../../shared/dom.js';
 import { CATEGORIAS_MATERIAL } from './classifier.js';
 
-export function criarFiltrosMateriais() {
+export function criarFiltrosMateriais(cursoSlug = '') {
   return {
     busca: '',
+    curso_slug: cursoSlug,
     semestre: '',
     disciplina: '',
+    periodo_letivo: '',
+    unidade: '',
     categoria: 'todos',
+    status_categorizacao: 'todos',
   };
 }
 
 export function haFiltrosMateriaisAtivos(f) {
-  return Boolean(f.busca.trim() || f.semestre || f.disciplina || (f.categoria && f.categoria !== 'todos'));
+  return Boolean(
+    f.busca.trim() ||
+      f.semestre ||
+      f.disciplina ||
+      f.periodo_letivo ||
+      f.unidade ||
+      (f.categoria && f.categoria !== 'todos') ||
+      (f.status_categorizacao && f.status_categorizacao !== 'todos')
+  );
 }
 
 export function itemPassaSemCategoria(item, f) {
   if (f.semestre && item.semestre !== f.semestre) return false;
-  if (f.disciplina && item.disciplina !== f.disciplina) return false;
+  if (f.disciplina && item.disciplina !== f.disciplina && item.disciplina_codigo !== f.disciplina) {
+    return false;
+  }
+  if (f.periodo_letivo && item.periodo_letivo !== f.periodo_letivo && item.periodo !== f.periodo_letivo) {
+    return false;
+  }
+  if (f.unidade && item.unidade !== f.unidade) return false;
+  if (
+    f.status_categorizacao === 'sem_categoria' &&
+    item.status_categorizacao !== 'sem_categoria'
+  ) {
+    return false;
+  }
   const termo = normalizarTexto(f.busca);
-  if (termo && !termo.split(/\s+/).every((p) => item.textoBusca.includes(p))) return false;
+  const textoBusca = item.textoBusca || normalizarTexto(`${item.nome} ${item.disciplina_codigo || ''} ${item.periodo_letivo || ''}`);
+  if (termo && !termo.split(/\s+/).every((p) => textoBusca.includes(p))) return false;
   return true;
 }
 
 export function itemPassaCategoria(item, categoria) {
   if (!categoria || categoria === 'todos') return true;
-  if (categoria === 'gabarito') return item.ehGabarito || item.categoria === 'gabarito';
+  if (categoria === 'gabarito' || categoria === 'gabaritos') {
+    return Boolean(item.ehGabarito) || item.categoria === 'gabarito' || item.categoria === 'gabaritos';
+  }
   return item.categoria === categoria;
 }
 
@@ -45,8 +72,8 @@ export function contarPorCategoria(itens, f) {
 export function opcoesSemestre(itens) {
   const mapa = new Map();
   for (const item of itens) {
-    if (item.ehGeral) continue;
-    const atual = mapa.get(item.semestre) ?? { valor: item.semestre, ordem: item.semestreOrdem, qtd: 0 };
+    if (item.ehGeral || !item.semestre) continue;
+    const atual = mapa.get(item.semestre) ?? { valor: item.semestre, ordem: item.semestreOrdem ?? 90, qtd: 0 };
     atual.qtd++;
     mapa.set(item.semestre, atual);
   }
@@ -58,17 +85,15 @@ export function opcoesDisciplina(itens, semestre = '') {
   for (const item of itens) {
     if (item.ehGeral) continue;
     if (semestre && item.semestre !== semestre) continue;
-    const atual = mapa.get(item.disciplina) ?? { valor: item.disciplina, qtd: 0 };
+    const valor = item.disciplina_codigo || item.disciplina;
+    if (!valor) continue;
+    const atual = mapa.get(valor) ?? { valor, qtd: 0 };
     atual.qtd++;
-    mapa.set(item.disciplina, atual);
+    mapa.set(valor, atual);
   }
   return [...mapa.values()].sort((a, b) => a.valor.localeCompare(b.valor, 'pt-BR'));
 }
 
-/**
- * Separa arquivos gerais na raiz (ex.: Email - Professores) e agrupa os demais
- * por (semestre, disciplina) em ordem curricular.
- */
 export function agruparPorDisciplina(itens) {
   const gerais = [];
   const mapa = new Map();
@@ -78,13 +103,16 @@ export function agruparPorDisciplina(itens) {
       gerais.push(item);
       continue;
     }
-    const chave = `${item.semestreOrdem}::${item.semestre}::${item.disciplina}`;
+    const disc = item.disciplina_codigo || item.disciplina || 'Sem disciplina';
+    const sem = item.semestre || (item.status_categorizacao === 'sem_categoria' ? 'Sem categoria' : 'Geral');
+    const ordem = item.semestreOrdem ?? 99;
+    const chave = `${ordem}::${sem}::${disc}`;
     if (!mapa.has(chave)) {
       mapa.set(chave, {
         chave,
-        semestre: item.semestre,
-        semestreOrdem: item.semestreOrdem,
-        disciplina: item.disciplina,
+        semestre: sem,
+        semestreOrdem: ordem,
+        disciplina: disc,
         itens: [],
       });
     }

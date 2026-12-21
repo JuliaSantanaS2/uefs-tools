@@ -2,14 +2,21 @@ import { esc, debounce, pluralizar } from '../../shared/dom.js';
 import { icone } from '../../shared/icons.js';
 import { botaoTemaHtml } from '../../shared/theme.js';
 import { toast } from '../../shared/toast.js';
-import { cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
+import { confirmar } from '../../shared/confirm.js';
+import { CURSOS_UEFS, cursoTemRecurso, obterCursoAtivo } from '../../core/cursos.js';
 import { montarRecursoIndisponivel } from '../../shared/cursoEmAtualizacaoView.js';
 import {
   buscarAcervoRemoto,
   lerAcervoEmCacheLocal,
   obterUrlPastaDrive,
 } from './data/driveService.js';
+import { buscarMateriaisBanco, reportarMaterialBanco } from './data/materiaisApi.js';
 import { CATEGORIAS_MATERIAL } from './domain/classifier.js';
+import {
+  CATEGORIAS_MATERIAIS,
+  EXIBIR_PROFESSOR,
+  UNIDADES_MATERIAIS,
+} from './domain/materiaisSchema.js';
 import {
   agruparPorDisciplina,
   contarPorCategoria,
@@ -17,10 +24,10 @@ import {
   filtrarMateriais,
   haFiltrosMateriaisAtivos,
   opcoesDisciplina,
-  opcoesSemestre,
 } from './domain/filters.js';
 import { abrirModalPreviewMaterial } from './components/modalPreview.js';
 import { abrirModalContribuir } from './components/modalContribuir.js';
+import { abrirModalCategorizarMaterial } from './components/modalCategorizar.js';
 
 export async function montarMateriais(raiz) {
   const curso = obterCursoAtivo();
@@ -38,11 +45,13 @@ export async function montarMateriais(raiz) {
   raiz.appendChild(view);
 
   let acervo = null;
+  let modoBanco = false;
+  let avisoConfig = '';
   let atualizandoEmFundo = false;
   let desmontado = false;
   let fecharModal = null;
 
-  const filtros = criarFiltrosMateriais();
+  const filtros = criarFiltrosMateriais(curso.id);
   const itensPorId = new Map();
 
   function aplicarAcervo(novoAcervo) {
@@ -52,53 +61,54 @@ export async function montarMateriais(raiz) {
   }
 
   async function carregar({ forcar = false } = {}) {
-    // 1. Se houver cache no navegador, renderiza na hora (0ms) e revalida em segundo plano se precisar
-    if (!forcar) {
-      const cache = lerAcervoEmCacheLocal();
-      if (cache) {
-        aplicarAcervo(cache.acervo);
-        montarEstrutura();
-        renderLista();
-
-        if (!cache.fresco) {
-          atualizandoEmFundo = true;
-          renderContador();
-          try {
-            const atualizado = await buscarAcervoRemoto({ forcar: false });
-            if (desmontado) return;
-            atualizandoEmFundo = false;
-            aplicarAcervo(atualizado);
-            atualizarOpcoesFiltros();
-            renderLista();
-          } catch {
-            atualizandoEmFundo = false;
-            renderContador();
-          }
-        }
-        return;
-      }
-    }
-
-    // 2. Sem cache local (1ª visita) ou atualização manual forçada
-    if (!acervo) {
-      renderEstadoCarregando();
-    } else {
+    if (!acervo) renderEstadoCarregando();
+    else {
       atualizandoEmFundo = true;
       renderContador();
     }
 
     try {
-      const remoto = await buscarAcervoRemoto({ forcar });
+      const resBanco = await buscarMateriaisBanco({
+        curso_slug: filtros.curso_slug || undefined,
+      });
+
+      if (desmontado) return;
+
+      if (resBanco.configurado) {
+        modoBanco = true;
+        avisoConfig = '';
+        atualizandoEmFundo = false;
+        aplicarAcervo({
+          itens: resBanco.itens,
+          pastaRaiz: { nome: 'Acervo Colaborativo', url: obterUrlPastaDrive() },
+        });
+        if (!view.querySelector('#mat-conteudo')) montarEstrutura();
+        else atualizarOpcoesFiltros();
+        renderLista();
+        if (forcar) {
+          toast(`Acervo atualizado (${pluralizar(acervo.itens.length, 'arquivo')})`, 'success');
+        }
+        return;
+      }
+
+      // Fallback para o modo legado (Drive/Apps Script) quando Supabase ainda não está configurado
+      modoBanco = false;
+      avisoConfig = resBanco.mensagem || '';
+    } catch (err) {
+      if (desmontado) return;
+      modoBanco = false;
+      avisoConfig = err.message || '';
+    }
+
+    try {
+      const cache = !forcar ? lerAcervoEmCacheLocal() : null;
+      const legado = cache ? cache.acervo : await buscarAcervoRemoto({ forcar });
       if (desmontado) return;
       atualizandoEmFundo = false;
-      const jaMontado = Boolean(acervo && view.querySelector('#mat-conteudo'));
-      aplicarAcervo(remoto);
-      if (!jaMontado) montarEstrutura();
+      aplicarAcervo(legado);
+      if (!view.querySelector('#mat-conteudo')) montarEstrutura();
       else atualizarOpcoesFiltros();
       renderLista();
-      if (forcar) {
-        toast(`Acervo atualizado (${pluralizar(acervo.itens.length, 'arquivo')})`, 'success');
-      }
     } catch (erro) {
       if (desmontado) return;
       atualizandoEmFundo = false;
@@ -118,17 +128,14 @@ export async function montarMateriais(raiz) {
           <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
           <div>
             <h1 class="grade-topo__titulo">Banco de Materiais</h1>
-            <p class="grade-topo__sub">Provas antigas, listas e materiais · ECOMP · UEFS</p>
+            <p class="grade-topo__sub">Provas antigas, listas e materiais · ${esc(curso.nome)} · UEFS</p>
           </div>
         </div>
-        <div class="grade-topo__dir">
-          ${botaoTemaHtml({ compacto: true })}
-        </div>
+        <div class="grade-topo__dir">${botaoTemaHtml({ compacto: true })}</div>
       </header>
       <div class="grade-carregando">
         <div class="spinner"></div>
         <p>Carregando provas e materiais do acervo…</p>
-        <p style="font-size:0.82rem;color:var(--text-muted)">Os arquivos vêm do Google Drive — na primeira vez pode demorar alguns segundos.</p>
       </div>`;
   }
 
@@ -139,12 +146,10 @@ export async function montarMateriais(raiz) {
           <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
           <div>
             <h1 class="grade-topo__titulo">Banco de Materiais</h1>
-            <p class="grade-topo__sub">Provas antigas, listas e materiais · ECOMP · UEFS</p>
+            <p class="grade-topo__sub">Provas antigas, listas e materiais · ${esc(curso.nome)} · UEFS</p>
           </div>
         </div>
-        <div class="grade-topo__dir">
-          ${botaoTemaHtml({ compacto: true })}
-        </div>
+        <div class="grade-topo__dir">${botaoTemaHtml({ compacto: true })}</div>
       </header>
       <div class="grade-carregando">
         ${icone('alerta')}
@@ -161,7 +166,7 @@ export async function montarMateriais(raiz) {
 
   function montarEstrutura() {
     const pastaUrl = acervo?.pastaRaiz?.url || obterUrlPastaDrive();
-    const pastaNome = acervo?.pastaRaiz?.nome || 'Acervo ECOMP';
+    const pastaNome = acervo?.pastaRaiz?.nome || 'Acervo';
 
     view.innerHTML = `
       <header class="grade-topo">
@@ -169,43 +174,78 @@ export async function montarMateriais(raiz) {
           <a href="#/" class="btn btn--icon btn--ghost" aria-label="Voltar ao início" title="Voltar ao início">${icone('voltar')}</a>
           <div>
             <h1 class="grade-topo__titulo">Banco de Materiais</h1>
-            <p class="grade-topo__sub">${esc(pastaNome)} · Engenharia de Computação · UEFS</p>
+            <p class="grade-topo__sub">${esc(pastaNome)} · ${esc(curso.nome)} · UEFS</p>
           </div>
         </div>
         <div class="grade-topo__dir">
           ${botaoTemaHtml({ compacto: true })}
-          <button type="button" class="btn" data-acao="atualizar" title="Verificar arquivos novos no Drive">
+          <button type="button" class="btn" data-acao="atualizar" title="Atualizar lista de materiais">
             ${icone('atualizar')} <span class="ocultar-mobile">Atualizar</span>
           </button>
-          <button type="button" class="btn btn--primary" data-acao="contribuir" title="Enviar prova antiga, lista ou foto para o acervo">
-            ${icone('upload')} <span>Contribuir</span>
+          <button type="button" class="btn btn--primary" data-acao="contribuir" title="Enviar materiais para o acervo">
+            ${icone('upload')} <span>Enviar materiais</span>
           </button>
-          <a href="${esc(pastaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" title="Abrir pasta completa no Google Drive">
+          <a href="${esc(pastaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" title="Abrir pasta no Google Drive">
             ${icone('externo')} <span class="ocultar-mobile">Drive</span>
           </a>
         </div>
       </header>
 
       <div class="mat-wrap">
+        ${
+          avisoConfig && !modoBanco
+            ? `<p class="mat-aviso-colab">${icone('alerta')} <span>${esc(avisoConfig)}</span></p>`
+            : ''
+        }
+
         <section class="mat-filtros glass" aria-label="Filtros do acervo">
-          <div class="mat-filtros__linha">
+          <div class="mat-filtros__linha mat-filtros__linha--multi">
             <label class="busca mat-busca">
               ${icone('busca')}
               <span class="sr-only">Pesquisar materiais</span>
               <input type="search" id="mat-busca" class="input"
-                     placeholder="Buscar por prova, disciplina, lista, professor ou período (ex.: 2025.1)…"
+                     placeholder="Buscar por título, disciplina ou período (ex.: 2025.2)…"
                      value="${esc(filtros.busca)}" autocomplete="off" />
             </label>
 
             <label class="field">
-              <span class="field__label">Semestre</span>
-              <select id="mat-semestre" class="select"></select>
+              <span class="field__label">Curso</span>
+              <select id="mat-curso" class="select">
+                <option value="">Todos os cursos</option>
+                ${CURSOS_UEFS.map(
+                  (c) => `<option value="${esc(c.id)}" ${filtros.curso_slug === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`
+                ).join('')}
+              </select>
             </label>
 
             <label class="field">
               <span class="field__label">Disciplina</span>
               <select id="mat-disciplina" class="select"></select>
             </label>
+
+            <label class="field">
+              <span class="field__label">Período</span>
+              <input type="text" id="mat-periodo" class="input" placeholder="2025.2" value="${esc(filtros.periodo_letivo)}" maxlength="6" />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Unidade</span>
+              <select id="mat-unidade" class="select">
+                <option value="">Todas</option>
+                ${UNIDADES_MATERIAIS.map(
+                  (u) => `<option value="${esc(u.id)}" ${filtros.unidade === u.id ? 'selected' : ''}>${esc(u.nome)}</option>`
+                ).join('')}
+              </select>
+            </label>
+          </div>
+
+          <div class="mat-filtros__abas">
+            <button type="button" class="sug-chip ${filtros.status_categorizacao !== 'sem_categoria' ? 'is-ativo' : ''}" data-status-cat="todos">
+              Todos
+            </button>
+            <button type="button" class="sug-chip sug-chip--alerta ${filtros.status_categorizacao === 'sem_categoria' ? 'is-ativo' : ''}" data-status-cat="sem_categoria" id="btn-sem-categoria">
+              Sem categoria (ajude a classificar) <span class="sug-chip__qtd" id="qtd-sem-cat">0</span>
+            </button>
           </div>
 
           <div class="mat-chips" id="mat-chips" role="group" aria-label="Filtrar por tipo de material"></div>
@@ -220,6 +260,10 @@ export async function montarMateriais(raiz) {
 
         <div id="mat-gerais"></div>
         <div id="mat-conteudo" class="mat-conteudo"></div>
+
+        <p class="mat-aviso-colab">
+          Acervo colaborativo mantido por estudantes (sem pré-aprovação). Caso algum material autoral não deva permanecer disponível, titulares podem usar <strong>Solicitar remoção</strong> no próprio arquivo.
+        </p>
       </div>
     `;
 
@@ -232,12 +276,15 @@ export async function montarMateriais(raiz) {
       }, 150)
     );
 
-    const selSem = view.querySelector('#mat-semestre');
-    selSem?.addEventListener('change', () => {
-      filtros.semestre = selSem.value;
+    const selCurso = view.querySelector('#mat-curso');
+    selCurso?.addEventListener('change', () => {
+      filtros.curso_slug = selCurso.value;
       filtros.disciplina = '';
-      renderSelectDisciplinas();
-      renderLista();
+      if (modoBanco) carregar({ forcar: false });
+      else {
+        renderSelectDisciplinas();
+        renderLista();
+      }
     });
 
     const selDisc = view.querySelector('#mat-disciplina');
@@ -246,25 +293,25 @@ export async function montarMateriais(raiz) {
       renderLista();
     });
 
+    const inputPer = view.querySelector('#mat-periodo');
+    inputPer?.addEventListener(
+      'input',
+      debounce(() => {
+        filtros.periodo_letivo = inputPer.value.trim();
+        renderLista();
+      }, 150)
+    );
+
+    const selUnidade = view.querySelector('#mat-unidade');
+    selUnidade?.addEventListener('change', () => {
+      filtros.unidade = selUnidade.value;
+      renderLista();
+    });
+
     atualizarOpcoesFiltros();
   }
 
   function atualizarOpcoesFiltros() {
-    const selSem = view.querySelector('#mat-semestre');
-    if (selSem && acervo) {
-      const semestres = opcoesSemestre(acervo.itens);
-      if (filtros.semestre && !semestres.some((s) => s.valor === filtros.semestre)) {
-        filtros.semestre = '';
-      }
-      selSem.innerHTML = `
-        <option value="">Todos os semestres</option>
-        ${semestres
-          .map(
-            (s) =>
-              `<option value="${esc(s.valor)}" ${filtros.semestre === s.valor ? 'selected' : ''}>${esc(s.valor)} (${s.qtd})</option>`
-          )
-          .join('')}`;
-    }
     renderSelectDisciplinas();
   }
 
@@ -291,7 +338,7 @@ export async function montarMateriais(raiz) {
     const filtrados = filtrarMateriais(acervo.itens, filtros);
     const { grupos } = agruparPorDisciplina(filtrados);
     const extra = atualizandoEmFundo ? ' · atualizando…' : '';
-    contEl.textContent = `${pluralizar(filtrados.length, 'arquivo')} em ${pluralizar(grupos.length, 'disciplina')}${extra}`;
+    contEl.textContent = `${pluralizar(filtrados.length, 'arquivo')} em ${pluralizar(grupos.length, 'grupo')}${extra}`;
   }
 
   function renderLista() {
@@ -300,20 +347,40 @@ export async function montarMateriais(raiz) {
     const contagens = contarPorCategoria(acervo.itens, filtros);
     const { gerais, grupos } = agruparPorDisciplina(filtrados);
 
+    const qtdSemCat = acervo.itens.filter((i) => i.status_categorizacao === 'sem_categoria').length;
+    const semCatBadge = view.querySelector('#qtd-sem-cat');
+    if (semCatBadge) semCatBadge.textContent = String(qtdSemCat);
+
+    view.querySelectorAll('[data-status-cat]').forEach((btn) => {
+      const ativo = btn.dataset.statusCat === filtros.status_categorizacao;
+      btn.classList.toggle('is-ativo', ativo);
+    });
+
+    const listaCategorias = modoBanco
+      ? [{ id: 'todos', nome: 'Todos' }, ...CATEGORIAS_MATERIAIS]
+      : CATEGORIAS_MATERIAL;
+
     const chipsEl = view.querySelector('#mat-chips');
     if (chipsEl) {
-      chipsEl.innerHTML = CATEGORIAS_MATERIAL.map((cat) => {
-        const qtd = contagens[cat.id] ?? 0;
-        const ativa = filtros.categoria === cat.id;
-        return `
-          <button type="button" class="sug-chip ${ativa ? 'is-ativo' : ''}"
-                  data-categoria="${esc(cat.id)}"
-                  aria-pressed="${ativa}"
-                  ${qtd === 0 && !ativa ? 'disabled' : ''}>
-            <span>${esc(cat.nome)}</span>
-            <span class="sug-chip__qtd">${qtd}</span>
-          </button>`;
-      }).join('');
+      chipsEl.innerHTML = listaCategorias
+        .map((cat) => {
+          const qtd =
+            cat.id === 'todos'
+              ? acervo.itens.length
+              : modoBanco
+                ? acervo.itens.filter((i) => i.categoria === cat.id).length
+                : contagens[cat.id] ?? 0;
+          const ativa = filtros.categoria === cat.id;
+          return `
+            <button type="button" class="sug-chip ${ativa ? 'is-ativo' : ''}"
+                    data-categoria="${esc(cat.id)}"
+                    aria-pressed="${ativa}"
+                    ${qtd === 0 && !ativa ? 'disabled' : ''}>
+              <span>${esc(cat.nome)}</span>
+              <span class="sug-chip__qtd">${qtd}</span>
+            </button>`;
+        })
+        .join('');
     }
 
     renderContador();
@@ -326,9 +393,7 @@ export async function montarMateriais(raiz) {
       geraisEl.innerHTML = gerais.length
         ? `<section class="mat-gerais" aria-label="Materiais gerais">
             <span class="mat-gerais__label">${icone('pasta')} Geral</span>
-            <div class="mat-gerais__lista">
-              ${gerais.map(htmlChipGeral).join('')}
-            </div>
+            <div class="mat-gerais__lista">${gerais.map(htmlChipGeral).join('')}</div>
           </section>`
         : '';
     }
@@ -337,21 +402,15 @@ export async function montarMateriais(raiz) {
     if (!conteudoEl) return;
 
     if (!grupos.length && !gerais.length) {
-      const acervoVazio = acervo.itens.length === 0;
-      conteudoEl.innerHTML = acervoVazio
-        ? `<div class="estado-vazio mat-vazio">
-            ${icone('pasta')}
-            <strong>Acervo em construção</strong>
-            <span>Os materiais do curso estão sendo organizados. Você já pode colaborar enviando provas antigas, listas ou fotos!</span>
-            <button type="button" class="btn btn--primary btn--sm" data-acao="contribuir" style="margin-top:0.5rem">
-              ${icone('upload')} Contribuir com o acervo
-            </button>
-          </div>`
-        : `<div class="estado-vazio mat-vazio">
-            ${icone('busca')}
-            <strong>Nenhum material encontrado</strong>
-            <span>Tente limpar os filtros ou buscar por outro termo.</span>
-          </div>`;
+      conteudoEl.innerHTML = `
+        <div class="estado-vazio mat-vazio">
+          ${icone('busca')}
+          <strong>Nenhum material encontrado</strong>
+          <span>Tente ajustar os filtros ou contribua enviando novos materiais para o acervo!</span>
+          <button type="button" class="btn btn--primary btn--sm" data-acao="contribuir" style="margin-top:0.5rem">
+            ${icone('upload')} Enviar materiais
+          </button>
+        </div>`;
       return;
     }
 
@@ -381,26 +440,16 @@ export async function montarMateriais(raiz) {
           <span class="mat-cat mat-cat--${esc(item.categoria)}">${esc(item.categoriaNome)}</span>
           <strong>${esc(item.nome)}</strong>
         </button>
-        <div class="mat-geral-card__acoes">
-          ${
-            item.urlPreview
-              ? `<button type="button" class="btn btn--icon btn--sm btn--ghost" data-acao="preview" data-id="${esc(item.id)}" title="Visualizar">${icone('olho')}</button>`
-              : ''
-          }
-          ${
-            item.urlVisualizar
-              ? `<a href="${esc(item.urlVisualizar)}" target="_blank" rel="noopener noreferrer" class="btn btn--icon btn--sm btn--ghost" title="Abrir no Drive">${icone('externo')}</a>`
-              : ''
-          }
-        </div>
       </div>`;
   }
 
   function htmlCardArquivo(item) {
+    const ehSemCat = item.status_categorizacao === 'sem_categoria';
     const detalhes = [
-      item.periodo,
+      item.periodo_letivo || item.periodo,
+      item.unidade ? (item.unidade === 'geral' ? 'Geral' : `Unidade ${item.unidade}`) : '',
       item.tamanhoFormatado,
-      item.subpasta && item.subpasta.toLowerCase() !== item.categoriaNome.toLowerCase() ? item.subpasta : '',
+      EXIBIR_PROFESSOR && item.professor ? item.professor : '',
     ].filter(Boolean);
 
     return `
@@ -408,34 +457,45 @@ export async function montarMateriais(raiz) {
         <button type="button" class="mat-arq__corpo" data-acao="preview" data-id="${esc(item.id)}" title="Visualizar ${esc(item.nome)}">
           <span class="mat-arq__topo">
             <span class="mat-cat mat-cat--${esc(item.categoria)}">${esc(item.categoriaNome)}</span>
-            ${item.ehGabarito && item.categoria !== 'gabarito' ? '<span class="mat-gab-tag">Gabarito</span>' : ''}
+            ${ehSemCat ? '<span class="badge badge--gold">Sem categoria</span>' : ''}
+            ${item.status_moderacao === 'reportado' ? '<span class="badge badge--danger">Reportado</span>' : ''}
             <span class="mat-arq__nome">${esc(item.nome)}</span>
           </span>
           ${detalhes.length ? `<span class="mat-arq__meta">${esc(detalhes.join(' · '))}</span>` : ''}
         </button>
         <div class="mat-arq__acoes">
-          <button type="button" class="btn btn--icon btn--sm" data-acao="preview" data-id="${esc(item.id)}" title="Visualizar arquivo" aria-label="Visualizar ${esc(item.nome)}">
+          ${
+            modoBanco
+              ? `<button type="button" class="btn btn--sm btn--ghost" data-acao="categorizar" data-id="${esc(item.id)}" title="${ehSemCat ? 'Categorizar material' : 'Editar categoria'}">
+                  ${icone('editar')} <span class="ocultar-mobile">${ehSemCat ? 'Categorizar' : 'Editar'}</span>
+                </button>`
+              : ''
+          }
+          <button type="button" class="btn btn--icon btn--sm" data-acao="preview" data-id="${esc(item.id)}" title="Visualizar arquivo">
             ${icone('olho')}
           </button>
           ${
-            item.urlVisualizar
-              ? `<a href="${esc(item.urlVisualizar)}" target="_blank" rel="noopener noreferrer" class="btn btn--icon btn--sm btn--ghost" title="Abrir no Google Drive" aria-label="Abrir ${esc(item.nome)} no Drive">
-                  ${icone('externo')}
-                </a>`
+            item.urlDownload
+              ? `<a href="${esc(item.urlDownload)}" target="_blank" rel="noopener noreferrer" class="btn btn--icon btn--sm btn--ghost" title="Baixar arquivo">${icone('exportar')}</a>`
               : ''
           }
           ${
-            item.urlDownload
-              ? `<a href="${esc(item.urlDownload)}" target="_blank" rel="noopener noreferrer" class="btn btn--icon btn--sm btn--ghost" title="Baixar arquivo" aria-label="Baixar ${esc(item.nome)}">
-                  ${icone('exportar')}
-                </a>`
+            modoBanco
+              ? `<button type="button" class="btn btn--icon btn--sm btn--ghost" data-acao="reportar" data-id="${esc(item.id)}" title="Reportar / Solicitar remoção">${icone('alerta')}</button>`
               : ''
           }
         </div>
       </article>`;
   }
 
-  view.addEventListener('click', (e) => {
+  view.addEventListener('click', async (e) => {
+    const btnStatusCat = e.target.closest('[data-status-cat]');
+    if (btnStatusCat) {
+      filtros.status_categorizacao = btnStatusCat.dataset.statusCat;
+      renderLista();
+      return;
+    }
+
     const btnCat = e.target.closest('[data-categoria]');
     if (btnCat) {
       filtros.categoria = btnCat.dataset.categoria;
@@ -455,10 +515,41 @@ export async function montarMateriais(raiz) {
         break;
       }
       case 'contribuir': {
-        const sems = acervo ? opcoesSemestre(acervo.itens).map((s) => s.valor) : [];
         const discs = acervo ? opcoesDisciplina(acervo.itens).map((d) => d.valor) : [];
         if (fecharModal) fecharModal();
-        fecharModal = abrirModalContribuir({ semestres: sems, disciplinas: discs });
+        fecharModal = abrirModalContribuir({
+          disciplinas: discs,
+          aoConcluir: () => carregar({ forcar: true }),
+        });
+        break;
+      }
+      case 'categorizar': {
+        const item = itensPorId.get(alvo.dataset.id);
+        if (!item) return;
+        if (fecharModal) fecharModal();
+        fecharModal = abrirModalCategorizarMaterial({
+          item,
+          aoSalvar: () => carregar({ forcar: true }),
+        });
+        break;
+      }
+      case 'reportar': {
+        const item = itensPorId.get(alvo.dataset.id);
+        if (!item) return;
+        const ok = await confirmar({
+          titulo: 'Solicitar remoção / Reportar material?',
+          mensagem: `O arquivo "${item.nome}" será sinalizado para revisão por spam ou solicitação de titular autoral.`,
+          textoConfirmar: 'Solicitar remoção',
+          perigo: true,
+        });
+        if (!ok) break;
+        try {
+          await reportarMaterialBanco(item.id, 'Solicitação de remoção pelo usuário');
+          toast('Solicitação registrada. Obrigado por avisar.', 'info');
+          await carregar({ forcar: true });
+        } catch (err) {
+          toast(err.message || 'Não foi possível registrar o reporte.', 'warning');
+        }
         break;
       }
       case 'atualizar':
@@ -466,11 +557,13 @@ export async function montarMateriais(raiz) {
         carregar({ forcar: true });
         break;
       case 'limpar-filtros': {
-        Object.assign(filtros, criarFiltrosMateriais());
+        Object.assign(filtros, criarFiltrosMateriais(curso.id));
         const input = view.querySelector('#mat-busca');
-        const selSem = view.querySelector('#mat-semestre');
+        const inputPer = view.querySelector('#mat-periodo');
+        const selUn = view.querySelector('#mat-unidade');
         if (input) input.value = '';
-        if (selSem) selSem.value = '';
+        if (inputPer) inputPer.value = '';
+        if (selUn) selUn.value = '';
         renderSelectDisciplinas();
         renderLista();
         break;

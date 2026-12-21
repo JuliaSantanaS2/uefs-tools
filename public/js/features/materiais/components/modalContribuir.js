@@ -1,263 +1,401 @@
 import { esc } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import { toast } from '../../../shared/toast.js';
-import { formatarTamanho } from '../domain/classifier.js';
+import { CURSOS_UEFS, obterCursoAtivo } from '../../../core/cursos.js';
 import {
-  MAX_TAMANHO_ENVIO_MB,
-  enviarContribuicaoMaterial,
-  validarArquivoContribuicao,
-} from '../data/driveService.js';
-
-const TIPOS_OPCOES = [
-  { id: '', nome: 'Opcional — escolher tipo' },
-  { id: 'Prova', nome: 'Prova' },
-  { id: 'Atividade', nome: 'Atividade / Lista' },
-  { id: 'Livro', nome: 'Livro' },
-  { id: 'Problema (MI)', nome: 'Problema (MI)' },
-  { id: 'Gabarito', nome: 'Gabarito' },
-  { id: 'Material', nome: 'Material de estudo' },
-];
+  CATEGORIAS_MATERIAIS,
+  MAX_TAMANHO_ARQUIVO_MB_PADRAO,
+  UNIDADES_MATERIAIS,
+  aplicarEmLote,
+  calcularStatusCategorizacao,
+  criarLinhaLote,
+  validarArquivoMaterial,
+  validarPeriodoLetivo,
+} from '../domain/materiaisSchema.js';
+import { formatarTamanho } from '../domain/classifier.js';
+import { enviarMaterialBanco } from '../data/materiaisApi.js';
 
 /**
- * Modal "Contribuir com o acervo":
- * Permite enviar PDF ou tirar foto direto pelo celular + descrição (e tags opcionais)
- * para uma pasta privada de revisão no Google Drive, sem banco de dados.
+ * Modal de envio múltiplo para o Banco de Materiais:
+ * - Seleção múltipla / Drag & Drop
+ * - Barra "Aplicar a todos" / "Aplicar às marcadas"
+ * - Tabela com edição individual por linha (título, curso, disciplina, período, unidade, categoria)
+ * - Modo rápido "Enviar sem categoria (ajudar depois)"
  */
-export function abrirModalContribuir({ semestres = [], disciplinas = [] }) {
+export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
   const dialog = document.createElement('dialog');
-  dialog.className = 'modal modal--contribuir';
+  dialog.className = 'modal modal--contribuir-lote';
   dialog.setAttribute('aria-labelledby', 'contrib-titulo');
   document.body.appendChild(dialog);
 
-  let arquivoSelecionado = null;
-  let previewImgUrl = '';
+  const cursoAtivo = obterCursoAtivo();
+  let linhas = [];
+  const urlsLocais = new Map();
   let enviando = false;
-  let erro = '';
-  let enviado = false;
+  let erroGeral = '';
 
-  const campos = {
-    descricao: '',
-    semestre: '',
-    disciplina: '',
+  const barra = {
+    curso_slug: cursoAtivo?.id || 'ecomp',
+    disciplina_codigo: '',
+    periodo_letivo: '',
+    unidade: '',
     categoria: '',
   };
 
-  function limparPreviewImg() {
-    if (previewImgUrl) {
-      URL.revokeObjectURL(previewImgUrl);
-      previewImgUrl = '';
-    }
+  function limparUrls() {
+    for (const u of urlsLocais.values()) URL.revokeObjectURL(u);
+    urlsLocais.clear();
   }
 
-  function definirArquivo(file) {
-    if (!file) return;
-    const valid = validarArquivoContribuicao(file);
-    if (!valid.ok) {
-      erro = valid.motivo;
-      render();
-      return;
+  function adicionarArquivos(fileList) {
+    const arquivos = Array.from(fileList ?? []);
+    if (!arquivos.length) return;
+    erroGeral = '';
+    const erros = [];
+
+    for (const arq of arquivos) {
+      const valid = validarArquivoMaterial(arq, { maxTamanhoMb: MAX_TAMANHO_ARQUIVO_MB_PADRAO });
+      if (!valid.ok) {
+        erros.push(valid.motivo);
+        continue;
+      }
+      const id = `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      const linha = criarLinhaLote(arq, { curso_slug: barra.curso_slug }, id);
+      urlsLocais.set(id, URL.createObjectURL(arq));
+      linhas.push(linha);
     }
-    erro = '';
-    limparPreviewImg();
-    arquivoSelecionado = file;
-    if (file.type.startsWith('image/')) {
-      previewImgUrl = URL.createObjectURL(file);
+
+    if (erros.length) {
+      erroGeral = erros.slice(0, 3).join(' ');
     }
     render();
   }
 
+  function lerBarraDoDom() {
+    barra.curso_slug = dialog.querySelector('#lote-curso')?.value || barra.curso_slug;
+    barra.disciplina_codigo = dialog.querySelector('#lote-disc')?.value ?? barra.disciplina_codigo;
+    barra.periodo_letivo = dialog.querySelector('#lote-periodo')?.value ?? barra.periodo_letivo;
+    barra.unidade = dialog.querySelector('#lote-unidade')?.value ?? barra.unidade;
+    barra.categoria = dialog.querySelector('#lote-categoria')?.value ?? barra.categoria;
+  }
+
+  function opcoesCursoHtml(selecionado) {
+    return CURSOS_UEFS.map(
+      (c) => `<option value="${esc(c.id)}" ${c.id === selecionado ? 'selected' : ''}>${esc(c.nome)}</option>`
+    ).join('');
+  }
+
+  function opcoesUnidadeHtml(selecionado) {
+    return `
+      <option value="">Unidade…</option>
+      ${UNIDADES_MATERIAIS.map(
+        (u) => `<option value="${esc(u.id)}" ${u.id === selecionado ? 'selected' : ''}>${esc(u.nome)}</option>`
+      ).join('')}`;
+  }
+
+  function opcoesCategoriaHtml(selecionado) {
+    return `
+      <option value="">Categoria…</option>
+      ${CATEGORIAS_MATERIAIS.map(
+        (c) => `<option value="${esc(c.id)}" ${c.id === selecionado ? 'selected' : ''}>${esc(c.nome)}</option>`
+      ).join('')}`;
+  }
+
   function render() {
-    if (enviado) {
-      dialog.innerHTML = `
-        <div class="modal__header">
-          <h2 class="modal__title" id="contrib-titulo">${icone('check', 'icone-titulo')} Contribuição enviada</h2>
-          <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
-        </div>
-        <div class="modal__body contrib-sucesso">
-          <div class="contrib-sucesso__icone">${icone('check')}</div>
-          <h3>Obrigado por contribuir!</h3>
-          <p>Seu arquivo foi enviado para a pasta de revisão. Depois de conferido, ele será adicionado à pasta certa do acervo.</p>
-          <div class="contrib-sucesso__acoes">
-            <button type="button" class="btn" data-acao="enviar-outro">${icone('mais')} Enviar outro arquivo</button>
-            <button type="button" class="btn btn--primary" data-acao="fechar">Fechar</button>
-          </div>
-        </div>`;
-      return;
-    }
+    const temLinhas = linhas.length > 0;
+    const qtdMarcadas = linhas.filter((l) => l.marcada).length;
+    const qtdPendentes = linhas.filter((l) => l.statusEnvio !== 'concluido').length;
 
     dialog.innerHTML = `
       <div class="modal__header">
         <div>
-          <h2 class="modal__title" id="contrib-titulo">${icone('upload', 'icone-titulo')} Contribuir com o acervo</h2>
-          <p class="modal__subtitle">Envie uma prova antiga, lista ou foto. O arquivo passa por revisão antes de aparecer no banco.</p>
+          <h2 class="modal__title" id="contrib-titulo">${icone('upload', 'icone-titulo')} Enviar materiais para o acervo</h2>
+          <p class="modal__subtitle">Envie um ou vários arquivos de uma vez. Você pode categorizar em lote, ajustar cada linha ou enviar sem categoria para a comunidade ajudar depois.</p>
         </div>
-        <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar">${icone('x')}</button>
+        <button type="button" class="btn btn--icon btn--ghost" data-acao="fechar" aria-label="Fechar" ${enviando ? 'disabled' : ''}>${icone('x')}</button>
       </div>
 
-      <form class="modal__body contrib-form" id="form-contribuir">
-        ${erro ? `<p class="contrib-erro" role="alert">${icone('alerta')} <span>${esc(erro)}</span></p>` : ''}
+      <div class="modal__body contrib-lote-body">
+        ${erroGeral ? `<p class="contrib-erro" role="alert">${icone('alerta')} <span>${esc(erroGeral)}</span></p>` : ''}
 
-        <div class="contrib-upload">
-          <input type="file" id="contrib-arquivo" class="sr-only"
-                 accept="application/pdf,image/*,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" />
-          <input type="file" id="contrib-camera" class="sr-only"
-                 accept="image/*" capture="environment" />
-
-          ${
-            arquivoSelecionado
-              ? `<div class="contrib-file">
-                  ${previewImgUrl ? `<img src="${esc(previewImgUrl)}" alt="Prévia da foto" class="contrib-file__thumb" />` : `<span class="contrib-file__ico">${icone('documento')}</span>`}
-                  <div class="contrib-file__info">
-                    <strong>${esc(arquivoSelecionado.name)}</strong>
-                    <span>${esc(formatarTamanho(arquivoSelecionado.size) || 'Arquivo selecionado')}</span>
-                  </div>
-                  <button type="button" class="btn btn--sm btn--ghost" data-acao="remover-arquivo" ${enviando ? 'disabled' : ''}>${icone('x')} Trocar</button>
-                </div>`
-              : `<div class="contrib-drop">
-                  <p class="contrib-drop__titulo">Escolha um PDF, documento ou tire uma foto da prova</p>
-                  <div class="contrib-drop__botoes">
-                    <button type="button" class="btn btn--sm btn--primary" data-acao="escolher-arquivo">
-                      ${icone('upload')} Escolher PDF ou imagem
-                    </button>
-                    <button type="button" class="btn btn--sm" data-acao="tirar-foto">
-                      ${icone('camera')} Tirar foto
-                    </button>
-                  </div>
-                  <span class="contrib-drop__hint">Formatos aceitos: PDF, JPG, PNG, WEBP e Office · Máximo ${MAX_TAMANHO_ENVIO_MB} MB</span>
-                </div>`
-          }
+        <div class="contrib-dropzone" id="contrib-dropzone">
+          <input type="file" id="contrib-files" multiple hidden />
+          <p class="contrib-dropzone__texto">
+            ${icone('upload')}
+            <span>Arraste arquivos aqui ou <button type="button" class="link-btn" data-acao="escolher-arquivos" ${enviando ? 'disabled' : ''}>selecione do computador</button></span>
+          </p>
+          <small>PDF, Office, imagens, ZIP e código-fonte (.c, .py, .java, .sql, .ipynb…) · até ${MAX_TAMANHO_ARQUIVO_MB_PADRAO} MB por arquivo</small>
         </div>
 
-        <label class="field" for="contrib-descricao">
-          <span class="field__label">Descrição do material *</span>
-          <input type="text" id="contrib-descricao" class="input"
-                 placeholder="Ex.: Primeira prova de Circuitos Elétricos (2025.2)"
-                 value="${esc(campos.descricao)}" maxlength="160" required ${enviando ? 'disabled' : ''} />
-        </label>
+        ${
+          temLinhas
+            ? `
+          <section class="contrib-lote-barra" aria-label="Aplicar metadados em lote">
+            <div class="contrib-lote-barra__campos">
+              <select id="lote-curso" class="select select--sm" aria-label="Curso para lote">${opcoesCursoHtml(barra.curso_slug)}</select>
+              <input type="text" id="lote-disc" class="input input--sm" list="contrib-disc-datalist" placeholder="Disciplina (ex.: EXA806)" value="${esc(barra.disciplina_codigo)}" maxlength="16" />
+              <input type="text" id="lote-periodo" class="input input--sm" placeholder="Período (2025.2)" value="${esc(barra.periodo_letivo)}" maxlength="6" />
+              <select id="lote-unidade" class="select select--sm" aria-label="Unidade para lote">${opcoesUnidadeHtml(barra.unidade)}</select>
+              <select id="lote-categoria" class="select select--sm" aria-label="Categoria para lote">${opcoesCategoriaHtml(barra.categoria)}</select>
+            </div>
+            <div class="contrib-lote-barra__acoes">
+              <button type="button" class="btn btn--sm" data-acao="aplicar-todos" ${enviando ? 'disabled' : ''}>Aplicar a todos</button>
+              <button type="button" class="btn btn--sm" data-acao="aplicar-marcadas" ${enviando || qtdMarcadas === 0 ? 'disabled' : ''}>Aplicar às marcadas (${qtdMarcadas})</button>
+            </div>
+          </section>
 
-        <details class="contrib-opcionais" ${campos.semestre || campos.disciplina || campos.categoria ? 'open' : ''}>
-          <summary>Adicionar tags (opcional — ajuda a organizar mais rápido)</summary>
-          <div class="contrib-opcionais__grid">
-            <label class="field" for="contrib-semestre">
-              <span class="field__label">Semestre</span>
-              <select id="contrib-semestre" class="select" ${enviando ? 'disabled' : ''}>
-                <option value="">Opcional</option>
-                ${semestres
-                  .map((s) => `<option value="${esc(s)}" ${campos.semestre === s ? 'selected' : ''}>${esc(s)}</option>`)
+          <div class="contrib-tabela-wrap">
+            <table class="contrib-tabela">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="lote-check-all" ${qtdMarcadas === linhas.length ? 'checked' : ''} aria-label="Marcar todas" /></th>
+                  <th>Arquivo / Título</th>
+                  <th>Curso</th>
+                  <th>Disciplina</th>
+                  <th>Período</th>
+                  <th>Unidade</th>
+                  <th>Categoria</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${linhas
+                  .map((l) => {
+                    const urlPreview = l.resultado?.urlVisualizacao || urlsLocais.get(l.id) || '';
+                    const statusCat = calcularStatusCategorizacao(l);
+                    const badgeStatus =
+                      l.statusEnvio === 'enviando'
+                        ? '<span class="badge badge--uefs">Enviando…</span>'
+                        : l.statusEnvio === 'concluido'
+                          ? `<span class="badge badge--success">${icone('check')} Enviado</span>`
+                          : l.statusEnvio === 'erro'
+                            ? `<span class="badge badge--danger" title="${esc(l.erro)}">Erro</span>`
+                            : statusCat === 'categorizado'
+                              ? '<span class="badge">Pronto</span>'
+                              : '<span class="badge badge--gold">Sem categoria</span>';
+
+                    return `
+                      <tr data-linha-id="${esc(l.id)}" class="is-${esc(l.statusEnvio)}">
+                        <td><input type="checkbox" class="lote-check" ${l.marcada ? 'checked' : ''} ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} aria-label="Selecionar ${esc(l.titulo)}" /></td>
+                        <td class="contrib-tabela__arq">
+                          <input type="text" class="input input--sm" data-campo="titulo" value="${esc(l.titulo)}" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} />
+                          <div class="contrib-tabela__meta">
+                            <span>${esc(formatarTamanho(l.arquivo.size))}</span>
+                            ${
+                              urlPreview
+                                ? `<a href="${esc(urlPreview)}" target="_blank" rel="noopener noreferrer">Prévia ${icone('externo')}</a>`
+                                : ''
+                            }
+                          </div>
+                          ${l.erro ? `<small class="contrib-tabela__erro">${esc(l.erro)}</small>` : ''}
+                        </td>
+                        <td><select class="select select--sm" data-campo="curso_slug" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesCursoHtml(l.curso_slug)}</select></td>
+                        <td><input type="text" class="input input--sm" data-campo="disciplina_codigo" list="contrib-disc-datalist" placeholder="EXA806" value="${esc(l.disciplina_codigo)}" maxlength="16" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} /></td>
+                        <td><input type="text" class="input input--sm" data-campo="periodo_letivo" placeholder="2025.2" value="${esc(l.periodo_letivo)}" maxlength="6" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} /></td>
+                        <td><select class="select select--sm" data-campo="unidade" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesUnidadeHtml(l.unidade)}</select></td>
+                        <td><select class="select select--sm" data-campo="categoria" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesCategoriaHtml(l.categoria)}</select></td>
+                        <td>${badgeStatus}</td>
+                        <td>
+                          <button type="button" class="btn btn--icon btn--sm btn--ghost" data-acao="remover-linha" title="Remover da fila" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${icone('lixeira')}</button>
+                        </td>
+                      </tr>`;
+                  })
                   .join('')}
-              </select>
-            </label>
-
-            <label class="field" for="contrib-categoria">
-              <span class="field__label">Tipo</span>
-              <select id="contrib-categoria" class="select" ${enviando ? 'disabled' : ''}>
-                ${TIPOS_OPCOES.map(
-                  (t) => `<option value="${esc(t.id)}" ${campos.categoria === t.id ? 'selected' : ''}>${esc(t.nome)}</option>`
-                ).join('')}
-              </select>
-            </label>
-
-            <label class="field contrib-opcionais__full" for="contrib-disciplina">
-              <span class="field__label">Disciplina</span>
-              <input type="text" id="contrib-disciplina" class="input" list="lista-discs-contrib"
-                     placeholder="Ex.: Circuitos Elétricos, Cálculo I..."
-                     value="${esc(campos.disciplina)}" maxlength="100" ${enviando ? 'disabled' : ''} />
-              <datalist id="lista-discs-contrib">
-                ${disciplinas.map((d) => `<option value="${esc(d)}"></option>`).join('')}
-              </datalist>
-            </label>
+              </tbody>
+            </table>
           </div>
-        </details>
+          `
+            : ''
+        }
 
-        <div class="modal__footer contrib-rodape">
-          <button type="button" class="btn btn--ghost" data-acao="fechar" ${enviando ? 'disabled' : ''}>Cancelar</button>
-          <button type="submit" class="btn btn--primary" ${enviando ? 'disabled' : ''}>
-            ${enviando ? 'Enviando para revisão…' : `${icone('upload')} Enviar contribuição`}
-          </button>
-        </div>
-      </form>`;
+        <datalist id="contrib-disc-datalist">
+          ${disciplinas.map((d) => `<option value="${esc(d)}"></option>`).join('')}
+        </datalist>
+      </div>
 
-    dialog.querySelector('#contrib-arquivo')?.addEventListener('change', (e) => {
-      definirArquivo(e.target.files?.[0]);
-    });
-    dialog.querySelector('#contrib-camera')?.addEventListener('change', (e) => {
-      definirArquivo(e.target.files?.[0]);
-    });
-    dialog.querySelector('#contrib-descricao')?.addEventListener('input', (e) => {
-      campos.descricao = e.target.value;
-    });
-    dialog.querySelector('#contrib-semestre')?.addEventListener('change', (e) => {
-      campos.semestre = e.target.value;
-    });
-    dialog.querySelector('#contrib-categoria')?.addEventListener('change', (e) => {
-      campos.categoria = e.target.value;
-    });
-    dialog.querySelector('#contrib-disciplina')?.addEventListener('input', (e) => {
-      campos.disciplina = e.target.value;
-    });
-
-    dialog.querySelector('#form-contribuir')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (enviando) return;
-      if (!arquivoSelecionado) {
-        erro = 'Escolha um arquivo (PDF ou foto) antes de enviar.';
-        render();
-        return;
-      }
-
-      enviando = true;
-      erro = '';
-      render();
-
-      try {
-        await enviarContribuicaoMaterial({
-          arquivo: arquivoSelecionado,
-          ...campos,
-        });
-        enviando = false;
-        enviado = true;
-        limparPreviewImg();
-        arquivoSelecionado = null;
-        toast('Contribuição enviada para revisão!', 'success');
-        render();
-      } catch (err) {
-        enviando = false;
-        erro = err.message || 'Erro ao enviar arquivo.';
-        render();
-      }
-    });
+      <div class="modal__footer contrib-lote-footer">
+        <button type="button" class="btn btn--ghost" data-acao="fechar" ${enviando ? 'disabled' : ''}>Fechar</button>
+        ${
+          temLinhas && qtdPendentes > 0
+            ? `
+          <div class="contrib-lote-footer__dir">
+            <button type="button" class="btn" data-acao="enviar-sem-categoria" ${enviando ? 'disabled' : ''}>
+              Enviar sem categoria (ajudar depois)
+            </button>
+            <button type="button" class="btn btn--primary" data-acao="enviar-lote" ${enviando ? 'disabled' : ''}>
+              ${icone('upload')} Enviar (${qtdPendentes})
+            </button>
+          </div>`
+            : ''
+        }
+      </div>
+    `;
   }
 
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog || e.target.closest('[data-acao="fechar"]')) {
-      if (!enviando) dialog.close();
-      return;
+  async function executarEnvio({ forcarSemCategoria = false } = {}) {
+    if (enviando) return;
+    erroGeral = '';
+
+    const pendentes = linhas.filter((l) => l.statusEnvio !== 'concluido');
+    if (!pendentes.length) return;
+
+    if (!forcarSemCategoria) {
+      for (const l of pendentes) {
+        if (l.periodo_letivo && !validarPeriodoLetivo(l.periodo_letivo).ok) {
+          erroGeral = `Corrija o período letivo de "${l.titulo}" (formato AAAA.1 ou AAAA.2).`;
+          render();
+          return;
+        }
+      }
     }
 
+    enviando = true;
+    let sucessos = 0;
+    let falhas = 0;
+
+    for (const linha of pendentes) {
+      linha.statusEnvio = 'enviando';
+      linha.erro = '';
+      render();
+
+      const payload = forcarSemCategoria
+        ? {
+            ...linha,
+            disciplina_codigo: '',
+            periodo_letivo: '',
+            unidade: '',
+            categoria: '',
+          }
+        : linha;
+
+      try {
+        const criado = await enviarMaterialBanco(payload);
+        linha.statusEnvio = 'concluido';
+        linha.resultado = criado;
+        sucessos++;
+      } catch (err) {
+        linha.statusEnvio = 'erro';
+        linha.erro = err.message || 'Falha no envio.';
+        falhas++;
+      }
+      render();
+    }
+
+    enviando = false;
+    render();
+
+    if (sucessos > 0) {
+      aoConcluir?.();
+    }
+    if (falhas === 0 && sucessos > 0) {
+      toast(`${sucessos} arquivo(s) enviado(s) com sucesso!`, 'success');
+    } else if (falhas > 0) {
+      toast(`${sucessos} enviado(s), ${falhas} com erro.`, 'warning', 4500);
+    }
+  }
+
+  dialog.addEventListener('change', (e) => {
+    if (e.target.id === 'contrib-files') {
+      adicionarArquivos(e.target.files);
+      return;
+    }
+    if (e.target.id === 'lote-check-all') {
+      const marcar = e.target.checked;
+      linhas = linhas.map((l) => (l.statusEnvio === 'concluido' ? l : { ...l, marcada: marcar }));
+      render();
+      return;
+    }
+    const tr = e.target.closest('tr[data-linha-id]');
+    if (!tr) return;
+    const linha = linhas.find((l) => l.id === tr.dataset.linhaId);
+    if (!linha) return;
+
+    if (e.target.classList.contains('lote-check')) {
+      linha.marcada = e.target.checked;
+      render();
+      return;
+    }
+    const campo = e.target.dataset.campo;
+    if (campo) {
+      linha[campo] = e.target.value;
+      if (campo !== 'titulo') render();
+    }
+  });
+
+  dialog.addEventListener('input', (e) => {
+    const tr = e.target.closest('tr[data-linha-id]');
+    if (!tr) return;
+    const linha = linhas.find((l) => l.id === tr.dataset.linhaId);
+    const campo = e.target.dataset.campo;
+    if (linha && campo) {
+      linha[campo] = e.target.value;
+    }
+  });
+
+  dialog.addEventListener('click', (e) => {
     const acao = e.target.closest('[data-acao]')?.dataset.acao;
-    if (acao === 'escolher-arquivo') {
-      dialog.querySelector('#contrib-arquivo')?.click();
-    } else if (acao === 'tirar-foto') {
-      dialog.querySelector('#contrib-camera')?.click();
-    } else if (acao === 'remover-arquivo') {
-      limparPreviewImg();
-      arquivoSelecionado = null;
-      erro = '';
+    if (e.target === dialog && !enviando) {
+      dialog.close();
+      return;
+    }
+    if (acao === 'fechar' && !enviando) {
+      dialog.close();
+    } else if (acao === 'escolher-arquivos') {
+      dialog.querySelector('#contrib-files')?.click();
+    } else if (acao === 'aplicar-todos') {
+      lerBarraDoDom();
+      linhas = aplicarEmLote(linhas, barra, { apenasMarcadas: false });
       render();
-    } else if (acao === 'enviar-outro') {
-      enviado = false;
-      erro = '';
-      campos.descricao = '';
+    } else if (acao === 'aplicar-marcadas') {
+      lerBarraDoDom();
+      linhas = aplicarEmLote(linhas, barra, { apenasMarcadas: true });
       render();
+    } else if (acao === 'remover-linha') {
+      const tr = e.target.closest('tr[data-linha-id]');
+      if (tr) {
+        const id = tr.dataset.linhaId;
+        if (urlsLocais.has(id)) {
+          URL.revokeObjectURL(urlsLocais.get(id));
+          urlsLocais.delete(id);
+        }
+        linhas = linhas.filter((l) => l.id !== id);
+        render();
+      }
+    } else if (acao === 'enviar-lote') {
+      executarEnvio({ forcarSemCategoria: false });
+    } else if (acao === 'enviar-sem-categoria') {
+      executarEnvio({ forcarSemCategoria: true });
+    }
+  });
+
+  dialog.addEventListener('dragover', (e) => {
+    if (e.target.closest('#contrib-dropzone')) {
+      e.preventDefault();
+      dialog.querySelector('#contrib-dropzone')?.classList.add('is-over');
+    }
+  });
+
+  dialog.addEventListener('dragleave', (e) => {
+    if (e.target.closest('#contrib-dropzone')) {
+      dialog.querySelector('#contrib-dropzone')?.classList.remove('is-over');
+    }
+  });
+
+  dialog.addEventListener('drop', (e) => {
+    if (e.target.closest('#contrib-dropzone')) {
+      e.preventDefault();
+      dialog.querySelector('#contrib-dropzone')?.classList.remove('is-over');
+      adicionarArquivos(e.dataTransfer?.files);
     }
   });
 
   dialog.addEventListener('close', () => {
-    limparPreviewImg();
+    limparUrls();
     dialog.remove();
   });
 
   render();
   dialog.showModal();
-  return () => dialog.open && dialog.close();
+  return () => dialog.open && !enviando && dialog.close();
 }
