@@ -1,7 +1,7 @@
 import { esc } from '../../../shared/dom.js';
 import { icone } from '../../../shared/icons.js';
 import { toast } from '../../../shared/toast.js';
-import { CURSOS_UEFS, obterCursoAtivo } from '../../../core/cursos.js';
+import { CURSOS_UEFS, obterCursoAtivo, obterCursoPorId } from '../../../core/cursos.js';
 import {
   CATEGORIAS_MATERIAIS,
   MAX_TAMANHO_ARQUIVO_MB_PADRAO,
@@ -42,6 +42,56 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
     unidade: '',
     categoria: '',
   };
+
+  const cacheDisciplinasPorCurso = new Map();
+
+  async function carregarDisciplinasCurso(cursoId) {
+    if (!cursoId) return [];
+    if (cacheDisciplinasPorCurso.has(cursoId)) {
+      return cacheDisciplinasPorCurso.get(cursoId);
+    }
+    const curso = obterCursoPorId(cursoId);
+    const url = curso?.curriculo?.url;
+    if (!url) {
+      cacheDisciplinasPorCurso.set(cursoId, []);
+      return [];
+    }
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      const lista = (json.disciplinas ?? [])
+        .map((d) => ({
+          codigo: String(d.codigo || '').trim(),
+          nome: String(d.nome || '').trim(),
+        }))
+        .filter((d) => d.codigo);
+      cacheDisciplinasPorCurso.set(cursoId, lista);
+      return lista;
+    } catch {
+      cacheDisciplinasPorCurso.set(cursoId, []);
+      return [];
+    }
+  }
+
+  async function garantirDisciplinasCursos(cursoIds) {
+    const pendentes = [...new Set(cursoIds.filter(Boolean))].filter(
+      (id) => !cacheDisciplinasPorCurso.has(id)
+    );
+    if (!pendentes.length) return;
+    await Promise.all(pendentes.map((id) => carregarDisciplinasCurso(id)));
+    render();
+  }
+
+  function opcoesDatalistCursoHtml(cursoId) {
+    const lista = cacheDisciplinasPorCurso.get(cursoId);
+    if (Array.isArray(lista) && lista.length) {
+      return lista
+        .map((d) => `<option value="${esc(d.codigo)}">${esc(d.codigo)} — ${esc(d.nome)}</option>`)
+        .join('');
+    }
+    return disciplinas.map((d) => `<option value="${esc(d)}"></option>`).join('');
+  }
 
   function limparUrls() {
     for (const u of urlsLocais.values()) URL.revokeObjectURL(u);
@@ -109,7 +159,8 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
     return `
       <option value="">Unidade…</option>
       ${UNIDADES_MATERIAIS.map(
-        (u) => `<option value="${esc(u.id)}" ${u.id === selecionado ? 'selected' : ''}>${esc(u.nome)}</option>`
+        (u) =>
+          `<option value="${esc(u.id)}" ${u.id === selecionado ? 'selected' : ''}>${esc(u.id === 'geral' ? 'Geral' : u.id)}</option>`
       ).join('')}`;
   }
 
@@ -161,7 +212,7 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
           <section class="contrib-lote-barra" aria-label="Aplicar metadados em lote">
             <div class="contrib-lote-barra__campos">
               <select id="lote-curso" class="select select--sm" aria-label="Curso para lote">${opcoesCursoHtml(barra.curso_slug)}</select>
-              <input type="text" id="lote-disc" class="input input--sm" list="contrib-disc-datalist" placeholder="Disciplina (ex.: EXA806)" value="${esc(barra.disciplina_codigo)}" maxlength="16" />
+              <input type="text" id="lote-disc" class="input input--sm" list="contrib-disc-${esc(barra.curso_slug)}" placeholder="Pesquisar disciplina…" value="${esc(barra.disciplina_codigo)}" maxlength="16" />
               <input type="text" id="lote-periodo" class="input input--sm" placeholder="Período (2025.2)" value="${esc(barra.periodo_letivo)}" maxlength="6" />
               <select id="lote-unidade" class="select select--sm" aria-label="Unidade para lote">${opcoesUnidadeHtml(barra.unidade)}</select>
               <select id="lote-categoria" class="select select--sm" aria-label="Categoria para lote">${opcoesCategoriaHtml(barra.categoria)}</select>
@@ -224,7 +275,7 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
                           ${l.erro ? `<small class="contrib-tabela__erro">${esc(l.erro)}</small>` : ''}
                         </td>
                         <td><select class="select select--sm" data-campo="curso_slug" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesCursoHtml(l.curso_slug)}</select></td>
-                        <td><input type="text" class="input input--sm" data-campo="disciplina_codigo" list="contrib-disc-datalist" placeholder="EXA806" value="${esc(l.disciplina_codigo)}" maxlength="16" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} /></td>
+                        <td><input type="text" class="input input--sm" data-campo="disciplina_codigo" list="contrib-disc-${esc(l.curso_slug)}" placeholder="Pesquisar disciplina…" value="${esc(l.disciplina_codigo)}" maxlength="16" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} /></td>
                         <td><input type="text" class="input input--sm" data-campo="periodo_letivo" placeholder="2025.2" value="${esc(l.periodo_letivo)}" maxlength="6" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''} /></td>
                         <td><select class="select select--sm" data-campo="unidade" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesUnidadeHtml(l.unidade)}</select></td>
                         <td><select class="select select--sm" data-campo="categoria" ${enviando || l.statusEnvio === 'concluido' ? 'disabled' : ''}>${opcoesCategoriaHtml(l.categoria)}</select></td>
@@ -242,9 +293,15 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
             : ''
         }
 
-        <datalist id="contrib-disc-datalist">
-          ${disciplinas.map((d) => `<option value="${esc(d)}"></option>`).join('')}
-        </datalist>
+        ${[...new Set([barra.curso_slug, ...linhas.map((l) => l.curso_slug)])]
+          .filter(Boolean)
+          .map(
+            (cursoId) => `
+              <datalist id="contrib-disc-${esc(cursoId)}">
+                ${opcoesDatalistCursoHtml(cursoId)}
+              </datalist>`
+          )
+          .join('')}
       </div>
 
       <div class="modal__footer contrib-lote-footer">
@@ -333,6 +390,12 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
       adicionarArquivos(e.target.files);
       return;
     }
+    if (e.target.id === 'lote-curso') {
+      lerBarraDoDom();
+      garantirDisciplinasCursos([barra.curso_slug]);
+      render();
+      return;
+    }
     if (e.target.id === 'lote-check-all') {
       const marcar = e.target.checked;
       linhas = linhas.map((l) => (l.statusEnvio === 'concluido' ? l : { ...l, marcada: marcar }));
@@ -352,6 +415,9 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
     const campo = e.target.dataset.campo;
     if (campo) {
       linha[campo] = e.target.value;
+      if (campo === 'curso_slug') {
+        garantirDisciplinasCursos([linha.curso_slug]);
+      }
       if (campo !== 'titulo') render();
     }
   });
@@ -436,6 +502,7 @@ export function abrirModalContribuir({ disciplinas = [], aoConcluir } = {}) {
   });
 
   render();
+  garantirDisciplinasCursos([barra.curso_slug]);
   dialog.showModal();
   return () => dialog.open && !enviando && dialog.close();
 }
