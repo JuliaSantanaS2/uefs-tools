@@ -8,6 +8,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ## [Não lançado]
 
 ### Alterado
+- **materiais**: marcado o Banco de Materiais como **Em manutenção** no Hub e na tela do acervo devido à cota de armazenamento de contas de serviço no Google Drive pessoal (`403 storageQuotaExceeded`).
+- **materiais**: ampliado o modal de envio em lote (`modal--contribuir-lote`), carregadas dinamicamente as disciplinas pesquisáveis do currículo do curso selecionado e abreviados os rótulos de unidade (`1`, `2`, `3`, `Geral`).
 - **materiais**: envio de materiais restrito a **PDF ou link externo**, categoria **Livros** dispensada de período/unidade/disciplina obrigatórios (`supabase/migrations/002_materiais_livros_e_links.sql`), e corrigido o tamanho do ícone de **Prévia** na tabela de envio.
 
 ### Adicionado
