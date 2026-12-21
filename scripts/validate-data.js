@@ -92,27 +92,108 @@ function validateCurriculo(relPath, data) {
       addError(relPath, `Campo obrigatório ausente: "${field}".`);
     }
   }
+  if (data.curso !== undefined && !isNonEmptyString(data.curso)) {
+    addError(relPath, 'O campo "curso" deve ser uma string não vazia.');
+  }
+  if (data.total_semestres_padrao !== undefined) {
+    if (
+      !Number.isInteger(data.total_semestres_padrao) ||
+      data.total_semestres_padrao <= 0
+    ) {
+      addError(
+        relPath,
+        'O campo "total_semestres_padrao" deve ser um inteiro positivo.'
+      );
+    }
+  }
+  if (data.tem_arvore !== undefined && typeof data.tem_arvore !== 'boolean') {
+    addError(relPath, 'O campo "tem_arvore" deve ser booleano quando informado.');
+  }
   if (!Array.isArray(data.componentes)) {
     addError(relPath, 'O campo "componentes" deve ser um array.');
     return;
   }
+  if (data.componentes.length === 0) {
+    addError(relPath, 'O campo "componentes" não pode ser vazio.');
+    return;
+  }
 
-  checkDuplicates(relPath, data.componentes, (c) => c?.id, 'ID de componente');
-  checkDuplicates(relPath, data.componentes, (c) => c?.codigo, 'Código de componente');
+  const temArvore =
+    typeof data.tem_arvore === 'boolean'
+      ? data.tem_arvore
+      : data.componentes.some((c) => Boolean(c?.arvore));
+
+  checkDuplicates(
+    relPath,
+    data.componentes,
+    (c) => c?.id ?? c?.codigo,
+    'ID de componente'
+  );
+  checkDuplicates(
+    relPath,
+    data.componentes,
+    (c) => c?.codigo,
+    'Código de componente'
+  );
 
   data.componentes.forEach((comp, i) => {
-    const prefix = `componentes[${i}] (${comp?.id || 'sem id'})`;
-    if (!isNonEmptyString(comp?.id)) {
-      addError(relPath, `${prefix}: campo obrigatório "id" inválido ou ausente.`);
+    const idComp = comp?.id ?? comp?.codigo;
+    const prefix = `componentes[${i}] (${idComp || 'sem id'})`;
+    if (!isNonEmptyString(idComp)) {
+      addError(
+        relPath,
+        `${prefix}: campo obrigatório "id" (ou "codigo") inválido ou ausente.`
+      );
     }
     if (!isNonEmptyString(comp?.nome)) {
       addError(relPath, `${prefix}: campo obrigatório "nome" inválido ou ausente.`);
     }
     if (!isPositiveNumber(comp?.carga_horaria)) {
-      addError(relPath, `${prefix}: campo obrigatório "carga_horaria" deve ser um número positivo.`);
+      addError(
+        relPath,
+        `${prefix}: campo obrigatório "carga_horaria" deve ser um número positivo.`
+      );
     }
-    if (!Array.isArray(comp?.prerequisitos)) {
-      addError(relPath, `${prefix}: campo obrigatório "prerequisitos" deve ser um array.`);
+    if (comp?.semestre_padrao !== undefined && comp?.semestre_padrao !== null) {
+      if (!Number.isInteger(comp.semestre_padrao) || comp.semestre_padrao <= 0) {
+        addError(
+          relPath,
+          `${prefix}: campo "semestre_padrao" deve ser um inteiro positivo ou null.`
+        );
+      } else if (
+        Number.isInteger(data.total_semestres_padrao) &&
+        comp.semestre_padrao > data.total_semestres_padrao
+      ) {
+        addError(
+          relPath,
+          `${prefix}: "semestre_padrao" (${comp.semestre_padrao}) excede "total_semestres_padrao" (${data.total_semestres_padrao}).`
+        );
+      }
+    }
+
+    const prereqs = comp?.prerequisitos ?? comp?.pre_requisitos;
+    if (prereqs !== undefined && !Array.isArray(prereqs)) {
+      addError(relPath, `${prefix}: "prerequisitos"/"pre_requisitos" deve ser um array.`);
+    }
+    if (comp?.correquisitos !== undefined && !Array.isArray(comp.correquisitos)) {
+      addError(relPath, `${prefix}: "correquisitos" deve ser um array.`);
+    }
+    if (comp?.equivalencias !== undefined && !Array.isArray(comp.equivalencias)) {
+      addError(relPath, `${prefix}: "equivalencias" deve ser um array.`);
+    }
+
+    if (temArvore && comp?.arvore !== undefined && comp?.arvore !== null) {
+      if (
+        typeof comp.arvore !== 'object' ||
+        !isNonEmptyString(comp.arvore.secao) ||
+        typeof comp.arvore.x !== 'number' ||
+        typeof comp.arvore.y !== 'number'
+      ) {
+        addError(
+          relPath,
+          `${prefix}: campo "arvore" inválido (esperado { secao, x, y }).`
+        );
+      }
     }
   });
 }
