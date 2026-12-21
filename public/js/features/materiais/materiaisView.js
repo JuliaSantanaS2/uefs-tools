@@ -204,6 +204,7 @@ export async function montarMateriais(raiz) {
       </header>
 
       <div class="mat-wrap">
+        <p class="mat-aviso-colab">${icone('alerta')} <span><strong>Em manutenção:</strong> o envio de novos PDFs para o Google Drive está temporariamente indisponível enquanto ajustamos a integração de armazenamento. O envio de links e a consulta ao acervo continuam funcionando normalmente.</span></p>
         ${
           avisoConfig && !modoBanco
             ? `<p class="mat-aviso-colab">${icone('alerta')} <span>${esc(avisoConfig)}</span></p>`

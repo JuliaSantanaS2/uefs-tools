@@ -57,6 +57,7 @@ export const APLICACOES = [
       `Acervo de provas antigas, listas de exercícios, gabaritos e livros de ${curso.nome} com busca, filtros e visualização direta.`,
     rota: '/materiais',
     status: 'ativo',
+    emManutencao: true,
     capa: 'assets/capa-materiais.svg',
     capaEscura: 'assets/capa-materiais-escuro.svg',
     tags: ['Provas', 'Listas', 'Livros'],
@@ -112,6 +113,7 @@ export function obterAplicacoesDoCurso(curso) {
         !ehCursoPadrao && app.capaGenericaEscura ? app.capaGenericaEscura : app.capaEscura,
       disponivel,
       emAtualizacao: !disponivel,
+      emManutencao: Boolean(app.emManutencao),
       descricao:
         ehCursoPadrao || !app.descricaoGenerica
           ? app.descricao

@@ -99,6 +99,7 @@ describe('Hub cards por tipo de curso', () => {
     assert.ok(dirGrad.descricao.includes('Direito'));
 
     assert.equal(dirMat.emAtualizacao, false);
+    assert.equal(dirMat.emManutencao, true);
     assert.deepEqual(dirMat.tags, ['Materiais', 'Colaborativo']);
     assert.ok(dirMat.descricao.includes('Direito'));
 

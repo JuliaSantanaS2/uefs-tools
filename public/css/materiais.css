@@ -629,7 +629,7 @@ html[data-theme='dark'] .mat-cat--gabarito {
    Envio em lote, filtros multi-curso e fila "Sem categoria"
    ========================================================================== */
 .modal--contribuir-lote {
-  width: min(1040px, 100% - 1.5rem);
+  width: min(1240px, 100% - 1.5rem);
 }
 .contrib-lote-body {
   display: flex;
@@ -684,7 +684,12 @@ html[data-theme='dark'] .mat-cat--gabarito {
 }
 .contrib-lote-barra__campos {
   display: grid;
-  grid-template-columns: repeat(5, minmax(110px, 1fr));
+  grid-template-columns:
+    minmax(170px, 1.4fr)
+    minmax(150px, 1.2fr)
+    minmax(108px, 0.85fr)
+    minmax(88px, 0.7fr)
+    minmax(125px, 1fr);
   gap: 0.45rem;
   flex: 1;
   min-width: 260px;
@@ -718,7 +723,22 @@ html[data-theme='dark'] .mat-cat--gabarito {
   white-space: nowrap;
 }
 .contrib-tabela__arq {
-  min-width: 210px;
+  min-width: 230px;
+}
+.contrib-tabela td:nth-child(3) .select {
+  min-width: 155px;
+}
+.contrib-tabela td:nth-child(4) .input {
+  min-width: 135px;
+}
+.contrib-tabela td:nth-child(5) .input {
+  min-width: 92px;
+}
+.contrib-tabela td:nth-child(6) .select {
+  min-width: 78px;
+}
+.contrib-tabela td:nth-child(7) .select {
+  min-width: 120px;
 }
 .contrib-tabela__meta {
   display: flex;
