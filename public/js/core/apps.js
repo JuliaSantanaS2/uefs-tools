@@ -60,6 +60,7 @@ export const APLICACOES = [
     capa: 'assets/capa-materiais.svg',
     capaEscura: 'assets/capa-materiais-escuro.svg',
     tags: ['Provas', 'Listas', 'Livros'],
+    tagsDisponivelGenerica: ['Materiais', 'Colaborativo'],
     tagsGenericas: ['Materiais', 'Em breve'],
     destaque: 'var(--brand)',
   },
