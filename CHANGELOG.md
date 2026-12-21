@@ -18,7 +18,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Regras permanentes para agentes em `.agent/rules/verificacao.md` e `.agent/rules/git.md`.
 - Módulos compartilhados extraídos para `public/js/shared/` (`cursoEmAtualizacaoView.js`, `gradeStorage.js`, `graduacaoStorage.js`, `ofertaNormalizer.js`, `time.js`, `curriculoSemestres.js` e `curriculoGraph.js`) para eliminar acoplamento direto entre features.
 
+### Alterado
+- **core**: separados os cursos `Filosofia`, `Física` e `Geografia` em entradas distintas de **Bacharelado** e **Licenciatura** em `public/js/core/cursos.js` (`filosofia-bach`, `filosofia-lic`, `fisica-bach`, `fisica-lic`, `geografia-bach`, `geografia-lic`), totalizando 31 cursos.
+- **hub**: removida a tag `4 ferramentas` exibida ao lado de Engenharia da Computação no seletor pesquisável de cursos (`public/js/features/hub/seletorCurso.js`).
+
 ### Corrigido
+- **grade**: restaurado `public/js/features/grade/gradeView.js` a partir de `9aa08ed` mantendo apenas a migração para `shared/graduacaoStorage.js` e a limpeza de `no-useless-assignment` em `semestresDisponiveis`.
 - **core**: removidas atribuições iniciais não utilizadas (`r`, `g`, `b`) em `public/js/core/cursos.js` (`no-useless-assignment`).
 - **avaliacao**:
   - removidas atribuições iniciais não utilizadas (`badgeHtml`, `rodapeHtml`) em `public/js/features/avaliacao/components/modalConfirmarEnvio.js` (`no-useless-assignment`).
